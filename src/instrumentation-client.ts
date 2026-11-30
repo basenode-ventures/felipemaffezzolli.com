@@ -46,5 +46,6 @@ if (posthogKey) {
     autocapture: false,
     disable_session_recording: true,
     person_profiles: "identified_only",
+    persistence: "memory",
   });
 }
