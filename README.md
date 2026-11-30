@@ -1,8 +1,8 @@
 # Felipe Maffezzolli
 
-Personal site for [felipemaffezzolli.com](https://felipemaffezzolli.com).
+Personal site for [www.felipemaffezzolli.com](https://www.felipemaffezzolli.com).
 
-Portuguese UI with home, about, projects, contact, and a ⌘K command palette. Built with Next.js for Vercel — no environment variables.
+Portuguese UI with home, about, projects, contact, and a ⌘K command palette. Built with Next.js for Vercel. The canonical host is `www.felipemaffezzolli.com` (the apex redirects there).
 
 ## Deploy on Vercel
 
@@ -11,7 +11,7 @@ Portuguese UI with home, about, projects, contact, and a ⌘K command palette. B
    - Build Command: `next build`
    - Output Directory: `.next`
    - Install Command: `npm install`
-3. No environment variables are required.
+3. Optional public environment variables (see `.env.example`): `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `NEXT_PUBLIC_POSTHOG_KEY`, and `NEXT_PUBLIC_POSTHOG_HOST`. Leave them unset to disable Sentry and PostHog. Do not put private tokens in this project.
 4. Deploy.
 5. In the project **Settings → Domains**, attach:
    - `felipemaffezzolli.com`
@@ -43,7 +43,7 @@ Open [http://localhost:3000](http://localhost:3000).
 - Next.js (App Router) + TypeScript
 - Google fonts via `next/font` (Archivo + IBM Plex Sans)
 - Vitest + Playwright
-- Zero secrets / zero env vars
+- Optional public env vars for Sentry and PostHog (see `.env.example`)
 
 ## Routes
 

@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo, IBM_Plex_Sans } from "next/font/google";
+import { PostHogProvider } from "@/components/posthog-provider";
 import { SiteShell } from "@/components/site-shell";
 import { SITE } from "@/lib/site";
 import "./globals.css";
@@ -40,7 +41,7 @@ export const metadata: Metadata = {
     siteName: SITE.name,
   },
   twitter: {
-    card: "summary",
+    card: "summary_large_image",
     title: SITE.name,
     description: SITE.description,
   },
@@ -65,7 +66,9 @@ export default function RootLayout({
   return (
     <html lang={SITE.locale} className={`${display.variable} ${sans.variable}`}>
       <body>
-        <SiteShell>{children}</SiteShell>
+        <PostHogProvider>
+          <SiteShell>{children}</SiteShell>
+        </PostHogProvider>
       </body>
     </html>
   );
