@@ -8,8 +8,12 @@ import "./globals.css";
 const archivo = Archivo({
   subsets: ["latin"],
   axes: ["wdth"],
-  variable: "--font-archivo",
+  weight: "variable",
+  style: "normal",
   display: "swap",
+  preload: true,
+  adjustFontFallback: true,
+  variable: "--font-archivo",
 });
 
 export const metadata: Metadata = {
@@ -58,7 +62,10 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={SITE.locale} className={archivo.variable}>
+    <html
+      lang={SITE.locale}
+      className={`${archivo.variable} ${archivo.className}`}
+    >
       <body>
         <PostHogProvider>
           <SiteHeader />

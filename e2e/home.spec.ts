@@ -4,6 +4,9 @@ test("home shows name, subtitle, sections and navigation", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
+  const fontPreload = page.locator('link[rel="preload"][as="font"]');
+  await expect(fontPreload).toHaveCount(1);
+  await expect(fontPreload).toHaveAttribute("type", "font/woff2");
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toHaveText("Felipe Maffezzolli");
   await expect(page.getByText("Fundador da Hub XP").first()).toBeVisible();
