@@ -13,7 +13,7 @@ describe("site content", () => {
     expect(SITE.name).toBe("Felipe Maffezzolli");
     expect(SITE.subtitle).toBe("Fundador e construtor");
     expect(SITE.email).toBe("felipe@hubxp.com.br");
-    expect(SITE.url).toBe("https://felipemaffezzolli.com");
+    expect(SITE.url).toBe("https://www.felipemaffezzolli.com");
     expect(SITE.locale).toBe("pt-BR");
   });
 

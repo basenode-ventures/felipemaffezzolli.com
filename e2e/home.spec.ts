@@ -120,3 +120,9 @@ test("command palette opens and navigates", async ({ page }) => {
   await dialog.getByRole("option", { name: /Contato/i }).click();
   await expect(page).toHaveURL(/\/contato$/);
 });
+
+test("opengraph image renders as a PNG", async ({ request }) => {
+  const response = await request.get("/opengraph-image");
+  expect(response.ok()).toBeTruthy();
+  expect(response.headers()["content-type"]).toMatch(/image\/png/);
+});

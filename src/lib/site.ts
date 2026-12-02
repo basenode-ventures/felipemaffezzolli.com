@@ -30,7 +30,7 @@ export const SITE = {
   shortName: "FM",
   subtitle: "Fundador e construtor",
   domain: "felipemaffezzolli.com",
-  url: "https://felipemaffezzolli.com",
+  url: "https://www.felipemaffezzolli.com",
   email: "felipe@hubxp.com.br",
   locale: "pt-BR",
   description:
