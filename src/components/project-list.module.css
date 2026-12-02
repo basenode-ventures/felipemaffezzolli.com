@@ -1,0 +1,86 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 2px solid var(--rule);
+}
+
+.item {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem 1fr minmax(14rem, 26rem);
+  align-items: baseline;
+  column-gap: var(--pad);
+  padding: 0.35rem var(--pad) 0.35rem 0;
+  border-top: 2px solid var(--rule);
+}
+
+.num {
+  color: var(--dim);
+  font-size: 0.85rem;
+  font-variant-numeric: tabular-nums;
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(3rem, 9.5vw, 9rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 62;
+  transition: font-variation-settings 400ms var(--ease);
+}
+
+/* Whole row is the click target; the link stays on the heading. */
+.link::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+}
+
+.item:focus-within {
+  outline: 2px solid var(--fg);
+  outline-offset: -2px;
+}
+
+.link:focus-visible {
+  outline: none;
+}
+
+.summary {
+  display: grid;
+  gap: 0.3rem;
+  margin: 0;
+  color: var(--dim);
+  line-height: 1.45;
+}
+
+.domain {
+  color: var(--fg);
+  font-size: 0.85rem;
+}
+
+@media (hover: hover) {
+  .item:hover .name,
+  .item:focus-within .name {
+    font-variation-settings: "wdth" 125;
+  }
+}
+
+@media (max-width: 760px) {
+  .item {
+    grid-template-columns: 2rem 1fr;
+    padding-block: 0.75rem;
+  }
+
+  .summary {
+    grid-column: 2;
+    margin-top: 0.35rem;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name {
+    transition: none;
+  }
+}

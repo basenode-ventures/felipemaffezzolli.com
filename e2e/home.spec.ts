@@ -1,124 +1,103 @@
 import { expect, test } from "@playwright/test";
 
-test("home shows name, subtitle, and Portuguese chrome", async ({ page }) => {
+test("home shows name, subtitle, sections and navigation", async ({ page }) => {
   await page.goto("/");
 
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Felipe",
-  );
-  await expect(page.getByRole("heading", { level: 1 })).toContainText(
-    "Maffezzolli",
-  );
-  await expect(page.getByText("Fundador e construtor")).toBeVisible();
+  const h1 = page.getByRole("heading", { level: 1 });
+  await expect(h1).toHaveText("Felipe Maffezzolli");
+  await expect(page.getByText("Fundador da Hub XP").first()).toBeVisible();
+
+  for (const name of ["Projetos", "Trajetória", "Contato"]) {
+    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  }
+  await expect(page.getByRole("link", { name: "Hub XP", exact: true }).first())
+    .toHaveAttribute("href", "https://www.hubxp.com.br");
 
   const nav = page.getByRole("navigation", { name: "Principal" });
-  await expect(nav.getByRole("link", { name: "Sobre" })).toHaveAttribute(
-    "href",
-    "/sobre",
-  );
-  await expect(nav.getByRole("link", { name: "Projetos" })).toHaveAttribute(
-    "href",
-    "/projetos",
-  );
-  await expect(nav.getByRole("link", { name: "Contato" })).toHaveAttribute(
-    "href",
-    "/contato",
-  );
+  await expect(nav.getByRole("link", { name: "Sobre" })).toHaveAttribute("href", "/sobre");
+  await expect(nav.getByRole("link", { name: "Projetos" })).toHaveAttribute("href", "/projetos");
+  await expect(nav.getByRole("link", { name: "Contato" })).toHaveAttribute("href", "/contato");
 });
 
-test("about page lists verified roles", async ({ page }) => {
+test("nav works and marks the current page", async ({ page }) => {
+  await page.goto("/");
+  const nav = page.getByRole("navigation", { name: "Principal" });
+  await nav.getByRole("link", { name: "Contato" }).click();
+  await expect(page).toHaveURL(/\/contato$/);
+  await expect(nav.getByRole("link", { name: "Contato" })).toHaveAttribute("aria-current", "page");
+  await page.getByRole("link", { name: "Felipe Maffezzolli" }).first().click();
+  await expect(page).toHaveURL(/\/$/);
+});
+
+test("about page lists verified roles in Portuguese", async ({ page }) => {
   await page.goto("/sobre");
 
-  await expect(page.getByRole("heading", { name: "Quem eu sou" })).toBeVisible();
-  await expect(page.getByText("Hub XP").first()).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "Quem eu sou" })).toBeVisible();
   await expect(page.getByText("Rocketseat Experts Club")).toBeVisible();
-  await expect(page.getByText("set 2021 — presente")).toBeVisible();
+  await expect(page.getByText("set 2021 a hoje")).toBeVisible();
+  await expect(page.getByText(/Criador de conteúdo/)).toBeVisible();
+  await expect(page.getByText(/Fábrica de software e talentos/)).toBeVisible();
+  await expect(page.getByText(/software factory|Content Creator/i)).toHaveCount(0);
 });
 
-test("projects page lists companies without invented metrics", async ({
-  page,
-}) => {
+test("projects page lists companies with working links", async ({ page }) => {
   await page.goto("/projetos");
 
-  await expect(
-    page.getByRole("heading", { name: "O que construo" }),
-  ).toBeVisible();
-  for (const name of ["Hub XP", "Élégant", "4ever", "Prontu", "7Group"]) {
-    await expect(page.getByRole("heading", { name })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 1, name: "O que construo" })).toBeVisible();
+
+  const expected: Record<string, string> = {
+    "Hub XP": "https://www.hubxp.com.br",
+    Élégant: "https://elegant.club",
+    "4ever": "https://use4ever.com",
+    Prontu: "https://useprontu.com.br",
+    "7Group": "https://7group.com.br",
+  };
+  for (const [name, href] of Object.entries(expected)) {
+    const heading = page.getByRole("heading", { level: 2, name });
+    await expect(heading).toBeVisible();
+    await expect(heading.getByRole("link", { name })).toHaveAttribute("href", href);
   }
-
-  const hubXp = page
-    .getByRole("listitem")
-    .filter({ has: page.getByRole("heading", { name: "Hub XP" }) });
-  await expect(hubXp.getByRole("link", { name: /Visitar/ })).toHaveAttribute(
-    "href",
-    "https://www.hubxp.com.br",
-  );
-
-  const elegant = page
-    .getByRole("listitem")
-    .filter({ has: page.getByRole("heading", { name: "Élégant" }) });
-  await expect(elegant.getByRole("link", { name: /Visitar/ })).toHaveAttribute(
-    "href",
-    "https://elegant.club",
-  );
-  await expect(elegant.getByText("Sem site público")).toHaveCount(0);
-
-  const sevenGroup = page
-    .getByRole("listitem")
-    .filter({ has: page.getByRole("heading", { name: "7Group" }) });
   await expect(
-    sevenGroup.getByRole("link", { name: /Visitar/ }),
-  ).toHaveAttribute("href", "https://7group.com.br");
-  await expect(
-    sevenGroup.getByText("Produtora 360º de eventos corporativos e sociais."),
+    page.getByText("Produtora 360º de eventos corporativos e sociais."),
   ).toBeVisible();
+  await expect(page.getByText(/métricas inventadas/)).toHaveCount(0);
 });
 
-test("contact page exposes verified socials", async ({ page }) => {
+test("contact page exposes verified channels", async ({ page }) => {
   await page.goto("/contato");
 
-  await expect(
-    page.getByRole("heading", { name: "Vamos conversar" }),
-  ).toBeVisible();
-  await expect(page.getByRole("link", { name: /E-mail/i })).toHaveAttribute(
-    "href",
-    "mailto:felipe@hubxp.com.br",
-  );
-  await expect(page.getByRole("link", { name: /LinkedIn/i })).toHaveAttribute(
-    "href",
-    "https://www.linkedin.com/in/felipe-santana-maffezzolli/",
-  );
-  await expect(page.getByRole("link", { name: /Instagram/i })).toHaveAttribute(
-    "href",
-    "https://www.instagram.com/felipemaffezzolli/",
-  );
-  await expect(page.getByRole("link", { name: /TikTok/i })).toHaveAttribute(
-    "href",
-    "https://www.tiktok.com/@felipe.maffezzoll",
-  );
-  await expect(page.getByRole("link", { name: /^X/ })).toHaveAttribute(
-    "href",
-    "https://x.com/FeMaffezzolli",
-  );
-  await expect(page.getByRole("link", { name: /GitHub/i })).toHaveAttribute(
-    "href",
-    "https://github.com/FeMaffezzolli",
-  );
+  await expect(page.getByRole("heading", { level: 1, name: "Vamos conversar" })).toBeVisible();
+  await expect(page.getByText(/verificados/)).toHaveCount(0);
+  const links: Record<string, string> = {
+    "felipe@hubxp.com.br": "mailto:felipe@hubxp.com.br",
+    LinkedIn: "https://www.linkedin.com/in/felipe-santana-maffezzolli/",
+    Instagram: "https://www.instagram.com/felipemaffezzolli/",
+    TikTok: "https://www.tiktok.com/@felipe.maffezzoll",
+    X: "https://x.com/FeMaffezzolli",
+    GitHub: "https://github.com/FeMaffezzolli",
+  };
+  for (const [name, href] of Object.entries(links)) {
+    const link =
+      name === "felipe@hubxp.com.br"
+        ? page.getByRole("link", { name })
+        : page.getByRole("link", { name: new RegExp(`^${name}\\b`) });
+    await expect(link).toHaveAttribute("href", href);
+  }
 });
 
-test("command palette opens and navigates", async ({ page }) => {
-  await page.goto("/");
-
-  await page.getByRole("button", { name: /Buscar/i }).click();
-  const dialog = page.getByRole("dialog", { name: "Navegação rápida" });
-  await expect(dialog).toBeVisible();
-
-  await page.getByPlaceholder("Digite para filtrar…").fill("Contato");
-  await expect(dialog.getByRole("option", { name: /Contato/i })).toBeVisible();
-  await dialog.getByRole("option", { name: /Contato/i }).click();
-  await expect(page).toHaveURL(/\/contato$/);
+test("mobile: nav fits without horizontal scroll", async ({ page }) => {
+  await page.setViewportSize({ width: 390, height: 844 });
+  for (const path of ["/", "/sobre", "/projetos", "/contato"]) {
+    await page.goto(path);
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, path).toBeLessThanOrEqual(0);
+    await expect(
+      page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Contato" }),
+    ).toBeInViewport();
+  }
 });
 
 test("opengraph image renders as a PNG", async ({ request }) => {

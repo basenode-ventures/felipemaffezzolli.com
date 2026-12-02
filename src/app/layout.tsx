@@ -1,20 +1,14 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo, IBM_Plex_Sans } from "next/font/google";
+import { Archivo } from "next/font/google";
 import { PostHogProvider } from "@/components/posthog-provider";
-import { SiteShell } from "@/components/site-shell";
+import { SiteHeader } from "@/components/site-header";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const display = Archivo({
+const archivo = Archivo({
   subsets: ["latin"],
-  variable: "--font-display",
-  display: "swap",
-});
-
-const sans = IBM_Plex_Sans({
-  subsets: ["latin"],
-  weight: ["400", "500", "600"],
-  variable: "--font-sans",
+  axes: ["wdth"],
+  variable: "--font-archivo",
   display: "swap",
 });
 
@@ -64,10 +58,11 @@ export default function RootLayout({
   children: React.ReactNode;
 }>) {
   return (
-    <html lang={SITE.locale} className={`${display.variable} ${sans.variable}`}>
+    <html lang={SITE.locale} className={archivo.variable}>
       <body>
         <PostHogProvider>
-          <SiteShell>{children}</SiteShell>
+          <SiteHeader />
+          {children}
         </PostHogProvider>
       </body>
     </html>

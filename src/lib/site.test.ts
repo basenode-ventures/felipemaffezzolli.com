@@ -11,7 +11,7 @@ import {
 describe("site content", () => {
   it("exposes the canonical identity", () => {
     expect(SITE.name).toBe("Felipe Maffezzolli");
-    expect(SITE.subtitle).toBe("Fundador e construtor");
+    expect(SITE.subtitle).toBe("Fundador da Hub XP");
     expect(SITE.email).toBe("felipe@hubxp.com.br");
     expect(SITE.url).toBe("https://www.felipemaffezzolli.com");
     expect(SITE.locale).toBe("pt-BR");
@@ -63,13 +63,13 @@ describe("site content", () => {
     expect(roles[0]).toMatchObject({
       title: "Fundador",
       org: "Hub XP",
-      period: "set 2021 — presente",
+      period: "set 2021 a hoje",
       location: "São Paulo",
     });
     expect(roles[1]).toMatchObject({
-      title: "Content Creator",
+      title: "Criador de conteúdo",
       org: "Rocketseat Experts Club",
-      period: "jun 2021 — mai 2024",
+      period: "jun 2021 a mai 2024",
     });
   });
 
@@ -95,6 +95,13 @@ describe("site content", () => {
       href: "https://7group.com.br",
     });
     expect(projects.some((p) => p.name === "Seven Pass")).toBe(false);
+  });
+
+  it("keeps internal notes and em dashes out of visitor-facing copy", () => {
+    const copy = JSON.stringify([SITE, navItems, roles, projects, aboutIntro]);
+    expect(copy).not.toContain("—");
+    expect(copy).not.toMatch(/sem métricas inventadas|verificad/i);
+    expect(copy).not.toMatch(/software factory|Content Creator/i);
   });
 
   it("has a short Portuguese about intro", () => {
