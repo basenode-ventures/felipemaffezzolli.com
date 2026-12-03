@@ -4,7 +4,7 @@
 
 .label {
   margin: 0 0 1rem;
-  color: rgba(243, 240, 234, 0.4);
+  color: var(--dim);
   font-size: 0.75rem;
   font-weight: 500;
   letter-spacing: 0.18em;
