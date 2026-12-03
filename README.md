@@ -1,8 +1,8 @@
 # Felipe Maffezzolli
 
-Personal site for [www.felipemaffezzolli.com](https://www.felipemaffezzolli.com).
+Personal site of Felipe Maffezzolli, empreendedor global: [www.felipemaffezzolli.com](https://www.felipemaffezzolli.com).
 
-Portuguese UI with home, about and contact. Built with Next.js for Vercel. The canonical host is `www.felipemaffezzolli.com` (the apex redirects there).
+Portuguese UI with home, about, manifesto and contact. Built with Next.js for Vercel. The canonical host is `www.felipemaffezzolli.com` (the apex redirects there).
 
 ## Deploy on Vercel
 

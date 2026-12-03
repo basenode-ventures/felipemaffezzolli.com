@@ -26,7 +26,9 @@ html {
 body {
   margin: 0;
   min-height: 100%;
-  background: var(--bg);
+  background:
+    radial-gradient(ellipse 80% 50% at 50% -20%, rgba(236, 232, 225, 0.07), transparent 60%),
+    var(--bg);
   color: var(--fg);
   font-family: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
   font-synthesis: none;

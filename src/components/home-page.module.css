@@ -1,10 +1,12 @@
 .main {
+  position: relative;
+  z-index: 1;
   padding: 0 var(--pad) var(--pad);
 }
 
 .name {
   display: grid;
-  margin: clamp(2rem, 8vh, 6rem) 0 clamp(2.5rem, 7vh, 5rem);
+  margin: clamp(2rem, 8vh, 6rem) 0 clamp(2rem, 6vh, 4rem);
   font-size: clamp(3.6rem, 19.4vw, 20rem);
   font-weight: 800;
   line-height: 0.8;
@@ -13,6 +15,33 @@
   font-variation-settings: "wdth" 62;
 }
 
+.name span {
+  animation: rise 0.85s var(--ease) both;
+}
+
 .name span:first-child {
   padding-left: 0.04em;
+  animation-delay: 0.04s;
+}
+
+.name span:last-child {
+  color: rgba(243, 240, 234, 0.58);
+  animation-delay: 0.12s;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.1rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .name span {
+    animation: none;
+  }
 }

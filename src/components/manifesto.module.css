@@ -1,0 +1,131 @@
+.section {
+  position: relative;
+  margin: 0 calc(var(--pad) * -1) clamp(4rem, 12vh, 8rem);
+  padding: 0;
+}
+
+.header {
+  padding: 0 var(--pad) clamp(2rem, 6vh, 4rem);
+}
+
+.eyebrow {
+  margin: 0 0 1rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.title {
+  margin: 0;
+  max-width: 12ch;
+  font-size: clamp(3.2rem, 12vw, 9rem);
+  font-weight: 800;
+  line-height: 0.88;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 62;
+}
+
+.lead {
+  max-width: 36rem;
+  margin: 1.5rem 0 0;
+  color: var(--dim);
+  font-size: clamp(1.05rem, 1.4vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.link {
+  color: var(--fg);
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.25em;
+}
+
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  min-height: 100svh;
+  display: grid;
+  align-items: center;
+  padding: 0 var(--pad);
+  border-top: 1px solid var(--rule);
+}
+
+.card {
+  position: sticky;
+  top: 18vh;
+  display: grid;
+  gap: 1.25rem;
+  max-width: 58rem;
+  padding: 1.5rem 0 4rem;
+}
+
+.index {
+  margin: 0;
+  color: var(--dim);
+  font-size: clamp(0.95rem, 1.2vw, 1.1rem);
+  font-variant-numeric: tabular-nums;
+  letter-spacing: 0.08em;
+}
+
+.heading {
+  margin: 0;
+  font-size: clamp(3rem, 11vw, 8.5rem);
+  font-weight: 800;
+  line-height: 0.86;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 58;
+  animation: rise 0.8s var(--ease) both;
+}
+
+.body {
+  margin: 0;
+  max-width: 38rem;
+  color: var(--dim);
+  font-size: clamp(1.15rem, 1.8vw, 1.55rem);
+  line-height: 1.45;
+  animation: rise 0.9s var(--ease) 0.05s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.25rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
+}
+
+@media (max-width: 760px) {
+  .card {
+    top: 12vh;
+    gap: 1rem;
+  }
+
+  .heading {
+    font-size: clamp(2.6rem, 16vw, 4.5rem);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .heading,
+  .body {
+    animation: none;
+  }
+
+  .card {
+    position: static;
+  }
+
+  .item {
+    min-height: auto;
+    padding: 2.5rem var(--pad);
+  }
+}
