@@ -2,7 +2,7 @@
 
 Personal site for [www.felipemaffezzolli.com](https://www.felipemaffezzolli.com).
 
-Portuguese UI with home, about, projects and contact. Built with Next.js for Vercel. The canonical host is `www.felipemaffezzolli.com` (the apex redirects there).
+Portuguese UI with home, about and contact. Built with Next.js for Vercel. The canonical host is `www.felipemaffezzolli.com` (the apex redirects there).
 
 ## Deploy on Vercel
 
@@ -51,5 +51,4 @@ Open [http://localhost:3000](http://localhost:3000).
 | --- | --- |
 | `/` | Home |
 | `/sobre` | Bio + career timeline |
-| `/projetos` | Companies and products |
 | `/contato` | Verified social links |

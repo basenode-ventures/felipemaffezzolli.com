@@ -11,16 +11,17 @@ test("home shows name, subtitle, sections and navigation", async ({ page }) => {
   await expect(h1).toHaveText("Felipe Maffezzolli");
   await expect(page.getByText("Fundador da Hub XP").first()).toBeVisible();
 
-  for (const name of ["Projetos", "Trajetória", "Contato"]) {
+  for (const name of ["Trajetória", "Contato"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
+  await expect(page.getByRole("heading", { level: 2, name: "Projetos" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Hub XP", exact: true }).first())
     .toHaveAttribute("href", "https://www.hubxp.com.br");
 
   const nav = page.getByRole("navigation", { name: "Principal" });
   await expect(nav.getByRole("link", { name: "Sobre" })).toHaveAttribute("href", "/sobre");
-  await expect(nav.getByRole("link", { name: "Projetos" })).toHaveAttribute("href", "/projetos");
   await expect(nav.getByRole("link", { name: "Contato" })).toHaveAttribute("href", "/contato");
+  await expect(nav.getByRole("link", { name: "Projetos" })).toHaveCount(0);
 });
 
 test("nav works and marks the current page", async ({ page }) => {
@@ -44,27 +45,9 @@ test("about page lists verified roles in Portuguese", async ({ page }) => {
   await expect(page.getByText(/software factory|Content Creator/i)).toHaveCount(0);
 });
 
-test("projects page lists companies with working links", async ({ page }) => {
-  await page.goto("/projetos");
-
-  await expect(page.getByRole("heading", { level: 1, name: "O que construo" })).toBeVisible();
-
-  const expected: Record<string, string> = {
-    "Hub XP": "https://www.hubxp.com.br",
-    Élégant: "https://elegant.club",
-    "4ever": "https://use4ever.com",
-    Prontu: "https://useprontu.com.br",
-    "7Group": "https://7group.com.br",
-  };
-  for (const [name, href] of Object.entries(expected)) {
-    const heading = page.getByRole("heading", { level: 2, name });
-    await expect(heading).toBeVisible();
-    await expect(heading.getByRole("link", { name })).toHaveAttribute("href", href);
-  }
-  await expect(
-    page.getByText("Produtora 360º de eventos corporativos e sociais."),
-  ).toBeVisible();
-  await expect(page.getByText(/métricas inventadas/)).toHaveCount(0);
+test("projects route is gone", async ({ page }) => {
+  const response = await page.goto("/projetos");
+  expect(response?.status()).toBe(404);
 });
 
 test("contact page exposes verified channels", async ({ page }) => {
@@ -91,7 +74,7 @@ test("contact page exposes verified channels", async ({ page }) => {
 
 test("mobile: nav fits without horizontal scroll", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["/", "/sobre", "/projetos", "/contato"]) {
+  for (const path of ["/", "/sobre", "/contato"]) {
     await page.goto(path);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

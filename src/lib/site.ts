@@ -18,12 +18,6 @@ export type Role = {
   summary: string;
 };
 
-export type Project = {
-  name: string;
-  summary: string;
-  href?: string;
-};
-
 export const SITE = {
   name: "Felipe Maffezzolli",
   subtitle: "Fundador da Hub XP",
@@ -32,17 +26,13 @@ export const SITE = {
   email: "felipe@hubxp.com.br",
   locale: "pt-BR",
   description:
-    "Felipe Maffezzolli, fundador da Hub XP. Sobre, projetos e contato.",
+    "Felipe Maffezzolli, fundador da Hub XP. Sobre, trajetória e contato.",
 } as const;
 
 export const navItems: NavItem[] = [
   {
     label: "Sobre",
     href: "/sobre",
-  },
-  {
-    label: "Projetos",
-    href: "/projetos",
   },
   {
     label: "Contato",
@@ -66,35 +56,6 @@ export const roles: Role[] = [
     location: "Remoto",
     period: "jun 2021 a mai 2024",
     summary: "Aulas práticas de backend em vídeo.",
-  },
-];
-
-export const projects: Project[] = [
-  {
-    name: "Hub XP",
-    summary:
-      "Fábrica de software e talentos: mobile, web, cloud e agentes de IA.",
-    href: "https://www.hubxp.com.br",
-  },
-  {
-    name: "Élégant",
-    summary: "Eventos exclusivos B2B2C por convite.",
-    href: "https://elegant.club",
-  },
-  {
-    name: "4ever",
-    summary: "Cápsula do tempo para memórias.",
-    href: "https://use4ever.com",
-  },
-  {
-    name: "Prontu",
-    summary: "Produto digital em saúde.",
-    href: "https://useprontu.com.br",
-  },
-  {
-    name: "7Group",
-    summary: "Produtora 360º de eventos corporativos e sociais.",
-    href: "https://7group.com.br",
   },
 ];
 
