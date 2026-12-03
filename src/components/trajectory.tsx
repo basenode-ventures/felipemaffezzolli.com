@@ -7,7 +7,7 @@ export function Trajectory() {
       <div className={styles.copy}>
         <p className={styles.eyebrow}>Percurso</p>
         <h2 id="trajectory-title" className={styles.title}>
-          Órbita
+          <span className={styles.titleLead}>Órbita</span>
         </h2>
         <p className={styles.lead}>
           Quatro estágios. Uma direção: construir.
@@ -20,10 +20,12 @@ export function Trajectory() {
             <span className={styles.marker} aria-hidden="true">
               {String(index + 1).padStart(2, "0")}
             </span>
-            <span className={styles.label}>{step.label}</span>
-            {index < trajectory.length - 1 ? (
-              <span className={styles.arc} aria-hidden="true" />
-            ) : null}
+            <div className={styles.text}>
+              <span className={styles.label}>{step.label}</span>
+              {step.detail ? (
+                <span className={styles.detail}>{step.detail}</span>
+              ) : null}
+            </div>
           </li>
         ))}
       </ol>

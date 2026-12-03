@@ -11,10 +11,11 @@ export function Manifesto() {
       <header className={styles.header}>
         <p className={styles.eyebrow}>Manifesto</p>
         <h2 id="manifesto-title" className={styles.title}>
-          Como eu penso
+          <span className={styles.titleLead}>Como eu</span>{" "}
+          <span className={styles.titleRest}>penso</span>
         </h2>
         <p className={styles.lead}>
-          Princípios que guiam o que construo, incluindo a{" "}
+          O núcleo deste site. Princípios que guiam o que construo, incluindo a{" "}
           <a
             href={basenodeLink.href}
             target="_blank"
@@ -31,7 +32,9 @@ export function Manifesto() {
         {manifestoPrinciples.map((principle, index) => (
           <li key={principle.title} className={styles.item}>
             <article className={styles.card}>
-              <p className={styles.index}>{principleIndex(index)}</p>
+              <p className={styles.index} aria-hidden="true">
+                {principleIndex(index)}
+              </p>
               <h3 className={styles.heading}>{principle.title}</h3>
               <p className={styles.body}>{principle.body}</p>
             </article>

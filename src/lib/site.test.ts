@@ -2,11 +2,15 @@ import { describe, expect, it } from "vitest";
 import {
   SITE,
   aboutIntro,
+  ambitionScale,
   contactLinks,
+  heroLine,
   manifestoPrinciples,
   navItems,
   roles,
+  scaleStats,
   trajectory,
+  ventures,
 } from "./site";
 
 describe("site content", () => {
@@ -69,27 +73,37 @@ describe("site content", () => {
     });
   });
 
-  it("keeps internal notes and em dashes out of visitor-facing copy", () => {
+  it("keeps internal notes and banned claims out of visitor-facing copy", () => {
     const copy = JSON.stringify([
       SITE,
       navItems,
       roles,
       aboutIntro,
+      heroLine,
       manifestoPrinciples,
       trajectory,
+      scaleStats,
+      ambitionScale,
+      ventures.filter((v) => !v.todo),
     ]);
     expect(copy).not.toContain("—");
     expect(copy).not.toMatch(/sem métricas inventadas|verificad/i);
     expect(copy).not.toMatch(/software factory|Content Creator/i);
     expect(copy).not.toMatch(/\bformado\b|\bengenheiro\b/i);
     expect(copy).not.toMatch(/São Paulo/);
+    expect(copy).not.toMatch(/Elon|SpaceX|Tesla|Musk/i);
   });
 
-  it("has a short Portuguese about intro without local anchoring", () => {
-    expect(aboutIntro.length).toBeGreaterThan(0);
+  it("frames Felipe as a frontier builder without local anchoring", () => {
     expect(aboutIntro[0]).toMatch(/empreendedor global/i);
+    expect(aboutIntro[0]).toMatch(/Brasileiro/i);
+    expect(aboutIntro[0]).toMatch(/várias empresas/i);
+    expect(aboutIntro.join(" ")).toMatch(/3 anos/i);
+    expect(aboutIntro.join(" ")).toMatch(/matemática aplicada/i);
+    expect(aboutIntro.join(" ")).toMatch(/sem me formar/i);
     expect(aboutIntro.join(" ")).not.toMatch(/fundador da Hub XP/i);
     expect(aboutIntro.join(" ")).not.toMatch(/São Paulo/);
+    expect(heroLine.lead).toMatch(/fronteira/i);
     for (const paragraph of aboutIntro) {
       expect(paragraph.length).toBeGreaterThan(20);
     }
@@ -113,12 +127,46 @@ describe("site content", () => {
     }
   });
 
-  it("exposes the career orbit without claiming graduation", () => {
+  it("exposes the career orbit with aerospace detail and no graduation claim", () => {
     expect(trajectory.map((step) => step.label)).toEqual([
       "Engenharia Aeroespacial",
       "Mercado Financeiro",
       "Tecnologia",
       "Empreendedorismo",
     ]);
+    expect(trajectory[0].detail).toMatch(/3 anos/i);
+    expect(trajectory[0].detail).toMatch(/sem se formar/i);
+  });
+
+  it("only exposes verifiable scale numbers", () => {
+    expect(scaleStats).toEqual([
+      {
+        value: "03",
+        label: "anos de engenharia aeroespacial",
+        note: "sem se formar",
+      },
+      {
+        value: "04",
+        label: "estágios da órbita",
+      },
+      {
+        value: "07",
+        label: "princípios do manifesto",
+      },
+    ]);
+  });
+
+  it("keeps ambition framing sparse and first-person adjacent", () => {
+    expect(ambitionScale).toHaveLength(3);
+    expect(ambitionScale.map((level) => level.roman)).toEqual(["I", "II", "III"]);
+  });
+
+  it("lists only known ventures publicly and keeps TODOs marked", () => {
+    const live = ventures.filter((venture) => !venture.todo);
+    expect(live.map((venture) => venture.name)).toEqual([
+      "Hub XP",
+      "basenode.ventures",
+    ]);
+    expect(ventures.some((venture) => venture.todo)).toBe(true);
   });
 });

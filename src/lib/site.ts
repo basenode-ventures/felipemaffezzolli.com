@@ -25,6 +25,26 @@ export type ManifestoPrinciple = {
 
 export type TrajectoryStep = {
   label: string;
+  detail?: string;
+};
+
+export type ScaleStat = {
+  value: string;
+  label: string;
+  note?: string;
+};
+
+export type AmbitionLevel = {
+  roman: string;
+  title: string;
+  body: string;
+};
+
+export type Venture = {
+  name: string;
+  href?: string;
+  /** Set true for placeholders waiting on Felipe. */
+  todo?: boolean;
 };
 
 export const SITE = {
@@ -35,7 +55,7 @@ export const SITE = {
   email: "felipe@hubxp.com.br",
   locale: "pt-BR",
   description:
-    "Felipe Maffezzolli, empreendedor global. Sobre, manifesto, trajetória e contato.",
+    "Felipe Maffezzolli, empreendedor global. Constrói na fronteira: tecnologia, IA e problemas difíceis.",
 } as const;
 
 export const navItems: NavItem[] = [
@@ -106,15 +126,85 @@ export const contactLinks: SiteLink[] = [
 ];
 
 export const aboutIntro = [
-  "Sou Felipe Maffezzolli, empreendedor global. Construo e invisto em empresas de tecnologia.",
-  "Da engenharia aeroespacial ao mercado financeiro, da tecnologia ao empreendedorismo.",
+  "Sou Felipe Maffezzolli, empreendedor global. Brasileiro. Construo várias empresas ao mesmo tempo em tecnologia, IA e problemas difíceis.",
+  "Engenharia aeroespacial por 3 anos, sem me formar. Especialização em matemática aplicada. Depois mercado financeiro, tecnologia e empreendedorismo.",
 ] as const;
 
+export const heroLine = {
+  lead: "Construo na fronteira.",
+  rest: "Tecnologia, IA e problemas difíceis, em escala civilizacional.",
+} as const;
+
 export const trajectory: TrajectoryStep[] = [
-  { label: "Engenharia Aeroespacial" },
-  { label: "Mercado Financeiro" },
-  { label: "Tecnologia" },
-  { label: "Empreendedorismo" },
+  {
+    label: "Engenharia Aeroespacial",
+    detail: "3 anos, sem se formar",
+  },
+  {
+    label: "Mercado Financeiro",
+  },
+  {
+    label: "Tecnologia",
+    detail: "Matemática aplicada",
+  },
+  {
+    label: "Empreendedorismo",
+  },
+];
+
+/** Only verifiable counts already in this site. */
+export const scaleStats: ScaleStat[] = [
+  {
+    value: "03",
+    label: "anos de engenharia aeroespacial",
+    note: "sem se formar",
+  },
+  {
+    value: "04",
+    label: "estágios da órbita",
+  },
+  {
+    value: "07",
+    label: "princípios do manifesto",
+  },
+];
+
+/**
+ * Ambition framing in Felipe's voice.
+ * Visual pattern inspired by civilizational scale rows; not a claim of status.
+ */
+export const ambitionScale: AmbitionLevel[] = [
+  {
+    roman: "I",
+    title: "Empresa",
+    body: "Construir e escalar negócios de tecnologia.",
+  },
+  {
+    roman: "II",
+    title: "Fronteira",
+    body: "Atacar problemas difíceis em IA e hard tech.",
+  },
+  {
+    roman: "III",
+    title: "Civilização",
+    body: "Espalhar conhecimento e aumentar a superfície do possível.",
+  },
+];
+
+export const ventures: Venture[] = [
+  {
+    name: "Hub XP",
+    href: "https://www.hubxp.com.br",
+  },
+  {
+    name: "basenode.ventures",
+    href: "https://basenode.ventures",
+  },
+  // TODO(felipe): confirm additional company names/URLs to list here
+  {
+    name: "TODO: próxima empresa",
+    todo: true,
+  },
 ];
 
 export const manifestoPrinciples: ManifestoPrinciple[] = [

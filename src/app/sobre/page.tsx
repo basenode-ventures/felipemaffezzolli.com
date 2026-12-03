@@ -8,7 +8,7 @@ import { Trajectory } from "@/components/trajectory";
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Bio e trajetória de Felipe Maffezzolli, empreendedor global.",
+    "Bio e trajetória de Felipe Maffezzolli, empreendedor global. Constrói na fronteira.",
   alternates: { canonical: "/sobre" },
 };
 

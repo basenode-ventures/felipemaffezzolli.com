@@ -10,16 +10,25 @@ test("home shows name, subtitle, sections and navigation", async ({ page }) => {
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toHaveText("Felipe Maffezzolli");
   await expect(page.getByText("Empreendedor global").first()).toBeVisible();
+  await expect(page.getByText("Construo na fronteira.")).toBeVisible();
   await expect(page.getByText("Fundador da Hub XP")).toHaveCount(0);
   await expect(page.getByText(/São Paulo/)).toHaveCount(0);
+  await expect(page.getByText(/Elon|SpaceX|Tesla|Musk/i)).toHaveCount(0);
 
-  for (const name of ["Órbita", "Como eu penso", "Trajetória", "Contato"]) {
+  for (const name of [
+    "Penso em escala civilizacional.",
+    "Como eu penso",
+    "Órbita",
+    "O que construo",
+    "Trajetória",
+    "Contato",
+  ]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
   await expect(page.getByRole("heading", { level: 2, name: "Projetos" })).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Hub XP", exact: true }).first())
     .toHaveAttribute("href", "https://www.hubxp.com.br");
-  await expect(page.getByRole("link", { name: "basenode.ventures" }))
+  await expect(page.getByRole("link", { name: "basenode.ventures" }).first())
     .toHaveAttribute("href", "https://basenode.ventures");
 
   const nav = page.getByRole("navigation", { name: "Principal" });
@@ -36,9 +45,10 @@ test("home manifesto lists numbered principles", async ({ page }) => {
   await expect(page.getByRole("heading", { level: 3, name: "O prêmio" })).toBeVisible();
   await expect(page.getByText(/máquina de vendas/i)).toBeVisible();
   await expect(page.getByText(/S = 4πr²/)).toBeVisible();
+  await expect(page.getByText(/O núcleo deste site/i)).toBeVisible();
 });
 
-test("home orbit shows career path", async ({ page }) => {
+test("home orbit and scale use only verifiable facts", async ({ page }) => {
   await page.goto("/");
 
   for (const label of [
@@ -49,7 +59,12 @@ test("home orbit shows career path", async ({ page }) => {
   ]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
+  await expect(page.getByText("3 anos, sem se formar")).toBeVisible();
+  await expect(page.getByText("Matemática aplicada", { exact: true })).toBeVisible();
+  await expect(page.getByText("anos de engenharia aeroespacial")).toBeVisible();
+  await expect(page.getByText("princípios do manifesto")).toBeVisible();
   await expect(page.getByText(/\bformado\b|\bengenheiro\b/i)).toHaveCount(0);
+  await expect(page.getByText("TODO:")).toHaveCount(0);
 });
 
 test("nav works and marks the current page", async ({ page }) => {
@@ -67,6 +82,7 @@ test("about page lists verified roles in Portuguese", async ({ page }) => {
 
   await expect(page.getByRole("heading", { level: 1, name: "Quem eu sou" })).toBeVisible();
   await expect(page.getByText(/empreendedor global/i).first()).toBeVisible();
+  await expect(page.getByText(/Brasileiro/i).first()).toBeVisible();
   await expect(page.getByText("Rocketseat Experts Club")).toBeVisible();
   await expect(page.getByText("set 2021 a hoje")).toBeVisible();
   await expect(page.getByText(/Criador de conteúdo/)).toBeVisible();
@@ -74,6 +90,7 @@ test("about page lists verified roles in Portuguese", async ({ page }) => {
   await expect(page.getByText(/software factory|Content Creator/i)).toHaveCount(0);
   await expect(page.getByText(/São Paulo/)).toHaveCount(0);
   await expect(page.getByText(/\bformado\b|\bengenheiro\b/i)).toHaveCount(0);
+  await expect(page.getByText(/Elon|SpaceX|Tesla|Musk/i)).toHaveCount(0);
 });
 
 test("projects route is gone", async ({ page }) => {
