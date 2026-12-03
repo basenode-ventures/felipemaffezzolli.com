@@ -10,6 +10,11 @@
   margin: 0;
 }
 
+.portrait {
+  grid-column: 1 / span 3;
+  grid-row: 1 / span 2;
+}
+
 .lede {
   grid-column: 4 / -1;
   max-width: 19em;
@@ -35,5 +40,11 @@
   .lede,
   .body {
     grid-column: 1;
+  }
+
+  .portrait {
+    grid-column: 1;
+    grid-row: auto;
+    width: 60%;
   }
 }

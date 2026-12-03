@@ -30,10 +30,45 @@
   animation-delay: 0.12s;
 }
 
-.line {
-  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
-  color: var(--dim);
+.byline {
+  display: flex;
+  align-items: center;
+  gap: 1.25rem;
+  margin-top: clamp(1.5rem, 4vh, 2.5rem);
   animation: settle 1.2s var(--ease) 0.7s both;
+}
+
+.line {
+  margin: 0;
+  color: var(--dim);
+}
+
+.lead {
+  max-width: 19em;
+  margin: 0 0 clamp(3rem, 8vh, 5rem);
+  font-size: var(--text-statement);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 85;
+  text-wrap: balance;
+}
+
+.more {
+  display: inline-block;
+  margin-top: 2.5rem;
+  padding: 0.5rem 0;
+  font-size: var(--text-small);
+  font-weight: 500;
+  text-decoration: underline;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.35em;
+  text-decoration-color: var(--rule);
+  transition: text-decoration-color 0.3s var(--ease);
+}
+
+.more:hover {
+  text-decoration-color: currentColor;
 }
 
 @keyframes surface {
@@ -63,7 +98,7 @@
 
 @media (prefers-reduced-motion: reduce) {
   .name span,
-  .line {
+  .byline {
     animation: none;
   }
 }

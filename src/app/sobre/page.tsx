@@ -1,6 +1,7 @@
 import type { Metadata } from "next";
 import { Intro } from "@/components/intro";
 import { PageFrame } from "@/components/page-frame";
+import { Projects } from "@/components/projects";
 import { RoleList } from "@/components/role-list";
 import { Section } from "@/components/section";
 import { Trajectory } from "@/components/trajectory";
@@ -21,6 +22,9 @@ export default function SobrePage() {
       </Section>
       <Section index="02" title="Trabalho">
         <RoleList />
+      </Section>
+      <Section index="03" title="Empresas">
+        <Projects />
       </Section>
     </PageFrame>
   );

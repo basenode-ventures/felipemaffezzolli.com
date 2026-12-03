@@ -29,11 +29,23 @@ export type TrajectoryStep = {
   detail?: string;
 };
 
-export type Venture = {
+export type Project = {
   name: string;
   href: string;
-  note: string;
+  line: string;
+  /** White SVG from public/images/logos, intrinsic size from its viewBox. */
+  logo: { src: string; width: number; height: number; /** optical correction for padded artwork */ scale?: number };
 };
+
+/** The one place the portrait lives. Swap these files and numbers to change it site-wide. */
+export const PORTRAIT = {
+  src: "/images/portrait/avatar-512.jpg",
+  webpSrcSet:
+    "/images/portrait/avatar-256.webp 256w, /images/portrait/avatar-512.webp 512w",
+  width: 512,
+  height: 512,
+  alt: "Felipe Maffezzolli",
+} as const;
 
 export const SITE = {
   name: "Felipe Maffezzolli",
@@ -47,14 +59,11 @@ export const SITE = {
 } as const;
 
 export const navItems: NavItem[] = [
-  {
-    label: "Sobre",
-    href: "/sobre",
-  },
-  {
-    label: "Contato",
-    href: "/contato",
-  },
+  { label: "Sobre", href: "/sobre" },
+  { label: "Na mídia", href: "/na-midia" },
+  { label: "Mentoria", href: "/mentoria" },
+  { label: "Setup", href: "/setup" },
+  { label: "Contato", href: "/contato" },
 ];
 
 export const roles: Role[] = [
@@ -137,16 +146,30 @@ export const trajectory: TrajectoryStep[] = [
   },
 ];
 
-export const ventures: Venture[] = [
+export const projects: Project[] = [
   {
     name: "Hub XP",
     href: "https://www.hubxp.com.br",
-    note: "Desde 2021",
+    line: "Software, IA e engenharia sob medida para empresas.",
+    logo: { src: "/images/logos/hubxp-white.svg", width: 733, height: 227 },
   },
   {
     name: "basenode.ventures",
     href: "https://basenode.ventures",
-    note: "Agora",
+    line: "Empresas na fronteira do conhecimento.",
+    logo: { src: "/images/logos/basenode-white.svg", width: 706, height: 102 },
+  },
+  {
+    name: "Élégant",
+    href: "https://elegant.club",
+    line: "Experiências por convite para marcas e clientes de alta renda.",
+    logo: { src: "/images/logos/elegant-white.svg", width: 304, height: 72 },
+  },
+  {
+    name: "7Group",
+    href: "https://7group.com.br",
+    line: "Produtora de eventos corporativos e sociais.",
+    logo: { src: "/images/logos/7group-white.svg", width: 960, height: 790, scale: 1.3 },
   },
 ];
 

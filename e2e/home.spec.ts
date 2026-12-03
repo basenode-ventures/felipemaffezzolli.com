@@ -17,25 +17,84 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
     page.getByText(/empreendedor global|escala civilizacional|várias empresas/i),
   ).toHaveCount(0);
 
-  for (const name of ["Manifesto", "Empresas", "Contato"]) {
+  await expect(page.getByRole("img", { name: "Felipe Maffezzolli" }).first()).toBeVisible();
+  for (const name of ["Manifesto", "Empresas", "Na mídia", "Mentoria", "Contato"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
   }
   await expect(page.getByRole("heading", { level: 2, name: "Projetos" })).toHaveCount(0);
-  await expect(page.getByRole("link", { name: "Hub XP", exact: true }).first())
-    .toHaveAttribute("href", "https://www.hubxp.com.br");
-  await expect(page.getByRole("link", { name: "basenode.ventures" }).first())
-    .toHaveAttribute("href", "https://basenode.ventures");
+
+  const companies: Record<string, string> = {
+    "Hub XP": "https://www.hubxp.com.br",
+    "basenode.ventures": "https://basenode.ventures",
+    "Élégant": "https://elegant.club",
+    "7Group": "https://7group.com.br",
+  };
+  const empresas = page.getByRole("region", { name: "Empresas" });
+  for (const [name, href] of Object.entries(companies)) {
+    const link = empresas.getByRole("link", { name: new RegExp(`^${name}`) });
+    await expect(link).toHaveAttribute("href", href);
+    await expect(link).toHaveAttribute("rel", "noopener noreferrer");
+  }
+
+  await expect(page.getByRole("region", { name: "Na mídia" }).getByRole("listitem")).toHaveCount(3);
+  await expect(page.getByRole("link", { name: "Todas as publicações" })).toHaveAttribute("href", "/na-midia");
+  await expect(page.getByRole("link", { name: "Ver os formatos" })).toHaveAttribute("href", "/mentoria");
+  await expect(page.getByRole("link", { name: "O que uso no dia a dia" })).toHaveAttribute("href", "/setup");
 
   const nav = page.getByRole("navigation", { name: "Principal" });
-  await expect(nav.getByRole("link", { name: "Sobre" })).toHaveAttribute("href", "/sobre");
-  await expect(nav.getByRole("link", { name: "Contato" })).toHaveAttribute("href", "/contato");
+  for (const [name, href] of [
+    ["Sobre", "/sobre"],
+    ["Na mídia", "/na-midia"],
+    ["Mentoria", "/mentoria"],
+    ["Setup", "/setup"],
+    ["Contato", "/contato"],
+  ]) {
+    await expect(nav.getByRole("link", { name })).toHaveAttribute("href", href);
+  }
   await expect(nav.getByRole("link", { name: "Projetos" })).toHaveCount(0);
+});
+
+test("na mídia lists every publication and marks brand content", async ({ page }) => {
+  await page.goto("/na-midia");
+
+  await expect(page.getByRole("heading", { level: 1, name: "Na mídia" })).toBeVisible();
+  await expect(page.getByRole("main").getByRole("listitem")).toHaveCount(10);
+  await expect(page.getByText("conteúdo de marca")).toHaveCount(2);
+  await expect(page.locator("main time").first()).toHaveText("19/10/2026");
+  await expect(page.locator("main time").last()).toHaveText("16/07/2026");
+});
+
+test("mentoria shows three tiers and applies by e-mail", async ({ page }) => {
+  await page.goto("/mentoria");
+
+  for (const name of ["Sessão de Fronteira", "Programa 90 dias", "Advisory"]) {
+    await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
+    await expect(page.getByRole("link", { name: `Aplicar para ${name}` })).toHaveAttribute(
+      "href",
+      `mailto:felipe@hubxp.com.br?subject=${encodeURIComponent(`Mentoria — ${name}`)}`,
+    );
+  }
+  await expect(page.getByText("a partir de R$ 15.000")).toBeVisible();
+  await expect(page.getByText(/Vagas limitadas\. Conversa inicial/)).toBeVisible();
+  await expect(page.getByText(/!/)).toHaveCount(0);
+});
+
+test("setup lists categories as headings", async ({ page }) => {
+  await page.goto("/setup");
+
+  await expect(page.getByRole("heading", { level: 1, name: "Setup" })).toBeVisible();
+  for (const name of ["Mesa e trabalho", "Câmera e criação", "Áudio", "Software e IA", "Viagem e dia a dia", "Leitura"]) {
+    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  }
+  await expect(page.getByText(/Herman Miller Aeron/)).toBeVisible();
 });
 
 test("home manifesto states ideas, not claims", async ({ page }) => {
   await page.goto("/");
 
-  await expect(page.getByRole("heading", { level: 3 })).toHaveCount(6);
+  await expect(
+    page.getByRole("region", { name: "Manifesto" }).getByRole("heading", { level: 3 }),
+  ).toHaveCount(6);
   await expect(page.getByRole("heading", { level: 3, name: "Agora" })).toBeVisible();
   await expect(page.getByRole("heading", { level: 3, name: "Progresso" })).toBeVisible();
   await expect(page.getByText("S = 4πr²")).toBeVisible();
@@ -74,6 +133,7 @@ test("about page lists verified roles in Portuguese", async ({ page }) => {
   await page.goto("/sobre");
 
   await expect(page.getByRole("heading", { level: 1, name: "Sobre" })).toBeVisible();
+  await expect(page.getByRole("img", { name: "Felipe Maffezzolli" })).toBeVisible();
   await expect(page.getByText(/sem me formar/).first()).toBeVisible();
   await expect(page.getByText("Rocketseat Experts Club")).toBeVisible();
   await expect(page.getByText("set 2021 a hoje")).toBeVisible();
@@ -114,7 +174,7 @@ test("contact page exposes verified channels", async ({ page }) => {
 
 test("mobile: nav fits without horizontal scroll", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["/", "/sobre", "/contato"]) {
+  for (const path of ["/", "/sobre", "/na-midia", "/mentoria", "/setup", "/contato"]) {
     await page.goto(path);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

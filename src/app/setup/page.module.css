@@ -1,0 +1,41 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: var(--pad);
+  min-height: 4.5rem;
+  padding: 1.1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.text {
+  max-width: 40rem;
+  margin: 0;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.note {
+  color: var(--dim);
+}
+
+/* Product shots are dark objects on transparency: a pale plate keeps them legible on black. */
+.image {
+  flex: none;
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0.5rem;
+  object-fit: contain;
+  background: #d9d5ce;
+  border-radius: 2px;
+  filter: grayscale(1);
+  opacity: 0.85;
+}

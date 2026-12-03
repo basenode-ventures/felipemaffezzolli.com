@@ -1,0 +1,70 @@
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0 var(--pad);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.tier {
+  display: flex;
+  flex-direction: column;
+  padding-top: 1.75rem;
+  border-top: 1px solid var(--rule);
+}
+
+.name {
+  margin: 0;
+  font-size: clamp(1.5rem, 2.4vw, 2.25rem);
+  font-weight: 300;
+  line-height: 1.1;
+  letter-spacing: -0.03em;
+  font-variation-settings: "wdth" 85;
+}
+
+.price {
+  margin: 0.75rem 0 0;
+  color: var(--dim);
+  font-size: var(--text-small);
+  font-variant-numeric: tabular-nums;
+}
+
+.items {
+  flex: 1;
+  margin: 2rem 0 2.5rem;
+  padding: 0;
+  list-style: none;
+  font-size: var(--text-small);
+}
+
+.items li {
+  padding: 0.55rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.apply {
+  align-self: start;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  font-size: var(--text-small);
+  font-weight: 500;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease);
+}
+
+.apply:hover {
+  background: var(--fg);
+  color: var(--bg);
+}
+
+@media (max-width: 900px) {
+  .list {
+    grid-template-columns: minmax(0, 1fr);
+    row-gap: 3.5rem;
+  }
+
+  .items {
+    margin: 1.5rem 0 2rem;
+  }
+}
