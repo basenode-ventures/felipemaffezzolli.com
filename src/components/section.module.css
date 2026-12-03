@@ -1,0 +1,12 @@
+.section {
+  margin-bottom: clamp(5rem, 14vh, 10rem);
+}
+
+.label {
+  margin: 0 0 1rem;
+  color: var(--dim);
+  font-size: 0.8rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}

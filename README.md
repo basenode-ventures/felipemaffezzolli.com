@@ -2,7 +2,7 @@
 
 Personal site for [www.felipemaffezzolli.com](https://www.felipemaffezzolli.com).
 
-Portuguese UI with home, about, projects, contact, and a ⌘K command palette. Built with Next.js for Vercel. The canonical host is `www.felipemaffezzolli.com` (the apex redirects there).
+Portuguese UI with home, about and contact. Built with Next.js for Vercel. The canonical host is `www.felipemaffezzolli.com` (the apex redirects there).
 
 ## Deploy on Vercel
 
@@ -41,7 +41,7 @@ Open [http://localhost:3000](http://localhost:3000).
 ## Stack
 
 - Next.js (App Router) + TypeScript
-- Google fonts via `next/font` (Archivo + IBM Plex Sans)
+- Archivo (variable width) via `next/font`
 - Vitest + Playwright
 - Optional public env vars for Sentry and PostHog (see `.env.example`)
 
@@ -51,5 +51,4 @@ Open [http://localhost:3000](http://localhost:3000).
 | --- | --- |
 | `/` | Home |
 | `/sobre` | Bio + career timeline |
-| `/projetos` | Companies and products |
 | `/contato` | Verified social links |

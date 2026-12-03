@@ -1,55 +1,33 @@
 .main {
-  width: min(44rem, calc(100% - 2.5rem));
-  margin: 0 auto;
-  padding: clamp(2rem, 6vw, 4.5rem) 0 clamp(4rem, 10vw, 6rem);
-  animation: enter 520ms var(--ease) both;
+  padding: 0 var(--pad) var(--pad);
 }
 
 .header {
-  margin-bottom: clamp(2rem, 5vw, 3rem);
-  padding-bottom: clamp(1.25rem, 3vw, 1.75rem);
-  border-bottom: 1px solid var(--hairline);
+  margin: clamp(2rem, 8vh, 6rem) 0 clamp(2.5rem, 7vh, 5rem);
 }
 
 .eyebrow {
-  margin: 0 0 0.85rem;
-  color: var(--muted);
-  font-size: 0.72rem;
+  margin: 0 0 1rem;
+  color: var(--dim);
+  font-size: 0.8rem;
   font-weight: 600;
-  letter-spacing: 0.12em;
+  letter-spacing: 0.14em;
   text-transform: uppercase;
 }
 
 .title {
   margin: 0;
-  font-family: var(--font-display), "Helvetica Neue", Helvetica, Arial, sans-serif;
-  font-size: clamp(2.3rem, 5.5vw, 3.35rem);
-  font-weight: 600;
-  letter-spacing: -0.04em;
-  line-height: 1.05;
-  text-wrap: balance;
+  font-size: clamp(3.6rem, 12vw, 11rem);
+  font-weight: 800;
+  line-height: 0.85;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 62;
 }
 
 .lead {
-  margin: 0.9rem 0 0;
   max-width: 34rem;
-  color: var(--muted-strong);
-  font-size: 1.02rem;
-  line-height: 1.55;
-}
-
-.body {
-  display: grid;
-  gap: clamp(1.75rem, 4vw, 2.5rem);
-}
-
-@keyframes enter {
-  from {
-    opacity: 0;
-    transform: translateY(10px);
-  }
-  to {
-    opacity: 1;
-    transform: translateY(0);
-  }
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+  color: var(--dim);
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  line-height: 1.5;
 }

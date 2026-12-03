@@ -1,24 +1,22 @@
-import { SITE } from "@/lib/site";
+import { ContactLinks } from "@/components/contact-links";
+import { Intro } from "@/components/intro";
+import { RoleList } from "@/components/role-list";
+import { Section } from "@/components/section";
 import styles from "./home-page.module.css";
 
 export function HomePage() {
   return (
     <main className={styles.main}>
-      <section className={styles.hero} aria-labelledby="name">
-        <h1 id="name" className={styles.name}>
-          <span className={styles.first}>Felipe</span>
-          <span className={styles.last}>Maffezzolli</span>
-        </h1>
-        <p className={styles.subtitle}>{SITE.subtitle}</p>
-        <p className={styles.hint}>
-          Pressione{" "}
-          <kbd className={styles.kbd}>
-            <span>⌘</span>
-            <span>K</span>
-          </kbd>{" "}
-          ou use o menu para navegar.
-        </p>
-      </section>
+      <h1 className={styles.name}>
+        <span>Felipe</span> <span>Maffezzolli</span>
+      </h1>
+      <Intro />
+      <Section title="Trajetória">
+        <RoleList />
+      </Section>
+      <Section title="Contato">
+        <ContactLinks />
+      </Section>
     </main>
   );
 }

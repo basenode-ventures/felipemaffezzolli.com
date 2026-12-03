@@ -1,0 +1,56 @@
+.mail {
+  display: block;
+  font-size: clamp(2rem, 8.2vw, 9rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+  font-variation-settings: "wdth" 62;
+  overflow-wrap: anywhere;
+}
+
+.mail:hover {
+  text-decoration: underline;
+  text-decoration-thickness: 0.06em;
+  text-underline-offset: 0.08em;
+}
+
+.list {
+  display: grid;
+  grid-template-columns: repeat(3, 1fr);
+  column-gap: var(--pad);
+  margin: clamp(2rem, 6vh, 3.5rem) 0 0;
+  padding: 0;
+  list-style: none;
+}
+
+.link {
+  display: grid;
+  gap: 0.15rem;
+  padding: 0.9rem 0;
+  border-top: 2px solid var(--rule);
+  overflow-wrap: anywhere;
+}
+
+.label {
+  color: var(--dim);
+  font-size: 0.8rem;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+}
+
+.value {
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.3em;
+}
+
+.link:hover .value {
+  text-decoration-color: currentColor;
+}
+
+@media (max-width: 760px) {
+  .list {
+    grid-template-columns: 1fr;
+  }
+}

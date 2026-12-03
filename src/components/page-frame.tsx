@@ -3,7 +3,7 @@ import styles from "./page-frame.module.css";
 type PageFrameProps = {
   eyebrow: string;
   title: string;
-  lead: string;
+  lead?: string;
   children: React.ReactNode;
 };
 
@@ -13,9 +13,9 @@ export function PageFrame({ eyebrow, title, lead, children }: PageFrameProps) {
       <header className={styles.header}>
         <p className={styles.eyebrow}>{eyebrow}</p>
         <h1 className={styles.title}>{title}</h1>
-        <p className={styles.lead}>{lead}</p>
+        {lead ? <p className={styles.lead}>{lead}</p> : null}
       </header>
-      <div className={styles.body}>{children}</div>
+      {children}
     </main>
   );
 }

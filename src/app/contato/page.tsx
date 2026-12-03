@@ -1,11 +1,11 @@
 import type { Metadata } from "next";
+import { ContactLinks } from "@/components/contact-links";
 import { PageFrame } from "@/components/page-frame";
-import { SITE, contactLinks } from "@/lib/site";
-import styles from "./contato.module.css";
+import { SITE } from "@/lib/site";
 
 export const metadata: Metadata = {
   title: "Contato",
-  description: `Fale com ${SITE.name} — e-mail e redes verificadas.`,
+  description: `Fale com ${SITE.name}: e-mail e redes.`,
   alternates: { canonical: "/contato" },
 };
 
@@ -14,26 +14,9 @@ export default function ContatoPage() {
     <PageFrame
       eyebrow="Contato"
       title="Vamos conversar"
-      lead="Canais públicos verificados. Prefira o e-mail para assuntos profissionais."
+      lead="Para assuntos profissionais, prefira o e-mail."
     >
-      <ul className={styles.list}>
-        {contactLinks.map((link) => (
-          <li key={link.href}>
-            <a
-              className={styles.link}
-              href={link.href}
-              {...(link.external
-                ? { target: "_blank", rel: "noopener noreferrer" }
-                : {})}
-            >
-              <span className={styles.label}>{link.label}</span>
-              <span className={styles.value}>
-                {link.href.replace(/^mailto:/, "").replace(/^https?:\/\//, "")}
-              </span>
-            </a>
-          </li>
-        ))}
-      </ul>
+      <ContactLinks />
     </PageFrame>
   );
 }

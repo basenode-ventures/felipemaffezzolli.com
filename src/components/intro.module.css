@@ -1,0 +1,37 @@
+.intro {
+  display: grid;
+  grid-template-columns: repeat(12, 1fr);
+  column-gap: var(--pad);
+  margin-bottom: clamp(5rem, 14vh, 10rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  line-height: 1.5;
+}
+
+.intro p {
+  margin: 0;
+}
+
+.lede {
+  grid-column: 1 / span 5;
+  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
+  font-weight: 500;
+  line-height: 1.15;
+}
+
+.body {
+  grid-column: 7 / span 5;
+  max-width: 34rem;
+  color: var(--dim);
+}
+
+@media (max-width: 760px) {
+  .intro {
+    grid-template-columns: 1fr;
+    gap: 1.25rem;
+  }
+
+  .lede,
+  .body {
+    grid-column: 1;
+  }
+}
