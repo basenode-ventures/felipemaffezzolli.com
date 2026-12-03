@@ -21,7 +21,9 @@ export function RoleList() {
             ) : (
               role.org
             )}
-            <span className={styles.location}>, {role.location}</span>
+            {role.location ? (
+              <span className={styles.location}>, {role.location}</span>
+            ) : null}
           </p>
           <p className={styles.summary}>{role.summary}</p>
         </li>

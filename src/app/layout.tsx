@@ -1,5 +1,6 @@
 import type { Metadata, Viewport } from "next";
 import { Archivo } from "next/font/google";
+import { NodeField } from "@/components/node-field";
 import { PostHogProvider } from "@/components/posthog-provider";
 import { SiteHeader } from "@/components/site-header";
 import { SITE } from "@/lib/site";
@@ -26,7 +27,7 @@ export const metadata: Metadata = {
   applicationName: SITE.name,
   authors: [{ name: SITE.name, url: SITE.url }],
   creator: SITE.name,
-  keywords: [SITE.name, "Hub XP", "fundador", "São Paulo"],
+  keywords: [SITE.name, "empreendedor global", "tecnologia", "manifesto"],
   alternates: {
     canonical: "/",
   },
@@ -68,6 +69,7 @@ export default function RootLayout({
     >
       <body>
         <PostHogProvider>
+          <NodeField />
           <SiteHeader />
           {children}
         </PostHogProvider>

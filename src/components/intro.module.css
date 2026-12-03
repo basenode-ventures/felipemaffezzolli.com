@@ -2,8 +2,8 @@
   display: grid;
   grid-template-columns: repeat(12, 1fr);
   column-gap: var(--pad);
-  margin-bottom: clamp(5rem, 14vh, 10rem);
-  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
+  margin-bottom: clamp(4rem, 12vh, 8rem);
+  font-size: clamp(1.05rem, 1.3vw, 1.2rem);
   line-height: 1.5;
 }
 
@@ -12,16 +12,32 @@
 }
 
 .lede {
-  grid-column: 1 / span 5;
-  font-size: clamp(1.5rem, 2.4vw, 2.2rem);
-  font-weight: 500;
-  line-height: 1.15;
+  grid-column: 1 / span 7;
+  font-size: clamp(1.55rem, 2.8vw, 2.5rem);
+  font-weight: 300;
+  line-height: 1.12;
+  letter-spacing: -0.02em;
+  font-variation-settings: "wdth" 92;
+  animation: rise 0.8s var(--ease) 0.1s both;
 }
 
 .body {
-  grid-column: 7 / span 5;
+  grid-column: 8 / span 5;
   max-width: 34rem;
-  color: var(--dim);
+  color: rgba(243, 240, 234, 0.52);
+  align-self: end;
+  animation: rise 0.8s var(--ease) 0.18s both;
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.9rem);
+  }
+  to {
+    opacity: 1;
+    transform: translateY(0);
+  }
 }
 
 @media (max-width: 760px) {
@@ -33,5 +49,12 @@
   .lede,
   .body {
     grid-column: 1;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .lede,
+  .body {
+    animation: none;
   }
 }
