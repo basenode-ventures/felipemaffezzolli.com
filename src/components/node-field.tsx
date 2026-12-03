@@ -26,7 +26,8 @@ export function NodeField() {
 
     const surface = canvas;
     const graphic = ctx;
-    const reduced = window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+    const motionQuery = window.matchMedia("(prefers-reduced-motion: reduce)");
+    let reduced = motionQuery.matches;
     const pointer = { x: -9999, y: -9999 };
     let nodes: Node[] = [];
     let frame = 0;
@@ -129,10 +130,22 @@ export function NodeField() {
       if (reduced) draw(true);
     }
 
+    function onMotionChange() {
+      reduced = motionQuery.matches;
+      window.cancelAnimationFrame(frame);
+      frame = 0;
+      if (reduced) {
+        draw(true);
+        return;
+      }
+      frame = window.requestAnimationFrame(tick);
+    }
+
     resize();
     window.addEventListener("resize", resize);
     window.addEventListener("pointermove", onMove, { passive: true });
     window.addEventListener("pointerleave", onLeave);
+    motionQuery.addEventListener("change", onMotionChange);
     if (!reduced) frame = window.requestAnimationFrame(tick);
 
     return () => {
@@ -140,6 +153,7 @@ export function NodeField() {
       window.removeEventListener("resize", resize);
       window.removeEventListener("pointermove", onMove);
       window.removeEventListener("pointerleave", onLeave);
+      motionQuery.removeEventListener("change", onMotionChange);
     };
   }, []);
 
