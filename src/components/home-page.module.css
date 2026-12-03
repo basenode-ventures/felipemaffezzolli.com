@@ -1,74 +1,69 @@
 .main {
   position: relative;
   z-index: 1;
-  padding: 0 var(--pad) var(--pad);
+  padding: 0 var(--pad);
 }
 
 .hero {
-  min-height: calc(100svh - 4rem);
+  min-height: 100svh;
   display: grid;
   align-content: end;
-  gap: clamp(1.5rem, 4vh, 2.75rem);
-  padding: clamp(2rem, 8vh, 5rem) 0 clamp(3rem, 10vh, 6rem);
-  margin-bottom: clamp(2rem, 6vh, 4rem);
+  padding: var(--header) 0 clamp(2.5rem, 9vh, 5.5rem);
 }
 
 .name {
   display: grid;
   margin: 0;
-  font-size: clamp(4rem, 18vw, 17rem);
-  font-weight: 800;
-  line-height: 0.78;
-  letter-spacing: -0.02em;
-  text-transform: uppercase;
-  font-variation-settings: "wdth" 58;
+  font-size: var(--text-display);
+  font-weight: 250;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-variation-settings: "wdth" 75;
 }
 
+/* The single orchestrated moment: the name surfaces while the sphere fades in. */
 .name span {
-  animation: rise 0.9s var(--ease) both;
-}
-
-.name span:first-child {
-  animation-delay: 0.04s;
+  animation: surface 1.6s var(--ease) both;
 }
 
 .name span:last-child {
-  color: rgba(243, 240, 234, 0.42);
-  animation-delay: 0.14s;
+  animation-delay: 0.12s;
 }
 
-.tagline {
-  margin: 0;
-  max-width: 28rem;
-  font-size: clamp(1.2rem, 2vw, 1.55rem);
-  font-weight: 300;
-  line-height: 1.35;
-  letter-spacing: -0.015em;
-  animation: rise 0.9s var(--ease) 0.22s both;
+.line {
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+  color: var(--dim);
+  animation: settle 1.2s var(--ease) 0.7s both;
 }
 
-.tagLead {
-  color: var(--fg);
-}
-
-.tagRest {
-  color: rgba(243, 240, 234, 0.45);
-}
-
-@keyframes rise {
+@keyframes surface {
   from {
     opacity: 0;
-    transform: translateY(1.25rem);
+    transform: translateY(0.18em);
+    clip-path: inset(0 0 100% 0);
   }
   to {
     opacity: 1;
-    transform: translateY(0);
+    transform: none;
+    clip-path: inset(0 0 -20% 0);
+  }
+}
+
+@keyframes settle {
+  from {
+    opacity: 0;
+  }
+}
+
+@media (max-width: 760px) {
+  .name {
+    font-size: clamp(3.25rem, 17vw, 6rem);
   }
 }
 
 @media (prefers-reduced-motion: reduce) {
   .name span,
-  .tagline {
+  .line {
     animation: none;
   }
 }

@@ -8,16 +8,18 @@ import { Trajectory } from "@/components/trajectory";
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Bio e trajetória de Felipe Maffezzolli, empreendedor global. Constrói na fronteira.",
+    "Felipe Maffezzolli: engenharia aeroespacial, mercado financeiro, tecnologia e empreendedorismo.",
   alternates: { canonical: "/sobre" },
 };
 
 export default function SobrePage() {
   return (
-    <PageFrame eyebrow="Sobre" title="Quem eu sou">
+    <PageFrame title="Sobre">
       <Intro />
-      <Trajectory />
-      <Section title="Trajetória">
+      <Section index="01" title="Percurso">
+        <Trajectory />
+      </Section>
+      <Section index="02" title="Trabalho">
         <RoleList />
       </Section>
     </PageFrame>

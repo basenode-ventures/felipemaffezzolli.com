@@ -1,13 +1,21 @@
 :root {
   color-scheme: dark;
 
+  /* Void, Starlight, Dust (secondary text, 7.6:1 on black), hairlines. */
   --bg: #000000;
-  --fg: #f3f0ea;
-  --dim: #a29d94;
-  --rule: #161616;
-  --focus: #f3f0ea;
-  --ease: cubic-bezier(0.2, 0.8, 0.2, 1);
-  --pad: clamp(1rem, 3vw, 2.5rem);
+  --fg: #eeebe5;
+  --dim: #a09b93;
+  --rule: rgba(238, 235, 229, 0.12);
+  --focus: #eeebe5;
+  --ease: cubic-bezier(0.16, 1, 0.3, 1);
+  --pad: clamp(1.25rem, 4vw, 3.5rem);
+  --header: 4rem;
+
+  /* Type scale: body, statement, display. Light weights carry the size. */
+  --text-small: 0.875rem;
+  --text-body: clamp(1.0625rem, 1.1vw, 1.1875rem);
+  --text-statement: clamp(1.75rem, 3.6vw, 3.4rem);
+  --text-display: clamp(3.5rem, 13.5vw, 13rem);
 }
 
 *,
@@ -25,16 +33,30 @@ html {
 body {
   margin: 0;
   min-height: 100%;
-  background:
-    radial-gradient(ellipse 100% 55% at 50% -15%, rgba(243, 240, 234, 0.08), transparent 58%),
-    radial-gradient(ellipse 50% 40% at 100% 30%, rgba(243, 240, 234, 0.03), transparent 55%),
-    var(--bg);
+  background: var(--bg);
   color: var(--fg);
   font-family: var(--font-archivo), "Helvetica Neue", Helvetica, Arial, sans-serif;
+  font-size: var(--text-body);
+  line-height: 1.55;
   font-synthesis: none;
   text-rendering: optimizeLegibility;
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale;
+}
+
+/* Film grain: one tiny SVG noise tile, no image request. */
+body::after {
+  content: "";
+  position: fixed;
+  inset: 0;
+  z-index: 3;
+  pointer-events: none;
+  opacity: 0.035;
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='n'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='0.9' numOctaves='2' stitchTiles='stitch'/%3E%3C/filter%3E%3Crect width='100%25' height='100%25' filter='url(%23n)'/%3E%3C/svg%3E");
+}
+
+p {
+  text-wrap: pretty;
 }
 
 a {
@@ -43,12 +65,12 @@ a {
 }
 
 :focus-visible {
-  outline: 2px solid var(--focus);
-  outline-offset: 3px;
+  outline: 1px solid var(--focus);
+  outline-offset: 4px;
 }
 
 ::selection {
-  background: rgba(243, 240, 234, 0.25);
+  background: rgba(238, 235, 229, 0.22);
   color: var(--fg);
 }
 

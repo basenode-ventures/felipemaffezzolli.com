@@ -2,16 +2,25 @@ import { describe, expect, it } from "vitest";
 import {
   SITE,
   aboutIntro,
-  ambitionScale,
   contactLinks,
   heroLine,
   manifestoPrinciples,
   navItems,
   roles,
-  scaleStats,
   trajectory,
   ventures,
 } from "./site";
+
+const visitorCopy = JSON.stringify([
+  SITE,
+  navItems,
+  roles,
+  aboutIntro,
+  heroLine,
+  manifestoPrinciples,
+  trajectory,
+  ventures,
+]);
 
 describe("site content", () => {
   it("exposes the canonical identity", () => {
@@ -20,9 +29,7 @@ describe("site content", () => {
     expect(SITE.email).toBe("felipe@hubxp.com.br");
     expect(SITE.url).toBe("https://www.felipemaffezzolli.com");
     expect(SITE.locale).toBe("pt-BR");
-    expect(SITE.description).toMatch(/empreendedor global/i);
     expect(SITE.description).not.toMatch(/fundador da Hub XP/i);
-    expect(SITE.description).not.toMatch(/São Paulo/);
   });
 
   it("ships the Portuguese IA routes", () => {
@@ -58,7 +65,7 @@ describe("site content", () => {
     );
   });
 
-  it("keeps verified roles without invented titles or São Paulo", () => {
+  it("keeps verified roles without invented titles or locations", () => {
     expect(roles).toHaveLength(2);
     expect(roles[0]).toMatchObject({
       title: "Fundador",
@@ -74,60 +81,51 @@ describe("site content", () => {
   });
 
   it("keeps internal notes and banned claims out of visitor-facing copy", () => {
-    const copy = JSON.stringify([
-      SITE,
-      navItems,
-      roles,
-      aboutIntro,
-      heroLine,
-      manifestoPrinciples,
-      trajectory,
-      scaleStats,
-      ambitionScale,
-      ventures.filter((v) => !v.todo),
-    ]);
-    expect(copy).not.toContain("—");
-    expect(copy).not.toMatch(/sem métricas inventadas|verificad/i);
-    expect(copy).not.toMatch(/software factory|Content Creator/i);
-    expect(copy).not.toMatch(/\bformado\b|\bengenheiro\b/i);
-    expect(copy).not.toMatch(/São Paulo/);
-    expect(copy).not.toMatch(/Elon|SpaceX|Tesla|Musk/i);
+    expect(visitorCopy).not.toContain("—");
+    expect(visitorCopy).not.toMatch(/TODO|sem métricas inventadas|verificad/i);
+    expect(visitorCopy).not.toMatch(/software factory|Content Creator/i);
+    expect(visitorCopy).not.toMatch(/\bformado\b|\bengenheiro\b/i);
+    expect(visitorCopy).not.toMatch(/São Paulo/);
+    expect(visitorCopy).not.toMatch(/Elon|SpaceX|Tesla|Musk/i);
   });
 
-  it("frames Felipe as a frontier builder without local anchoring", () => {
-    expect(aboutIntro[0]).toMatch(/empreendedor global/i);
-    expect(aboutIntro[0]).toMatch(/Brasileiro/i);
-    expect(aboutIntro[0]).toMatch(/várias empresas/i);
-    expect(aboutIntro.join(" ")).toMatch(/3 anos/i);
-    expect(aboutIntro.join(" ")).toMatch(/matemática aplicada/i);
-    expect(aboutIntro.join(" ")).toMatch(/sem me formar/i);
-    expect(aboutIntro.join(" ")).not.toMatch(/fundador da Hub XP/i);
-    expect(aboutIntro.join(" ")).not.toMatch(/São Paulo/);
-    expect(heroLine.lead).toMatch(/fronteira/i);
-    for (const paragraph of aboutIntro) {
-      expect(paragraph.length).toBeGreaterThan(20);
-    }
+  it("shows instead of claims: no self-praise", () => {
+    expect(visitorCopy).not.toMatch(
+      /escala civilizacional|penso em escala|várias empresas|visionári|máquina de vendas|gente rica|prêmio/i,
+    );
+    // "Empreendedor global" may live in metadata only, never in rendered prose.
+    expect(JSON.stringify([heroLine, aboutIntro, manifestoPrinciples])).not.toMatch(
+      /empreendedor global/i,
+    );
   });
 
-  it("ships a first-person manifesto with 5 to 7 principles", () => {
-    expect(manifestoPrinciples.length).toBeGreaterThanOrEqual(5);
-    expect(manifestoPrinciples.length).toBeLessThanOrEqual(7);
-    expect(manifestoPrinciples.map((p) => p.title)).toEqual([
-      "O agora",
-      "A fronteira",
-      "Abundância",
-      "Espalhar",
-      "Progresso",
-      "A máquina",
-      "O prêmio",
-    ]);
+  it("tells the path with only the allowed facts", () => {
+    const intro = aboutIntro.join(" ");
+    expect(intro).toMatch(/3 anos/);
+    expect(intro).toMatch(/sem me formar/);
+    expect(intro).toMatch(/matemática aplicada/);
+    expect(intro).toMatch(/Hub XP, desde 2021/);
+    expect(intro).toMatch(/basenode\.ventures/);
+    expect(intro).not.toMatch(/Brasileiro/i);
+    expect(heroLine.length).toBeLessThan(40);
+  });
+
+  it("ships a manifesto of 4 to 6 short ideas about the world", () => {
+    expect(manifestoPrinciples.length).toBeGreaterThanOrEqual(4);
+    expect(manifestoPrinciples.length).toBeLessThanOrEqual(6);
     for (const principle of manifestoPrinciples) {
-      expect(principle.body.length).toBeGreaterThan(20);
-      expect(principle.body).not.toContain("—");
+      const sentences = principle.body.split(/[.!?](\s|$)/).filter((s) => s.trim());
+      expect(sentences.length).toBeLessThanOrEqual(2);
+      expect(principle.body).not.toMatch(/\b(eu|meu|minha|construo|busco)\b/i);
     }
+    const all = JSON.stringify(manifestoPrinciples);
+    for (const idea of [/fronteira/i, /abundante/i, /compartilhada/i, /progresso/i]) {
+      expect(all).toMatch(idea);
+    }
+    expect(manifestoPrinciples.find((p) => p.formula)?.formula).toBe("S = 4πr²");
   });
 
-  it("exposes the career orbit with aerospace detail and no graduation claim", () => {
+  it("exposes the path with aerospace detail and no graduation claim", () => {
     expect(trajectory.map((step) => step.label)).toEqual([
       "Engenharia Aeroespacial",
       "Mercado Financeiro",
@@ -138,35 +136,10 @@ describe("site content", () => {
     expect(trajectory[0].detail).toMatch(/sem se formar/i);
   });
 
-  it("only exposes verifiable scale numbers", () => {
-    expect(scaleStats).toEqual([
-      {
-        value: "03",
-        label: "anos de engenharia aeroespacial",
-        note: "sem se formar",
-      },
-      {
-        value: "04",
-        label: "estágios da órbita",
-      },
-      {
-        value: "07",
-        label: "princípios do manifesto",
-      },
+  it("lists only the known ventures", () => {
+    expect(ventures.map((venture) => [venture.name, venture.href])).toEqual([
+      ["Hub XP", "https://www.hubxp.com.br"],
+      ["basenode.ventures", "https://basenode.ventures"],
     ]);
-  });
-
-  it("keeps ambition framing sparse and first-person adjacent", () => {
-    expect(ambitionScale).toHaveLength(3);
-    expect(ambitionScale.map((level) => level.roman)).toEqual(["I", "II", "III"]);
-  });
-
-  it("lists only known ventures publicly and keeps TODOs marked", () => {
-    const live = ventures.filter((venture) => !venture.todo);
-    expect(live.map((venture) => venture.name)).toEqual([
-      "Hub XP",
-      "basenode.ventures",
-    ]);
-    expect(ventures.some((venture) => venture.todo)).toBe(true);
   });
 });

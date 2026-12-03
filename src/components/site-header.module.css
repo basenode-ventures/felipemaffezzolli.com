@@ -1,25 +1,26 @@
 .header {
-  position: relative;
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
   z-index: 2;
   display: flex;
   justify-content: space-between;
-  align-items: baseline;
+  align-items: center;
   gap: 1rem;
-  padding: 1.1rem var(--pad);
-  font-size: 0.9rem;
+  height: var(--header);
+  padding: 0 var(--pad);
+  font-size: var(--text-small);
 }
 
 .brand {
-  color: var(--dim);
-}
-
-a.brand {
-  color: var(--fg);
+  padding: 0.5rem 0;
+  font-weight: 500;
 }
 
 .list {
   display: flex;
-  gap: clamp(1rem, 3vw, 2rem);
+  gap: clamp(1.25rem, 3vw, 2.5rem);
   margin: 0;
   padding: 0;
   list-style: none;
@@ -27,8 +28,9 @@ a.brand {
 
 .link {
   display: inline-block;
-  padding: 0.4rem 0;
+  padding: 0.5rem 0;
   color: var(--dim);
+  transition: color 0.3s var(--ease);
 }
 
 .link:hover,
@@ -39,5 +41,5 @@ a.brand {
 .link[aria-current="page"] {
   text-decoration: underline;
   text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
+  text-underline-offset: 0.45em;
 }

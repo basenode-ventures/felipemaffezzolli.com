@@ -1,56 +1,49 @@
 .mail {
-  display: block;
-  font-size: clamp(2rem, 8.2vw, 9rem);
-  font-weight: 800;
-  line-height: 0.95;
-  text-transform: uppercase;
-  font-variation-settings: "wdth" 62;
+  display: inline-block;
+  font-size: clamp(1.9rem, 6vw, 6rem);
+  font-weight: 250;
+  line-height: 1;
+  letter-spacing: -0.045em;
+  font-variation-settings: "wdth" 78;
   overflow-wrap: anywhere;
+  text-decoration: underline;
+  text-decoration-color: transparent;
+  text-decoration-thickness: 1px;
+  text-underline-offset: 0.14em;
+  transition: text-decoration-color 0.4s var(--ease);
 }
 
 .mail:hover {
-  text-decoration: underline;
-  text-decoration-thickness: 0.06em;
-  text-underline-offset: 0.08em;
+  text-decoration-color: currentColor;
 }
 
 .list {
   display: grid;
-  grid-template-columns: repeat(3, 1fr);
-  column-gap: var(--pad);
-  margin: clamp(2rem, 6vh, 3.5rem) 0 0;
+  grid-template-columns: repeat(auto-fill, minmax(15rem, 1fr));
+  gap: 0 var(--pad);
+  margin: clamp(3rem, 8vh, 5rem) 0 0;
   padding: 0;
   list-style: none;
 }
 
 .link {
   display: grid;
-  gap: 0.15rem;
-  padding: 0.9rem 0;
-  border-top: 2px solid var(--rule);
+  gap: 0.1rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+  font-size: var(--text-small);
   overflow-wrap: anywhere;
 }
 
 .label {
-  color: var(--dim);
-  font-size: 0.8rem;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  font-weight: 500;
 }
 
 .value {
-  text-decoration: underline;
-  text-decoration-color: transparent;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.3em;
+  color: var(--dim);
+  transition: color 0.3s var(--ease);
 }
 
 .link:hover .value {
-  text-decoration-color: currentColor;
-}
-
-@media (max-width: 760px) {
-  .list {
-    grid-template-columns: 1fr;
-  }
+  color: var(--fg);
 }

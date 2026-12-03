@@ -12,8 +12,7 @@ export const metadata: Metadata = {
 export default function ContatoPage() {
   return (
     <PageFrame
-      eyebrow="Contato"
-      title="Vamos conversar"
+      title="Contato"
       lead="Para assuntos profissionais, prefira o e-mail."
     >
       <ContactLinks />

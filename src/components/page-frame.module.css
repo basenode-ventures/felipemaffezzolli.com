@@ -1,35 +1,24 @@
 .main {
   position: relative;
   z-index: 1;
-  padding: 0 var(--pad) var(--pad);
+  padding: 0 var(--pad);
 }
 
 .header {
-  margin: clamp(2rem, 8vh, 6rem) 0 clamp(2.5rem, 7vh, 5rem);
-}
-
-.eyebrow {
-  margin: 0 0 1rem;
-  color: var(--dim);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  padding: clamp(9rem, 30vh, 18rem) 0 clamp(4rem, 10vh, 7rem);
 }
 
 .title {
   margin: 0;
-  font-size: clamp(3.6rem, 12vw, 11rem);
-  font-weight: 800;
-  line-height: 0.85;
-  text-transform: uppercase;
-  font-variation-settings: "wdth" 62;
+  font-size: var(--text-display);
+  font-weight: 250;
+  line-height: 0.86;
+  letter-spacing: -0.055em;
+  font-variation-settings: "wdth" 75;
 }
 
 .lead {
   max-width: 34rem;
   margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
   color: var(--dim);
-  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-  line-height: 1.5;
 }
