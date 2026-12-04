@@ -67,6 +67,7 @@ function env(name: string): string {
 }
 
 const resend = () => new Resend(env("RESEND_API_KEY"));
+const deadline = () => ({ signal: AbortSignal.timeout(TIMEOUT) });
 
 async function sent<T>(promise: Promise<{ error: T | null }>) {
   const { error } = await promise;
@@ -75,39 +76,47 @@ async function sent<T>(promise: Promise<{ error: T | null }>) {
 
 async function notifyByEmail(a: Aplicacao) {
   return sent(
-    resend().emails.send({
-      from: FROM,
-      to: SITE.email,
-      replyTo: a.email,
-      subject: `Aplicação: ${a.formato} · ${a.nome}, ${a.empresa}`,
-      text: resumo(a),
-    }),
+    resend().emails.send(
+      {
+        from: FROM,
+        to: SITE.email,
+        replyTo: a.email,
+        subject: `Aplicação: ${a.formato} · ${a.nome}, ${a.empresa}`,
+        text: resumo(a),
+      },
+      deadline(),
+    ),
   );
 }
 
 async function confirmToApplicant(a: Aplicacao) {
   return sent(
-    resend().emails.send({
-      from: FROM,
-      to: a.email,
-      replyTo: SITE.email,
-      subject: "Recebi sua aplicação",
-      text: [
-        `Oi, ${primeiroNome(a.nome)}.`,
-        "",
-        `Recebi sua aplicação para ${a.formato}. Leio cada uma pessoalmente e respondo em até 2 dias úteis.`,
-        "",
-        "Se quiser acrescentar algo, é só responder este e-mail.",
-        "",
-        "Felipe Maffezzolli",
-      ].join("\n"),
-    }),
+    resend().emails.send(
+      {
+        from: FROM,
+        to: a.email,
+        replyTo: SITE.email,
+        subject: "Recebi sua aplicação",
+        text: [
+          `Oi, ${primeiroNome(a.nome)}.`,
+          "",
+          `Recebi sua aplicação para ${a.formato}. Leio cada uma pessoalmente e respondo em até 2 dias úteis.`,
+          "",
+          "Se quiser acrescentar algo, é só responder este e-mail.",
+          "",
+          "Felipe Maffezzolli",
+        ].join("\n"),
+      },
+      deadline(),
+    ),
   );
 }
 
 async function addContact(a: Aplicacao) {
   const [firstName, ...rest] = a.nome.split(/\s+/);
-  return sent(resend().contacts.create({ email: a.email, firstName, lastName: rest.join(" ") }));
+  return sent(
+    resend().contacts.create({ email: a.email, firstName, lastName: rest.join(" ") }, deadline()),
+  );
 }
 
 async function notifySlack(a: Aplicacao) {
@@ -175,7 +184,8 @@ async function saveToAttio(a: Aplicacao) {
       company: [{ target_object: "companies", target_record_id: companyId }],
     },
   );
-  await Promise.all([
+  // The note carries the answers, so it alone counts as delivered; a missing list entry is only reported.
+  const [entry, note] = await Promise.allSettled([
     attio(`lists/${ATTIO_LIST}/entries`, "POST", {
       data: {
         parent_object: "people",
@@ -193,4 +203,7 @@ async function saveToAttio(a: Aplicacao) {
       },
     }),
   ]);
+  if (note.status === "rejected") throw note.reason;
+  if (entry.status === "rejected")
+    Sentry.captureException(entry.reason, { tags: { aplicacao: "attio-entry" } });
 }

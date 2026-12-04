@@ -39,6 +39,14 @@ describe("parseAplicacao", () => {
     expect(Object.keys(result.erros).sort()).toEqual(["email", "faturamento", "site"]);
   });
 
+  it("keeps a long email whole and rejects one past 254 characters", () => {
+    const long = `ana.s@${"a".repeat(63)}.${"b".repeat(63)}.${"c".repeat(63)}.com`;
+    const kept = parseAplicacao(form({ ...valid, email: long }), formatos);
+    expect(kept.ok && kept.aplicacao.email).toBe(long);
+    const tooLong = parseAplicacao(form({ ...valid, email: `${"a".repeat(250)}@b.com` }), formatos);
+    expect(tooLong.ok).toBe(false);
+  });
+
   it("keeps an Aplicação with an unknown Formato, flagged", () => {
     const result = parseAplicacao(form({ ...valid, formato: "Outro" }), formatos);
     expect(result.ok && result.aplicacao.formato).toBe("Não informado (Outro)");

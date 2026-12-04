@@ -16,7 +16,10 @@ test("an extension touching <body> before hydration causes no hydration error", 
 
   await page.goto("/");
   await expect(page.locator("body")).toHaveClass(/clickup-chrome-ext_installed/);
-  await page.waitForTimeout(1500);
+  // A reused server must be `next dev`: production never reports hydration errors.
+  await expect(page.locator("nextjs-portal")).toBeAttached();
+  // React marks hydrated nodes with its internal keys; wait for that instead of a fixed delay.
+  await page.waitForFunction(() => Object.keys(document.body).some((key) => key.startsWith("__react")));
 
   expect(errors.filter((e) => /hydrat/i.test(e))).toEqual([]);
 });

@@ -55,7 +55,7 @@ export function parseAplicacao(form: FormData, formatos: readonly string[]): Par
   const aplicacao: Aplicacao = {
     formato: text(form, "formato"),
     nome: text(form, "nome"),
-    email: text(form, "email").toLowerCase(),
+    email: text(form, "email", 1000).toLowerCase(),
     whatsapp: text(form, "whatsapp", 40),
     empresa: text(form, "empresa"),
     site: text(form, "site"),
@@ -68,7 +68,7 @@ export function parseAplicacao(form: FormData, formatos: readonly string[]): Par
 
   const erros: Partial<Record<Campo, string>> = {};
   if (aplicacao.nome.length < 2) erros.nome = "Diga seu nome.";
-  if (!EMAIL.test(aplicacao.email)) erros.email = "Use um e-mail válido.";
+  if (aplicacao.email.length > 254 || !EMAIL.test(aplicacao.email)) erros.email = "Use um e-mail válido.";
   if (!aplicacao.empresa) erros.empresa = "Diga o nome da empresa.";
   if (!domainOf(aplicacao.site)) erros.site = "Use o endereço do site, ex.: empresa.com.br.";
   if (!aplicacao.cargo) erros.cargo = "Diga seu cargo.";
