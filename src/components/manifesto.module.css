@@ -5,35 +5,37 @@
 }
 
 .item + .item {
-  margin-top: clamp(5rem, 20vh, 11rem);
+  margin-top: clamp(4rem, 14vh, 8rem);
 }
 
 .heading {
   margin: 0 0 1.25rem;
   color: var(--dim);
-  font-size: var(--text-small);
+  font-family: var(--mono);
+  font-size: var(--text-mono);
   font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .body {
   margin: 0;
   max-width: 19em;
   font-size: var(--text-statement);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-variation-settings: "wdth" 85;
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
   text-wrap: balance;
 }
 
 .formula {
   margin: clamp(2.5rem, 8vh, 5rem) 0 0;
+  font-family: var(--display);
   font-size: clamp(4rem, 15vw, 13rem);
-  font-weight: 200;
+  font-weight: 300;
   line-height: 1;
   letter-spacing: -0.05em;
   white-space: nowrap;
-  font-variation-settings: "wdth" 70;
 }
 
 /*

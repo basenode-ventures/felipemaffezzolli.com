@@ -1,5 +1,3 @@
-import { SITE } from "./site";
-
 export type MentoriaTier = {
   name: string;
   /** Shown after "a partir de". */
@@ -44,7 +42,3 @@ export const mentoriaLead =
   "Conversas sobre empresa, vendas, tecnologia e IA com quem está construindo.";
 
 export const mentoriaNote = "Vagas limitadas. Conversa inicial antes de qualquer proposta.";
-
-export function applyHref(tier: MentoriaTier): string {
-  return `mailto:${SITE.email}?subject=${encodeURIComponent(`Mentoria — ${tier.name}`)}`;
-}

@@ -37,16 +37,6 @@ export type Project = {
   logo: { src: string; width: number; height: number; /** optical correction for padded artwork */ scale?: number };
 };
 
-/** The one place the portrait lives. Swap these files and numbers to change it site-wide. */
-export const PORTRAIT = {
-  src: "/images/portrait/avatar-512.jpg",
-  webpSrcSet:
-    "/images/portrait/avatar-256.webp 256w, /images/portrait/avatar-512.webp 512w",
-  width: 512,
-  height: 512,
-  alt: "Felipe Maffezzolli",
-} as const;
-
 export const SITE = {
   name: "Felipe Maffezzolli",
   subtitle: "Empreendedor global",
@@ -60,10 +50,11 @@ export const SITE = {
 
 export const navItems: NavItem[] = [
   { label: "Sobre", href: "/sobre" },
-  { label: "Na mídia", href: "/na-midia" },
+  { label: "Blog", href: "/blog" },
+  { label: "Livros", href: "/livros" },
   { label: "Mentoria", href: "/mentoria" },
+  { label: "Mídia", href: "/na-midia" },
   { label: "Setup", href: "/setup" },
-  { label: "Contato", href: "/contato" },
 ];
 
 export const roles: Role[] = [

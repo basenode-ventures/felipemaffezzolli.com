@@ -9,11 +9,11 @@ import {
   roles,
   trajectory,
   projects,
-  PORTRAIT,
 } from "./site";
 import { press } from "./press";
+import { books } from "./books";
 import { setup } from "./setup";
-import { applyHref, mentoriaLead, mentoriaNote, mentoriaTiers } from "./mentoria";
+import { mentoriaLead, mentoriaNote, mentoriaTiers } from "./mentoria";
 
 const visitorCopy = JSON.stringify([
   SITE,
@@ -39,17 +39,19 @@ describe("site content", () => {
   it("ships the Portuguese IA routes", () => {
     expect(navItems.map((item) => item.href)).toEqual([
       "/sobre",
-      "/na-midia",
+      "/blog",
+      "/livros",
       "/mentoria",
+      "/na-midia",
       "/setup",
-      "/contato",
     ]);
     expect(navItems.map((item) => item.label)).toEqual([
       "Sobre",
-      "Na mídia",
+      "Blog",
+      "Livros",
       "Mentoria",
+      "Mídia",
       "Setup",
-      "Contato",
     ]);
   });
 
@@ -161,11 +163,6 @@ describe("site content", () => {
     ]);
     for (const p of projects) expect(p.logo.src).toMatch(/^\/images\/logos\/.+-white\.svg$/);
   });
-
-  it("keeps the portrait in one swappable entry", () => {
-    expect(PORTRAIT.src).toMatch(/^\/images\/portrait\//);
-    expect(PORTRAIT.alt).toBe(SITE.name);
-  });
 });
 
 describe("na mídia", () => {
@@ -187,23 +184,30 @@ describe("na mídia", () => {
 });
 
 describe("setup", () => {
-  it("has the six categories in order", () => {
+  it("has the five categories in order", () => {
     expect(setup.map((c) => c.title)).toEqual([
       "Mesa e trabalho",
       "Câmera e criação",
       "Áudio",
       "Software e IA",
       "Viagem e dia a dia",
-      "Leitura",
     ]);
   });
 
-  it("keeps notes short and names the Isaacson book only in Leitura", () => {
+  it("keeps notes short, prices out, and links on https", () => {
     const items = setup.flatMap((c) => c.items);
     for (const item of items) expect(item.note.length).toBeLessThan(90);
-    const nonReading = JSON.stringify(setup.filter((c) => c.title !== "Leitura"));
-    expect(nonReading).not.toMatch(/Elon|Musk|SpaceX|Tesla/i);
-    expect(JSON.stringify(setup)).not.toMatch(/R\$|\d+%|afiliad/i);
+    expect(JSON.stringify(setup)).not.toMatch(/Elon|Musk|SpaceX|Tesla/i);
+    expect(JSON.stringify(setup.map((c) => c.items.map((i) => [i.name, i.note])))).not.toMatch(/R\$|\d+%|afiliad/i);
+    for (const item of items) if (item.href) expect(item.href).toMatch(/^https:\/\//);
+  });
+});
+
+describe("livros", () => {
+  it("lists the eight recommendations with a buy link each", () => {
+    expect(books).toHaveLength(8);
+    expect(books[0]).toMatchObject({ title: "Elon Musk", author: "Walter Isaacson" });
+    for (const book of books) expect(book.href).toMatch(/^https:\/\/www\.amazon\.com\.br\/s\?k=/);
   });
 });
 
@@ -214,12 +218,6 @@ describe("mentoria", () => {
       ["Programa 90 dias", "R$ 120.000"],
       ["Advisory", "R$ 360.000 / 6 meses"],
     ]);
-  });
-
-  it("applies by e-mail with the tier in the subject", () => {
-    expect(applyHref(mentoriaTiers[1])).toBe(
-      `mailto:${SITE.email}?subject=${encodeURIComponent("Mentoria — Programa 90 dias")}`,
-    );
   });
 
   it("stays quiet: no exclamations or urgency", () => {

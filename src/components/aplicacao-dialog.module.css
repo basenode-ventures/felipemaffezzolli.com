@@ -1,0 +1,213 @@
+.trigger {
+  align-self: start;
+  padding: 0.7rem 1.4rem;
+  border: 1px solid var(--fg);
+  border-radius: 999px;
+  background: none;
+  color: inherit;
+  font: inherit;
+  font-size: var(--text-small);
+  font-weight: 500;
+  cursor: pointer;
+  transition: background-color 0.3s var(--ease), color 0.3s var(--ease), border-color 0.3s var(--ease);
+}
+
+.trigger:hover {
+  border-color: var(--signal);
+  background: var(--signal);
+  color: var(--bg);
+}
+
+.dialog {
+  width: min(52rem, calc(100vw - 2rem));
+  max-height: calc(100dvh - 2rem);
+  padding: clamp(1.25rem, 3vw, 2.5rem);
+  border: 1px solid var(--rule);
+  background: var(--bg);
+  color: var(--fg);
+  overscroll-behavior: contain;
+}
+
+.dialog::backdrop {
+  background: rgba(5, 5, 5, 0.72);
+  backdrop-filter: blur(6px);
+}
+
+@media (prefers-reduced-motion: no-preference) {
+  .dialog[open] {
+    animation: rise 0.45s var(--ease);
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(1.5rem);
+  }
+}
+
+.head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  color: var(--dim);
+}
+
+.head p {
+  margin: 0;
+}
+
+.close {
+  padding: 0.5rem 0;
+  border: 0;
+  background: none;
+  color: var(--dim);
+  cursor: pointer;
+}
+
+.close:hover {
+  color: var(--signal);
+}
+
+.title {
+  margin: 1rem 0 2rem;
+  font-family: var(--display);
+  font-size: clamp(2rem, 5vw, 3.5rem);
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.form {
+  display: grid;
+  grid-template-columns: repeat(2, minmax(0, 1fr));
+  gap: 1.5rem var(--pad);
+}
+
+.wide {
+  grid-column: 1 / -1;
+}
+
+.field {
+  display: flex;
+  flex-direction: column;
+  gap: 0.5rem;
+}
+
+.field label {
+  color: var(--dim);
+}
+
+.field input,
+.field select,
+.field textarea {
+  width: 100%;
+  padding: 0.6rem 0;
+  border: 0;
+  border-bottom: 1px solid var(--rule);
+  border-radius: 0;
+  background: transparent;
+  color: var(--fg);
+  font: inherit;
+  transition: border-color 0.3s var(--ease);
+}
+
+.field select option {
+  background: var(--bg);
+}
+
+.field textarea {
+  resize: vertical;
+}
+
+.field :is(input, select, textarea):focus-visible {
+  outline: none;
+  border-bottom-color: var(--signal);
+}
+
+.field [aria-invalid="true"] {
+  border-bottom-color: #ff6b5b;
+}
+
+.error {
+  margin: 0;
+  color: #ff8a7d;
+  font-size: var(--text-small);
+}
+
+.error a {
+  text-decoration: underline;
+}
+
+.muted {
+  color: var(--dim);
+}
+
+.check {
+  display: flex;
+  gap: 0.75rem;
+  align-items: center;
+  font-size: var(--text-small);
+  cursor: pointer;
+}
+
+.check input {
+  width: 1rem;
+  height: 1rem;
+  accent-color: var(--signal);
+}
+
+.trap {
+  position: absolute;
+  left: -9999px;
+  width: 1px;
+  height: 1px;
+  overflow: hidden;
+}
+
+.foot {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 1rem 1.5rem;
+  align-items: center;
+}
+
+.foot p {
+  margin: 0;
+}
+
+.foot .error {
+  flex-basis: 100%;
+}
+
+.submit {
+  padding: 0.85rem 1.75rem;
+  border: 0;
+  border-radius: 999px;
+  background: var(--signal);
+  color: var(--bg);
+  font: inherit;
+  font-weight: 600;
+  cursor: pointer;
+}
+
+.submit:disabled {
+  opacity: 0.6;
+  cursor: progress;
+}
+
+.done p {
+  margin: 0 0 0.75rem;
+  font-size: var(--text-statement);
+  line-height: 1.1;
+}
+
+.done .muted {
+  font-size: var(--text-body);
+}
+
+@media (max-width: 640px) {
+  .form {
+    grid-template-columns: minmax(0, 1fr);
+  }
+}

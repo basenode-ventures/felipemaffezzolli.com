@@ -1,20 +1,36 @@
 import type { Metadata, Viewport } from "next";
-import { Archivo } from "next/font/google";
-import { NodeField } from "@/components/node-field";
+import { Big_Shoulders, Instrument_Sans, Martian_Mono } from "next/font/google";
 import { PostHogProvider } from "@/components/posthog-provider";
+import { SiteFooter } from "@/components/site-footer";
 import { SiteHeader } from "@/components/site-header";
 import { SITE } from "@/lib/site";
 import "./globals.css";
 
-const archivo = Archivo({
+/** Display: industrial, condensed, built for big sizes. Preloaded: it paints the hero. */
+const display = Big_Shoulders({
   subsets: ["latin"],
-  axes: ["wdth"],
   weight: "variable",
-  style: "normal",
+  axes: ["opsz"],
   display: "swap",
-  preload: true,
-  adjustFontFallback: true,
-  variable: "--font-archivo",
+  variable: "--font-display",
+});
+
+const sans = Instrument_Sans({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["wdth"],
+  display: "swap",
+  preload: false,
+  variable: "--font-sans",
+});
+
+const mono = Martian_Mono({
+  subsets: ["latin"],
+  weight: "variable",
+  axes: ["wdth"],
+  display: "swap",
+  preload: false,
+  variable: "--font-mono",
 });
 
 export const metadata: Metadata = {
@@ -51,7 +67,7 @@ export const metadata: Metadata = {
 };
 
 export const viewport: Viewport = {
-  themeColor: "#000000",
+  themeColor: "#050505",
   colorScheme: "dark",
   width: "device-width",
   initialScale: 1,
@@ -65,13 +81,13 @@ export default function RootLayout({
   return (
     <html
       lang={SITE.locale}
-      className={`${archivo.variable} ${archivo.className}`}
+      className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
-      <body>
+      <body suppressHydrationWarning>
         <PostHogProvider>
-          <NodeField />
           <SiteHeader />
           {children}
+          <SiteFooter />
         </PostHogProvider>
       </body>
     </html>

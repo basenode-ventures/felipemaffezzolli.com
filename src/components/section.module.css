@@ -2,19 +2,18 @@
   display: grid;
   grid-template-columns: repeat(12, minmax(0, 1fr));
   column-gap: var(--pad);
-  padding: clamp(6rem, 18vh, 12rem) 0;
-  border-top: 1px solid var(--rule);
+  padding: clamp(5rem, 16vh, 10rem) 0 0;
+  scroll-margin-top: var(--header);
 }
 
 .header {
-  grid-column: 1 / span 3;
-  align-self: start;
-  position: sticky;
-  top: 2rem;
+  grid-column: 1 / -1;
   display: flex;
-  gap: 1rem;
   align-items: baseline;
-  font-size: var(--text-small);
+  gap: 1.25rem;
+  margin-bottom: clamp(2.5rem, 8vh, 5rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
 }
 
 .index {
@@ -24,8 +23,12 @@
 
 .title {
   margin: 0;
-  font-size: inherit;
-  font-weight: 500;
+  font-family: var(--display);
+  font-size: var(--text-title);
+  font-weight: 800;
+  line-height: 0.9;
+  letter-spacing: -0.005em;
+  text-transform: uppercase;
 }
 
 .body {
@@ -33,14 +36,8 @@
   min-width: 0;
 }
 
-@media (max-width: 760px) {
+@media (max-width: 900px) {
   .section {
     display: block;
-    padding: clamp(4.5rem, 14vh, 7rem) 0;
-  }
-
-  .header {
-    position: static;
-    margin-bottom: 3rem;
   }
 }

@@ -1,55 +1,88 @@
+import Image from "next/image";
 import Link from "next/link";
-import { ContactLinks } from "@/components/contact-links";
-import { LaunchPhoto } from "@/components/launch-photo";
-import { Manifesto } from "@/components/manifesto";
-import { MentoriaTiers } from "@/components/mentoria-tiers";
-import { Portrait } from "@/components/portrait";
 import { PressList } from "@/components/press-list";
 import { Projects } from "@/components/projects";
 import { Section } from "@/components/section";
-import { mentoriaLead } from "@/lib/mentoria";
+import { mentoriaLead, mentoriaTiers } from "@/lib/mentoria";
+import { photos } from "@/lib/photos";
 import { press } from "@/lib/press";
-import { heroLine } from "@/lib/site";
+import { heroLine, manifestoPrinciples } from "@/lib/site";
 import styles from "./home-page.module.css";
 
+const sphere = manifestoPrinciples.find((p) => p.formula);
+
 export function HomePage() {
+  const { stage, frontInFloripa } = photos;
+
   return (
     <main className={styles.main}>
       <header className={styles.hero}>
+        <div className={styles.heroPhoto}>
+          <Image
+            src={stage.src}
+            alt={stage.alt}
+            placeholder="blur"
+            preload
+            sizes="(max-width: 900px) 100vw, 48vw"
+            style={{ objectPosition: stage.focus }}
+            className={styles.heroImg}
+          />
+        </div>
         <h1 className={styles.name}>
-          <span>Felipe</span>{" "}
-          <span>Maffezzolli</span>
+          <span>Felipe</span> <span>Maffezzolli</span>
         </h1>
         <div className={styles.byline}>
-          <Portrait variant="mark" sizes="72px" />
           <p className={styles.line}>{heroLine}</p>
+          <a href="#empresas" className="arrow-link">
+            Empresas
+          </a>
         </div>
       </header>
 
-      <Section index="01" title="Manifesto">
-        <Manifesto />
-      </Section>
-      <LaunchPhoto />
-      <Section index="02" title="Empresas">
+      <Section index="01" title="Empresas" id="empresas">
         <Projects />
       </Section>
-      <Section index="03" title="Na mídia">
+
+      <figure className={`reveal ${styles.stage}`}>
+        <Image
+          src={frontInFloripa.src}
+          alt={frontInFloripa.alt}
+          placeholder="blur"
+          sizes="100vw"
+          style={{ objectPosition: frontInFloripa.focus }}
+          className={styles.stageImg}
+        />
+        <figcaption className={`mono ${styles.caption}`}>{frontInFloripa.caption}</figcaption>
+      </figure>
+
+      <Section index="02" title="Na mídia">
         <PressList items={press.slice(0, 3)} />
-        <Link href="/na-midia" className={styles.more}>
+        <Link href="/na-midia" className={`arrow-link ${styles.more}`}>
           Todas as publicações
         </Link>
       </Section>
+
+      {sphere ? (
+        <Section index="03" title="Manifesto">
+          <div className={`reveal ${styles.sphere}`}>
+            <p className={styles.formula}>{sphere.formula}</p>
+            <p className={styles.statement}>{sphere.body}</p>
+            <Link href="/sobre#manifesto" className="arrow-link">
+              Ler o manifesto
+            </Link>
+          </div>
+        </Section>
+      ) : null}
+
       <Section index="04" title="Mentoria">
-        <p className={styles.lead}>{mentoriaLead}</p>
-        <MentoriaTiers compact />
-        <Link href="/mentoria" className={styles.more}>
-          Ver os formatos
-        </Link>
-      </Section>
-      <Section index="05" title="Contato">
-        <ContactLinks />
-        <Link href="/setup" className={styles.more}>
-          O que uso no dia a dia
+        <p className={`reveal ${styles.statement}`}>{mentoriaLead}</p>
+        <ul className={`mono ${styles.formats}`}>
+          {mentoriaTiers.map((tier) => (
+            <li key={tier.name}>{tier.name}</li>
+          ))}
+        </ul>
+        <Link href="/mentoria" className="arrow-link">
+          Conhecer a mentoria
         </Link>
       </Section>
     </main>

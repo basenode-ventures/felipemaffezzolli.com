@@ -16,7 +16,7 @@ export function SiteHeader() {
       <nav aria-label="Principal">
         <ul className={styles.list}>
           {navItems.map((item) => {
-            const active = pathname === item.href;
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <li key={item.href}>
                 <Link

@@ -11,7 +11,11 @@ export const metadata: Metadata = {
 
 export default function NaMidiaPage() {
   return (
-    <PageFrame title="Na mídia" lead="Artigos e entrevistas, do mais recente ao mais antigo.">
+    <PageFrame
+      title="Na mídia"
+      kicker={`${press.length} publicações`}
+      lead="Artigos e entrevistas, do mais recente ao mais antigo."
+    >
       <PressList items={press} />
     </PageFrame>
   );

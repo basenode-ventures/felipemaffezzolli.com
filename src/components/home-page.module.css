@@ -2,85 +2,169 @@
   position: relative;
   z-index: 1;
   padding: 0 var(--pad);
+  /* Full-bleed photos may round past the viewport edge. */
+  overflow-x: clip;
 }
 
+/* Hero: the photo holds the right side, the name crosses over it. */
 .hero {
-  min-height: 100svh;
+  position: relative;
   display: grid;
   align-content: end;
-  padding: var(--header) 0 clamp(2.5rem, 9vh, 5.5rem);
+  min-height: 100svh;
+  padding: var(--header) 0 clamp(2rem, 7vh, 4.5rem);
+}
+
+.heroPhoto {
+  position: absolute;
+  top: 0;
+  right: calc(var(--pad) * -1);
+  bottom: 0;
+  width: 50vw;
+  overflow: hidden;
+  animation: develop 2.2s var(--ease) both;
+}
+
+.heroImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(0.35) contrast(1.06) brightness(0.92);
+}
+
+.heroPhoto::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--bg) 0%, rgba(5, 5, 5, 0) 40%),
+    linear-gradient(to top, var(--bg) 0%, rgba(5, 5, 5, 0) 30%),
+    linear-gradient(to bottom, rgba(5, 5, 5, 0.6) 0%, rgba(5, 5, 5, 0) 20%);
 }
 
 .name {
+  position: relative;
   display: grid;
   margin: 0;
+  font-family: var(--display);
   font-size: var(--text-display);
-  font-weight: 250;
+  font-weight: 800;
   line-height: 0.86;
-  letter-spacing: -0.055em;
-  font-variation-settings: "wdth" 75;
+  letter-spacing: -0.012em;
+  text-transform: uppercase;
 }
 
-/* The single orchestrated moment: the name surfaces while the sphere fades in. */
 .name span {
-  animation: surface 1.6s var(--ease) both;
+  animation: surface 1.4s var(--ease) 0.25s both;
 }
 
 .name span:last-child {
-  animation-delay: 0.12s;
+  animation-delay: 0.38s;
 }
 
 .byline {
+  position: relative;
   display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
   align-items: center;
-  gap: 1.25rem;
+  gap: 1rem 2rem;
   margin-top: clamp(1.5rem, 4vh, 2.5rem);
-  animation: settle 1.2s var(--ease) 0.7s both;
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+  animation: settle 1.2s var(--ease) 0.9s both;
 }
 
 .line {
   margin: 0;
-  color: var(--dim);
+  font-size: clamp(1.15rem, 1.6vw, 1.5rem);
 }
 
-.lead {
-  max-width: 19em;
-  margin: 0 0 clamp(3rem, 8vh, 5rem);
-  font-size: var(--text-statement);
-  font-weight: 300;
-  line-height: 1.1;
-  letter-spacing: -0.03em;
-  font-variation-settings: "wdth" 85;
-  text-wrap: balance;
+/* Full-bleed stage photo: the one landscape on the page. */
+.stage {
+  position: relative;
+  margin: clamp(6rem, 18vh, 12rem) calc(var(--pad) * -1) 0;
+  height: min(80svh, 56rem);
+  overflow: hidden;
+}
+
+.stageImg {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+}
+
+.stage::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  pointer-events: none;
+  background: linear-gradient(to bottom, var(--bg) 0%, rgba(5, 5, 5, 0) 18%, rgba(5, 5, 5, 0) 70%, var(--bg) 100%);
+}
+
+.caption {
+  position: absolute;
+  z-index: 1;
+  left: var(--pad);
+  bottom: clamp(1.5rem, 4vh, 2.5rem);
+  max-width: calc(100% - var(--pad) * 2);
+  color: var(--fg);
 }
 
 .more {
-  display: inline-block;
-  margin-top: 2.5rem;
-  padding: 0.5rem 0;
-  font-size: var(--text-small);
-  font-weight: 500;
-  text-decoration: underline;
-  text-decoration-thickness: 1px;
-  text-underline-offset: 0.35em;
-  text-decoration-color: var(--rule);
-  transition: text-decoration-color 0.3s var(--ease);
+  margin-top: 2rem;
 }
 
-.more:hover {
-  text-decoration-color: currentColor;
+.sphere {
+  display: grid;
+  justify-items: start;
+}
+
+.formula {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(5rem, 17vw, 16rem);
+  font-weight: 300;
+  line-height: 0.85;
+  white-space: nowrap;
+}
+
+.statement {
+  max-width: 20em;
+  margin: clamp(1.5rem, 5vh, 3rem) 0 1.5rem;
+  font-size: var(--text-statement);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.formats {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+  margin: 0 0 1.5rem;
+  padding: 0;
+  list-style: none;
+  color: var(--dim);
+}
+
+.formats li {
+  padding: 0.45rem 0.8rem;
+  border: 1px solid var(--rule);
+  border-radius: 999px;
 }
 
 @keyframes surface {
   from {
     opacity: 0;
-    transform: translateY(0.18em);
+    transform: translateY(0.22em);
     clip-path: inset(0 0 100% 0);
   }
   to {
     opacity: 1;
     transform: none;
-    clip-path: inset(0 0 -20% 0);
+    clip-path: inset(-10% -5% -20% -5%);
   }
 }
 
@@ -90,15 +174,32 @@
   }
 }
 
-@media (max-width: 760px) {
-  .name {
-    font-size: clamp(3.25rem, 17vw, 6rem);
+@keyframes develop {
+  from {
+    opacity: 0;
+    transform: scale(1.06);
   }
 }
 
-@media (prefers-reduced-motion: reduce) {
-  .name span,
-  .byline {
-    animation: none;
+/* Phone: the photo becomes the backdrop, the name sits on its lower edge. */
+@media (max-width: 900px) {
+  .heroPhoto {
+    left: calc(var(--pad) * -1);
+    width: auto;
+    bottom: 18svh;
+  }
+
+  .heroPhoto::after {
+    background:
+      linear-gradient(to top, var(--bg) 0%, rgba(5, 5, 5, 0) 45%),
+      linear-gradient(to bottom, rgba(5, 5, 5, 0.75) 0%, rgba(5, 5, 5, 0) 25%);
+  }
+
+  .name {
+    font-size: clamp(3.6rem, 19vw, 8rem);
+  }
+
+  .stage {
+    height: 62svh;
   }
 }

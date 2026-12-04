@@ -1,0 +1,166 @@
+.main {
+  position: relative;
+  z-index: 1;
+  display: grid;
+  align-items: end;
+  min-height: 100svh;
+  padding: calc(var(--header) + 3rem) var(--pad) clamp(2rem, 8vh, 5rem);
+  overflow: hidden;
+}
+
+.backdrop {
+  position: absolute;
+  inset: 0;
+  animation: develop 2.4s var(--ease) both;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.1) brightness(0.55);
+}
+
+.backdrop::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to top, var(--bg) 0%, rgba(5, 5, 5, 0.35) 55%, rgba(5, 5, 5, 0.75) 100%),
+    linear-gradient(to right, rgba(5, 5, 5, 0.85) 0%, rgba(5, 5, 5, 0) 70%);
+}
+
+.content {
+  position: relative;
+  max-width: 64rem;
+}
+
+.status {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.5rem;
+  color: var(--signal);
+  animation: rise 1s var(--ease) 0.2s both;
+}
+
+.dot {
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 12px var(--signal);
+  animation: pulse 1.6s ease-in-out infinite;
+}
+
+.title {
+  margin: 0;
+  font-family: var(--display);
+  font-size: clamp(6rem, 26vw, 26rem);
+  font-weight: 800;
+  line-height: 0.78;
+  letter-spacing: -0.01em;
+  text-transform: uppercase;
+  animation: rise 1.3s var(--ease) both;
+}
+
+.lead {
+  max-width: 24em;
+  margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
+  font-size: clamp(1.2rem, 2vw, 1.75rem);
+  line-height: 1.25;
+  letter-spacing: -0.015em;
+  animation: rise 1.2s var(--ease) 0.4s both;
+}
+
+/* A command being typed, then a cursor that waits. */
+.terminal {
+  display: flex;
+  margin: 2rem 0 0;
+  font-size: 0.8125rem;
+  letter-spacing: 0;
+  text-transform: none;
+}
+
+.terminal > span {
+  display: flex;
+  align-items: center;
+}
+
+.prompt {
+  margin-right: 0.75em;
+  color: var(--signal);
+}
+
+.typed {
+  display: inline-block;
+  overflow: hidden;
+  white-space: nowrap;
+  width: 24ch;
+  animation: type 1.8s steps(24, end) 1.2s both;
+}
+
+.cursor {
+  display: inline-block;
+  width: 0.6em;
+  height: 1.15em;
+  margin-left: 0.2em;
+  background: var(--signal);
+  animation: blink 1s steps(1) infinite;
+}
+
+.follow {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem 2rem;
+  margin-top: clamp(3rem, 9vh, 5rem);
+  padding-top: 1rem;
+  border-top: 1px solid var(--rule);
+}
+
+.followLabel {
+  margin: 0;
+  color: var(--dim);
+}
+
+.links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0 2rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+@keyframes type {
+  from {
+    width: 0;
+  }
+}
+
+@keyframes blink {
+  50% {
+    opacity: 0;
+  }
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.3;
+  }
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+
+@keyframes develop {
+  from {
+    opacity: 0;
+    transform: scale(1.05);
+  }
+}

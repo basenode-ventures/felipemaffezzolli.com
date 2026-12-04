@@ -5,20 +5,22 @@ type SectionProps = {
   title: string;
   /** Position in the page's sequence, shown as a quiet marker. */
   index?: string;
+  /** In-page anchor, e.g. "manifesto". */
+  id?: string;
   children: React.ReactNode;
 };
 
-export function Section({ title, index, children }: SectionProps) {
-  const id = useId();
+export function Section({ title, index, id, children }: SectionProps) {
+  const headingId = useId();
   return (
-    <section aria-labelledby={id} className={styles.section}>
-      <header className={styles.header}>
+    <section id={id} aria-labelledby={headingId} className={styles.section}>
+      <header className={`reveal ${styles.header}`}>
         {index ? (
-          <span className={styles.index} aria-hidden="true">
-            {index}
+          <span className={`mono ${styles.index}`} aria-hidden="true">
+            ({index})
           </span>
         ) : null}
-        <h2 id={id} className={styles.title}>
+        <h2 id={headingId} className={styles.title}>
           {title}
         </h2>
       </header>

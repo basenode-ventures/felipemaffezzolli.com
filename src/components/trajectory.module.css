@@ -36,20 +36,29 @@
   height: 7px;
   border-radius: 50%;
   background: var(--fg);
-  box-shadow: 0 0 12px rgba(200, 212, 224, 0.5);
+}
+
+/* The current stage glows. */
+.node:last-child::before {
+  background: var(--signal);
+  box-shadow: 0 0 12px var(--signal);
 }
 
 .label {
-  font-size: clamp(1.25rem, 1.8vw, 1.6rem);
-  font-weight: 300;
-  line-height: 1.15;
-  letter-spacing: -0.02em;
-  font-variation-settings: "wdth" 85;
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  overflow-wrap: anywhere;
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
 }
 
 .detail {
   color: var(--dim);
-  font-size: var(--text-small);
+  font-family: var(--mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 @media (max-width: 760px) {

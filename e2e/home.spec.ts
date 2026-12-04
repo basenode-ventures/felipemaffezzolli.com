@@ -5,8 +5,8 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
 
   await expect(page.locator("html")).toHaveAttribute("lang", "pt-BR");
   const fontPreload = page.locator('link[rel="preload"][as="font"]');
-  await expect(fontPreload).toHaveCount(1);
-  await expect(fontPreload).toHaveAttribute("type", "font/woff2");
+  await expect(fontPreload.first()).toBeAttached();
+  await expect(fontPreload.first()).toHaveAttribute("type", "font/woff2");
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toHaveText("Felipe Maffezzolli");
   await expect(page.getByText("Construo empresas de tecnologia.")).toBeVisible();
@@ -17,10 +17,14 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
     page.getByText(/empreendedor global|escala civilizacional|várias empresas/i),
   ).toHaveCount(0);
 
-  await expect(page.getByRole("img", { name: "Felipe Maffezzolli" }).first()).toBeVisible();
-  for (const name of ["Manifesto", "Empresas", "Na mídia", "Mentoria", "Contato"]) {
-    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Felipe Maffezzolli no palco/ })).toBeVisible();
+  for (const name of ["Empresas", "Na mídia", "Manifesto", "Mentoria"]) {
+    await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
   }
+  await expect(page.locator("footer#contato")).toContainText("felipe@hubxp.com.br");
+  await expect(page.getByText("Front in Floripa, 2025. Com Paulo G. De Mitri, Vercel.")).toBeAttached();
+  // Prices live only on /mentoria.
+  await expect(page.getByText(/R\$/)).toHaveCount(0);
   await expect(page.getByRole("heading", { level: 2, name: "Projetos" })).toHaveCount(0);
 
   const companies: Record<string, string> = {
@@ -38,16 +42,18 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
 
   await expect(page.getByRole("region", { name: "Na mídia" }).getByRole("listitem")).toHaveCount(3);
   await expect(page.getByRole("link", { name: "Todas as publicações" })).toHaveAttribute("href", "/na-midia");
-  await expect(page.getByRole("link", { name: "Ver os formatos" })).toHaveAttribute("href", "/mentoria");
-  await expect(page.getByRole("link", { name: "O que uso no dia a dia" })).toHaveAttribute("href", "/setup");
+  await expect(page.getByRole("link", { name: "Conhecer a mentoria" })).toHaveAttribute("href", "/mentoria");
+  await expect(page.getByRole("link", { name: "Ler o manifesto" })).toHaveAttribute("href", "/sobre#manifesto");
+  await expect(page.locator("footer").getByRole("link", { name: "Setup" })).toHaveAttribute("href", "/setup");
 
   const nav = page.getByRole("navigation", { name: "Principal" });
   for (const [name, href] of [
     ["Sobre", "/sobre"],
-    ["Na mídia", "/na-midia"],
+    ["Blog", "/blog"],
+    ["Livros", "/livros"],
     ["Mentoria", "/mentoria"],
+    ["Mídia", "/na-midia"],
     ["Setup", "/setup"],
-    ["Contato", "/contato"],
   ]) {
     await expect(nav.getByRole("link", { name })).toHaveAttribute("href", href);
   }
@@ -64,43 +70,92 @@ test("na mídia lists every publication and marks brand content", async ({ page 
   await expect(page.locator("main time").last()).toHaveText("16/07/2026");
 });
 
-test("mentoria shows three tiers and applies by e-mail", async ({ page }) => {
+test("mentoria shows three tiers, each opening its Aplicação", async ({ page }) => {
   await page.goto("/mentoria");
 
   for (const name of ["Sessão de Fronteira", "Programa 90 dias", "Advisory"]) {
     await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
-    await expect(page.getByRole("link", { name: `Aplicar para ${name}` })).toHaveAttribute(
-      "href",
-      `mailto:felipe@hubxp.com.br?subject=${encodeURIComponent(`Mentoria — ${name}`)}`,
-    );
+    await expect(page.getByRole("button", { name: `Aplicar para ${name}` })).toBeVisible();
   }
   await expect(page.getByText("a partir de R$ 15.000")).toBeVisible();
   await expect(page.getByText(/Vagas limitadas\. Conversa inicial/)).toBeVisible();
   await expect(page.getByText(/!/)).toHaveCount(0);
 });
 
+test("the Aplicação validates on the server and never fails silently", async ({ page }) => {
+  await page.goto("/mentoria?utm_source=e2e");
+  await page.getByRole("button", { name: "Aplicar para Programa 90 dias" }).click();
+
+  const dialog = page.getByRole("dialog", { name: "Programa 90 dias" });
+  await expect(dialog).toBeVisible();
+  await expect(dialog.getByLabel("Formato")).toHaveValue("Programa 90 dias");
+
+  await dialog.getByLabel("Nome", { exact: true }).fill("Ana Souza");
+  await dialog.getByLabel("E-mail", { exact: true }).fill("ana@acme.com.br");
+  await dialog.getByLabel("Empresa", { exact: true }).fill("Acme");
+  await dialog.getByLabel("Site da empresa").fill("acme");
+  await dialog.getByLabel("Cargo", { exact: true }).fill("CEO");
+  await dialog.getByLabel("Faturamento anual").selectOption("R$ 5–20 mi");
+  await dialog.getByLabel(/O que você quer resolver/).fill("Montar o time de vendas.");
+  await dialog.getByRole("button", { name: "Enviar aplicação" }).click();
+  await expect(dialog.getByText("Use o endereço do site, ex.: empresa.com.br.")).toBeVisible();
+  await expect(dialog.getByLabel("Site da empresa")).toHaveAttribute("aria-invalid", "true");
+
+  // No channel is configured in tests, so every send fails and the visitor gets the direct email.
+  await dialog.getByLabel("Site da empresa").fill("acme.com.br");
+  await dialog.getByRole("button", { name: "Enviar aplicação" }).click();
+  await expect(dialog.getByRole("alert")).toContainText("felipe@hubxp.com.br");
+
+  await dialog.getByRole("button", { name: "Fechar" }).click();
+  await expect(dialog).toBeHidden();
+});
+
 test("setup lists categories as headings", async ({ page }) => {
   await page.goto("/setup");
 
   await expect(page.getByRole("heading", { level: 1, name: "Setup" })).toBeVisible();
-  for (const name of ["Mesa e trabalho", "Câmera e criação", "Áudio", "Software e IA", "Viagem e dia a dia", "Leitura"]) {
-    await expect(page.getByRole("heading", { level: 2, name })).toBeVisible();
+  for (const name of ["Mesa e trabalho", "Câmera e criação", "Áudio", "Software e IA", "Viagem e dia a dia"]) {
+    await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
   }
   await expect(page.getByText(/Herman Miller Aeron/)).toBeVisible();
+  await expect(page.getByRole("link", { name: /Ver na Amazon: Cadeira Herman Miller Aeron/ })).toHaveAttribute(
+    "href",
+    "https://www.amazon.com.br/s?k=Herman%20Miller%20Aeron",
+  );
 });
 
-test("home manifesto states ideas, not claims", async ({ page }) => {
+test("home shows one principle; the full manifesto lives on /sobre", async ({ page }) => {
   await page.goto("/");
-
-  await expect(
-    page.getByRole("region", { name: "Manifesto" }).getByRole("heading", { level: 3 }),
-  ).toHaveCount(6);
-  await expect(page.getByRole("heading", { level: 3, name: "Agora" })).toBeVisible();
-  await expect(page.getByRole("heading", { level: 3, name: "Progresso" })).toBeVisible();
   await expect(page.getByText("S = 4πr²")).toBeVisible();
   await expect(page.getByText(/máquina de vendas|gente rica|O núcleo deste site/i)).toHaveCount(0);
-  await expect(page.getByText(/\b0[347]\b.*(anos|estágios|princípios)/)).toHaveCount(0);
   await expect(page.getByText("TODO")).toHaveCount(0);
+
+  await page.goto("/sobre");
+  const manifesto = page.locator("#manifesto");
+  await expect(manifesto.getByRole("heading", { level: 3 })).toHaveCount(6);
+  await expect(manifesto.getByRole("heading", { level: 3, name: "Agora" })).toBeAttached();
+  await expect(manifesto.getByRole("heading", { level: 3, name: "Progresso" })).toBeAttached();
+});
+
+test("livros lists eight books with buy links", async ({ page }) => {
+  await page.goto("/livros");
+  await expect(page.getByRole("heading", { level: 1, name: "Livros" })).toBeVisible();
+  await expect(page.getByRole("heading", { level: 2 })).toHaveCount(8);
+  await expect(page.getByRole("link", { name: "Comprar De Zero a Um" })).toHaveAttribute(
+    "href",
+    /^https:\/\/www\.amazon\.com\.br\/s\?k=/,
+  );
+});
+
+test("blog says it is coming soon", async ({ page }) => {
+  await page.goto("/blog");
+  await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
+  await expect(page.getByText("Em preparação")).toBeVisible();
+});
+
+test("contato redirects to the footer", async ({ page }) => {
+  await page.goto("/contato");
+  await expect(page).toHaveURL(/\/#contato$/);
 });
 
 test("about page path uses only verifiable facts", async ({ page }) => {
@@ -122,9 +177,9 @@ test("about page path uses only verifiable facts", async ({ page }) => {
 test("nav works and marks the current page", async ({ page }) => {
   await page.goto("/");
   const nav = page.getByRole("navigation", { name: "Principal" });
-  await nav.getByRole("link", { name: "Contato" }).click();
-  await expect(page).toHaveURL(/\/contato$/);
-  await expect(nav.getByRole("link", { name: "Contato" })).toHaveAttribute("aria-current", "page");
+  await nav.getByRole("link", { name: "Livros" }).click();
+  await expect(page).toHaveURL(/\/livros$/);
+  await expect(nav.getByRole("link", { name: "Livros" })).toHaveAttribute("aria-current", "page");
   await page.getByRole("link", { name: "Felipe Maffezzolli" }).first().click();
   await expect(page).toHaveURL(/\/$/);
 });
@@ -133,7 +188,7 @@ test("about page lists verified roles in Portuguese", async ({ page }) => {
   await page.goto("/sobre");
 
   await expect(page.getByRole("heading", { level: 1, name: "Sobre" })).toBeVisible();
-  await expect(page.getByRole("img", { name: "Felipe Maffezzolli" })).toBeVisible();
+  await expect(page.getByRole("img", { name: /^Felipe Maffezzolli de braços cruzados/ })).toBeVisible();
   await expect(page.getByText(/sem me formar/).first()).toBeVisible();
   await expect(page.getByText("Rocketseat Experts Club")).toBeVisible();
   await expect(page.getByText("set 2021 a hoje")).toBeVisible();
@@ -150,10 +205,9 @@ test("projects route is gone", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
-test("contact page exposes verified channels", async ({ page }) => {
-  await page.goto("/contato");
-
-  await expect(page.getByRole("heading", { level: 1, name: "Contato" })).toBeVisible();
+test("footer exposes verified channels", async ({ page }) => {
+  await page.goto("/");
+  const footer = page.locator("footer#contato");
   await expect(page.getByText(/verificados/)).toHaveCount(0);
   const links: Record<string, string> = {
     "felipe@hubxp.com.br": "mailto:felipe@hubxp.com.br",
@@ -166,22 +220,22 @@ test("contact page exposes verified channels", async ({ page }) => {
   for (const [name, href] of Object.entries(links)) {
     const link =
       name === "felipe@hubxp.com.br"
-        ? page.getByRole("link", { name })
-        : page.getByRole("link", { name: new RegExp(`^${name}\\b`) });
+        ? footer.getByRole("link", { name })
+        : footer.getByRole("link", { name: new RegExp(`^${name}\\b`) });
     await expect(link).toHaveAttribute("href", href);
   }
 });
 
 test("mobile: nav fits without horizontal scroll", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["/", "/sobre", "/na-midia", "/mentoria", "/setup", "/contato"]) {
+  for (const path of ["/", "/sobre", "/blog", "/livros", "/na-midia", "/mentoria", "/setup"]) {
     await page.goto(path);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
     );
     expect(overflow, path).toBeLessThanOrEqual(0);
     await expect(
-      page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Contato" }),
+      page.getByRole("navigation", { name: "Principal" }).getByRole("link", { name: "Setup" }),
     ).toBeInViewport();
   }
 });
@@ -190,4 +244,20 @@ test("opengraph image renders as a PNG", async ({ request }) => {
   const response = await request.get("/opengraph-image");
   expect(response.ok()).toBeTruthy();
   expect(response.headers()["content-type"]).toMatch(/image\/png/);
+});
+
+test("page titles paint above their header photo", async ({ page }) => {
+  await page.setViewportSize({ width: 1440, height: 900 });
+  for (const path of ["/mentoria", "/sobre", "/setup"]) {
+    await page.goto(path);
+    const onTop = await page.getByRole("heading", { level: 1 }).evaluate((h1) => {
+      // The glyphs, not the box: a long title can run past its grid column.
+      const range = document.createRange();
+      range.selectNodeContents(h1);
+      const box = range.getBoundingClientRect();
+      const hit = document.elementFromPoint(box.right - 4, box.top + box.height / 2);
+      return hit === h1 || h1.contains(hit);
+    });
+    expect(onTop, path).toBe(true);
+  }
 });

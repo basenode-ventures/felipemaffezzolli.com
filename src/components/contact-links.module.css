@@ -1,10 +1,10 @@
 .mail {
   display: inline-block;
-  font-size: clamp(1.9rem, 6vw, 6rem);
-  font-weight: 250;
-  line-height: 1;
-  letter-spacing: -0.045em;
-  font-variation-settings: "wdth" 78;
+  font-family: var(--display);
+  font-size: clamp(2.4rem, 8.5vw, 9rem);
+  font-weight: 700;
+  line-height: 0.95;
+  letter-spacing: -0.01em;
   overflow-wrap: anywhere;
   text-decoration: underline;
   text-decoration-color: transparent;
@@ -14,7 +14,7 @@
 }
 
 .mail:hover {
-  text-decoration-color: currentColor;
+  text-decoration-color: var(--signal);
 }
 
 .list {
@@ -36,7 +36,10 @@
 }
 
 .label {
-  font-weight: 500;
+  font-family: var(--mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
 }
 
 .value {
