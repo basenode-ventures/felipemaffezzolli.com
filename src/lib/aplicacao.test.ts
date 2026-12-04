@@ -92,7 +92,7 @@ describe("slackPayload", () => {
     );
     if (!result.ok) throw new Error("expected valid");
     const payload = slackPayload(result.aplicacao);
-    expect(payload.text).toContain("&lt;!channel&gt; Ana");
+    expect(payload.text).toBe("Nova aplicação para a Mentoria: Programa 90 dias");
     expect(payload.text).not.toContain("<!channel>");
     const body = payload.blocks[1];
     expect(body.text.type).toBe("plain_text");
@@ -113,5 +113,26 @@ describe("slackPayload", () => {
     expect(sections.length).toBeGreaterThan(1);
     expect(sections.every((b) => b.text.text.length <= 3000)).toBe(true);
     expect(sections.map((b) => b.text.text).join("")).toBe(resumo(result.aplicacao));
+  });
+
+  it("never splits an emoji between sections", () => {
+    const filler = {
+      ...valid,
+      nome: "a".repeat(200),
+      empresa: "b".repeat(200),
+      cargo: "e".repeat(200),
+      origem: "d".repeat(500),
+    };
+    const probe = parseAplicacao(form({ ...filler, objetivo: "MARCADOR-OBJETIVO" }), formatos);
+    if (!probe.ok) throw new Error("expected valid");
+    const before = Array.from(resumo(probe.aplicacao).split("MARCADOR-OBJETIVO")[0]).length;
+    // Put an emoji exactly on the 3000-character boundary.
+    const objetivo = "c".repeat(2999 - before) + "😀".repeat(300);
+    const result = parseAplicacao(form({ ...filler, objetivo }), formatos);
+    if (!result.ok) throw new Error("expected valid");
+    const sections = slackPayload(result.aplicacao).blocks.slice(1);
+    expect(sections.length).toBe(2);
+    expect(sections[0].text.text.endsWith("😀")).toBe(true);
+    expect(sections[1].text.text.startsWith("😀")).toBe(true);
   });
 });

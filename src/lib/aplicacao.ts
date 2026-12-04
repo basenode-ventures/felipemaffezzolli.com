@@ -110,20 +110,17 @@ export function resumo(a: Aplicacao): string {
  */
 export function slackPayload(a: Aplicacao) {
   const title = "Nova aplicação para a Mentoria";
-  const text = resumo(a);
-  // A plain_text section holds at most 3000 characters; split instead of cutting the answer.
+  // A plain_text section holds at most 3000 characters; split by code point so no emoji is cut.
+  const chars = Array.from(resumo(a));
   const sections = [];
-  for (let i = 0; i < text.length; i += 3000) {
-    sections.push({ type: "section", text: { type: "plain_text", text: text.slice(i, i + 3000) } });
+  for (let i = 0; i < chars.length; i += 3000) {
+    const text = chars.slice(i, i + 3000).join("");
+    sections.push({ type: "section", text: { type: "plain_text", text } });
   }
   return {
-    // The fallback is mrkdwn, so applicant text there is escaped per Slack's rules.
-    text: `${title}: ${slackEscape(a.nome)}, ${slackEscape(a.empresa)}`,
+    // The fallback is parsed by Slack (mentions, links, bare URLs), so it carries no applicant text:
+    // the Formato here is always a server-side name.
+    text: `${title}: ${a.formato}`,
     blocks: [{ type: "header", text: { type: "plain_text", text: title } }, ...sections],
   };
-}
-
-/** Slack only parses mentions and links inside <…>; escaping &, < and > disarms them. */
-function slackEscape(value: string): string {
-  return value.replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
 }
