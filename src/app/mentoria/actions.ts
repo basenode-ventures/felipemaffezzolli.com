@@ -9,8 +9,9 @@ import {
   domainOf,
   isSpam,
   parseAplicacao,
-  primeiroNome,
+  FORMATO_DESCONHECIDO,
   resumo,
+  slackPayload,
 } from "@/lib/aplicacao";
 import { mentoriaTiers } from "@/lib/mentoria";
 import { SITE } from "@/lib/site";
@@ -98,9 +99,10 @@ async function confirmToApplicant(a: Aplicacao) {
         replyTo: SITE.email,
         subject: "Recebi sua aplicação",
         text: [
-          `Oi, ${primeiroNome(a.nome)}.`,
+          // Only server-side text: the recipient is unverified, so nothing the applicant typed is echoed.
+          "Olá.",
           "",
-          `Recebi sua aplicação para ${a.formato}. Leio cada uma pessoalmente e respondo em até 2 dias úteis.`,
+          `Recebi sua aplicação para ${a.formato === FORMATO_DESCONHECIDO ? "a Mentoria" : a.formato}. Leio cada uma pessoalmente e respondo em até 2 dias úteis.`,
           "",
           "Se quiser acrescentar algo, é só responder este e-mail.",
           "",
@@ -123,7 +125,7 @@ async function notifySlack(a: Aplicacao) {
   const res = await fetch(env("SLACK_WEBHOOK_URL"), {
     method: "POST",
     headers: { "Content-Type": "application/json" },
-    body: JSON.stringify({ text: `*Nova aplicação para a Mentoria*\n\`\`\`${resumo(a)}\`\`\`` }),
+    body: JSON.stringify(slackPayload(a)),
     signal: AbortSignal.timeout(TIMEOUT),
   });
   if (!res.ok) throw new Error(`Slack ${res.status}: ${await res.text()}`);
