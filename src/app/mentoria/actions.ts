@@ -39,16 +39,24 @@ export async function aplicar(_prev: AplicacaoState, form: FormData): Promise<Ap
   if (!parsed.ok) return { status: "invalid", erros: parsed.erros };
   const a = parsed.aplicacao;
 
-  // Felipe hears about it through any one of these; the confirmation is a courtesy.
-  const [email, slack, attio] = await Promise.allSettled([notifyByEmail(a), notifySlack(a), saveToAttio(a)]);
-  const extras = await Promise.allSettled([confirmToApplicant(a), a.newsletter ? addContact(a) : null]);
+  // Felipe hears about it through any one of these.
+  const [email, slack, attio] = await Promise.allSettled([
+    notifyByEmail(a),
+    notifySlack(a),
+    saveToAttio(a),
+  ]);
+  const reached = [email, slack, attio].some((r) => r.status === "fulfilled");
+  // Confirm only what was actually delivered; otherwise the applicant would wait on a lost Aplicação.
+  const [confirmation, contact] = reached
+    ? await Promise.allSettled([confirmToApplicant(a), a.newsletter ? addContact(a) : null])
+    : [];
 
-  const results = { email, slack, attio, confirmation: extras[0], contact: extras[1] };
+  const results = { email, slack, attio, confirmation, contact };
   for (const [channel, result] of Object.entries(results)) {
-    if (result.status === "rejected") Sentry.captureException(result.reason, { tags: { aplicacao: channel } });
+    if (result?.status === "rejected")
+      Sentry.captureException(result.reason, { tags: { aplicacao: channel } });
   }
 
-  const reached = [email, slack, attio].some((r) => r.status === "fulfilled");
   return { status: reached ? "sent" : "failed" };
 }
 
@@ -112,44 +120,77 @@ async function notifySlack(a: Aplicacao) {
   if (!res.ok) throw new Error(`Slack ${res.status}: ${await res.text()}`);
 }
 
-async function attio(path: string, method: "PUT" | "POST", data: object): Promise<string> {
+type AttioRecords = { data?: { id?: { record_id?: string } }[] };
+type AttioRecord = { data?: { id?: { record_id?: string } } };
+
+async function attio<T>(path: string, method: "POST", data: object): Promise<T> {
   const res = await fetch(`https://api.attio.com/v2/${path}`, {
     method,
-    headers: { Authorization: `Bearer ${env("ATTIO_API_KEY")}`, "Content-Type": "application/json" },
-    body: JSON.stringify({ data }),
+    headers: {
+      Authorization: `Bearer ${env("ATTIO_API_KEY")}`,
+      "Content-Type": "application/json",
+    },
+    body: JSON.stringify(data),
     signal: AbortSignal.timeout(TIMEOUT),
   });
   if (!res.ok) throw new Error(`Attio ${method} ${path} ${res.status}: ${await res.text()}`);
-  const body: { data?: { id?: { record_id?: string } } } = await res.json();
-  return body.data?.id?.record_id ?? "";
+  return res.json();
+}
+
+/**
+ * The applicant's email and domain are unverified, so they only find a record, never edit one:
+ * an existing Person or Company stays as it is, and the answers live in the note.
+ */
+async function findOrCreate(object: string, filter: object, values: object): Promise<string> {
+  const found = await attio<AttioRecords>(`objects/${object}/records/query`, "POST", {
+    filter,
+    limit: 1,
+  });
+  const existing = found.data?.[0]?.id?.record_id;
+  if (existing) return existing;
+  const created = await attio<AttioRecord>(`objects/${object}/records`, "POST", {
+    data: { values },
+  });
+  const id = created.data?.id?.record_id;
+  if (!id) throw new Error(`Attio created a ${object} record without an id`);
+  return id;
 }
 
 /** Person by email, Company by domain, an entry in the Mentoria list, and a note with the answers. */
 async function saveToAttio(a: Aplicacao) {
   const [first, ...rest] = a.nome.split(/\s+/);
-  const companyId = await attio("objects/companies/records?matching_attribute=domains", "PUT", {
-    values: { domains: [domainOf(a.site)], name: a.empresa },
-  });
-  const personId = await attio("objects/people/records?matching_attribute=email_addresses", "PUT", {
-    values: {
+  const domain = domainOf(a.site);
+  const companyId = await findOrCreate(
+    "companies",
+    { domains: { domain: { $eq: domain } } },
+    { domains: [domain], name: a.empresa },
+  );
+  const personId = await findOrCreate(
+    "people",
+    { email_addresses: { email_address: { $eq: a.email } } },
+    {
       email_addresses: [a.email],
       name: [{ first_name: first, last_name: rest.join(" "), full_name: a.nome }],
       job_title: a.cargo,
       company: [{ target_object: "companies", target_record_id: companyId }],
     },
-  });
+  );
   await Promise.all([
     attio(`lists/${ATTIO_LIST}/entries`, "POST", {
-      parent_object: "people",
-      parent_record_id: personId,
-      entry_values: { stage: ATTIO_STAGE },
+      data: {
+        parent_object: "people",
+        parent_record_id: personId,
+        entry_values: { stage: ATTIO_STAGE },
+      },
     }),
     attio("notes", "POST", {
-      parent_object: "people",
-      parent_record_id: personId,
-      title: `Aplicação: ${a.formato}`,
-      format: "plaintext",
-      content: resumo(a),
+      data: {
+        parent_object: "people",
+        parent_record_id: personId,
+        title: `Aplicação: ${a.formato}`,
+        format: "plaintext",
+        content: resumo(a),
+      },
     }),
   ]);
 }
