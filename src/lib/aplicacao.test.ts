@@ -83,14 +83,35 @@ describe("resumo", () => {
 describe("slackPayload", () => {
   it("keeps applicant text out of Slack markup", () => {
     const result = parseAplicacao(
-      form({ ...valid, objetivo: "```\n<!channel> <https://evil.com|clique>" }),
+      form({
+        ...valid,
+        nome: "<!channel> Ana",
+        objetivo: "```\n<!channel> <https://evil.com|clique>",
+      }),
       formatos,
     );
     if (!result.ok) throw new Error("expected valid");
     const payload = slackPayload(result.aplicacao);
+    expect(payload.text).toContain("&lt;!channel&gt; Ana");
     expect(payload.text).not.toContain("<!channel>");
     const body = payload.blocks[1];
     expect(body.text.type).toBe("plain_text");
     expect(body.text.text).toContain("<!channel>");
+  });
+
+  it("splits a long Aplicação across sections without losing text", () => {
+    const long = {
+      ...valid,
+      nome: "a".repeat(200),
+      empresa: "b".repeat(200),
+      objetivo: "c".repeat(2000),
+      origem: "d".repeat(500),
+    };
+    const result = parseAplicacao(form({ ...long, cargo: "e".repeat(200) }), formatos);
+    if (!result.ok) throw new Error("expected valid");
+    const sections = slackPayload(result.aplicacao).blocks.slice(1);
+    expect(sections.length).toBeGreaterThan(1);
+    expect(sections.every((b) => b.text.text.length <= 3000)).toBe(true);
+    expect(sections.map((b) => b.text.text).join("")).toBe(resumo(result.aplicacao));
   });
 });
