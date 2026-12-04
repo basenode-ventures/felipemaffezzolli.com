@@ -20,7 +20,7 @@ A oferta paga de aconselhamento do Felipe, vendida em Formatos.
 _Avoid_: Consultoria, coaching
 
 **Formato**:
-Um nível da Mentoria com preço e entregáveis (Sessão de Fronteira, Programa 90 dias, Advisory). O preço só aparece na página da Mentoria, nunca na home.
+Um nível da Mentoria com preço e entregáveis (Sessão de Fronteira, Programa 90 dias, Advisory). O preço não é publicado no site; aparece só na conversa inicial.
 _Avoid_: Tier, plano, pacote
 
 **Publicação na mídia**:

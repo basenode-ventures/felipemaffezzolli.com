@@ -28,12 +28,6 @@
   text-transform: uppercase;
 }
 
-.price {
-  margin: 1rem 0 0;
-  color: var(--signal);
-  font-variant-numeric: tabular-nums;
-}
-
 .items {
   flex: 1;
   margin: 2rem 0 2.5rem;

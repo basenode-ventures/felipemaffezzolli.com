@@ -1,19 +1,15 @@
 export type MentoriaTier = {
   name: string;
-  /** Shown after "a partir de". */
-  price: string;
   items: string[];
 };
 
 export const mentoriaTiers: MentoriaTier[] = [
   {
     name: "Sessão de Fronteira",
-    price: "R$ 15.000",
     items: ["2h ao vivo", "Memo escrito em até 48h com diagnóstico e próximos passos"],
   },
   {
     name: "Programa 90 dias",
-    price: "R$ 120.000",
     items: [
       "6 sessões quinzenais de 90 min",
       "Canal direto",
@@ -26,7 +22,6 @@ export const mentoriaTiers: MentoriaTier[] = [
   },
   {
     name: "Advisory",
-    price: "R$ 360.000 / 6 meses",
     items: [
       "Board mensal",
       "Revisão de decisões grandes",

@@ -77,7 +77,8 @@ test("mentoria shows three tiers, each opening its Aplicação", async ({ page }
     await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
     await expect(page.getByRole("button", { name: `Aplicar para ${name}` })).toBeVisible();
   }
-  await expect(page.getByText("a partir de R$ 15.000")).toBeVisible();
+  // Prices are never published; they come up in the first conversation.
+  await expect(page.getByText(/a partir de|R\$ \d+\.\d{3}/)).toHaveCount(0);
   await expect(page.getByText(/Vagas limitadas\. Conversa inicial/)).toBeVisible();
   await expect(page.getByText(/!/)).toHaveCount(0);
 });

@@ -78,9 +78,7 @@ describe("site content", () => {
     expect(contactLinks.find((l) => l.label === "GitHub")?.href).toBe(
       "https://github.com/FeMaffezzolli",
     );
-    expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe(
-      "mailto:felipe@hubxp.com.br",
-    );
+    expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe("mailto:felipe@hubxp.com.br");
   });
 
   it("keeps verified roles without invented titles or locations", () => {
@@ -198,7 +196,9 @@ describe("setup", () => {
     const items = setup.flatMap((c) => c.items);
     for (const item of items) expect(item.note.length).toBeLessThan(90);
     expect(JSON.stringify(setup)).not.toMatch(/Elon|Musk|SpaceX|Tesla/i);
-    expect(JSON.stringify(setup.map((c) => c.items.map((i) => [i.name, i.note])))).not.toMatch(/R\$|\d+%|afiliad/i);
+    expect(JSON.stringify(setup.map((c) => c.items.map((i) => [i.name, i.note])))).not.toMatch(
+      /R\$|\d+%|afiliad/i,
+    );
     for (const item of items) if (item.href) expect(item.href).toMatch(/^https:\/\//);
   });
 });
@@ -212,12 +212,13 @@ describe("livros", () => {
 });
 
 describe("mentoria", () => {
-  it("offers three tiers with prices", () => {
-    expect(mentoriaTiers.map((t) => [t.name, t.price])).toEqual([
-      ["Sessão de Fronteira", "R$ 15.000"],
-      ["Programa 90 dias", "R$ 120.000"],
-      ["Advisory", "R$ 360.000 / 6 meses"],
+  it("offers three tiers without prices", () => {
+    expect(mentoriaTiers.map((t) => t.name)).toEqual([
+      "Sessão de Fronteira",
+      "Programa 90 dias",
+      "Advisory",
     ]);
+    expect(JSON.stringify(mentoriaTiers)).not.toMatch(/R\$/);
   });
 
   it("stays quiet: no exclamations or urgency", () => {

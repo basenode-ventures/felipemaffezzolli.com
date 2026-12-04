@@ -2,7 +2,7 @@ import { mentoriaTiers } from "@/lib/mentoria";
 import { AplicacaoDialog } from "./aplicacao-dialog";
 import styles from "./mentoria-tiers.module.css";
 
-/** Full offer with prices. Lives only on /mentoria. */
+/** The three Formatos. Prices are discussed in the first conversation, never shown. */
 const formatos = mentoriaTiers.map((t) => t.name);
 
 export function MentoriaTiers() {
@@ -14,7 +14,6 @@ export function MentoriaTiers() {
             Formato {String(i + 1).padStart(2, "0")}
           </p>
           <h3 className={styles.name}>{tier.name}</h3>
-          <p className={`mono ${styles.price}`}>a partir de {tier.price}</p>
           <ul className={styles.items}>
             {tier.items.map((item) => (
               <li key={item}>{item}</li>
