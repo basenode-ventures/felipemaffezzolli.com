@@ -1,0 +1,8 @@
+.intro {
+  max-width: 22em;
+  margin: clamp(4rem, 12vh, 8rem) 0 0;
+  font-size: var(--text-statement);
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}

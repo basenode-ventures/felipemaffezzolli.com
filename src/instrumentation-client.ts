@@ -1,5 +1,7 @@
 import * as Sentry from "@sentry/nextjs";
+import { initBotId } from "botid/client/core";
 import posthog from "posthog-js";
+import { rememberOrigem } from "@/lib/origem";
 import { sampleRate } from "@/lib/sample-rate";
 
 const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
@@ -49,3 +51,8 @@ if (posthogKey) {
     persistence: "memory",
   });
 }
+
+// The Mentoria Aplicação is a server action posted from /mentoria.
+// BotID's script is served only on Vercel; elsewhere it breaks the request.
+if (process.env.NEXT_PUBLIC_VERCEL_ENV) initBotId({ protect: [{ path: "/mentoria", method: "POST" }] });
+rememberOrigem();

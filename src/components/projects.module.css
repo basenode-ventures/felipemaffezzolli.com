@@ -1,0 +1,94 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+  border-bottom: 1px solid var(--rule);
+}
+
+/* One row per company: index, mark, what it does, where it lives. */
+.link {
+  position: relative;
+  display: grid;
+  grid-template-columns: 3rem minmax(0, 4fr) minmax(0, 5fr) minmax(0, 3fr);
+  align-items: center;
+  column-gap: var(--pad);
+  min-height: clamp(7rem, 16vh, 9.5rem);
+  padding: 1.5rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+/* Signal line sweeps in under the row on hover. */
+.link::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  bottom: -1px;
+  width: 100%;
+  height: 1px;
+  background: var(--signal);
+  transform: scaleX(0);
+  transform-origin: left;
+  transition: transform 0.7s var(--ease);
+}
+
+.link:hover::after,
+.link:focus-visible::after {
+  transform: scaleX(1);
+}
+
+.index {
+  color: var(--dim);
+}
+
+.mark {
+  display: flex;
+  align-items: center;
+}
+
+.logo {
+  display: block;
+  width: auto;
+  max-width: 100%;
+  opacity: 0.85;
+  transition: opacity 0.4s var(--ease), transform 0.6s var(--ease);
+}
+
+.line {
+  max-width: 26rem;
+  color: var(--dim);
+  transition: color 0.4s var(--ease);
+}
+
+.domain {
+  justify-self: end;
+  color: var(--dim);
+  transition: color 0.3s var(--ease);
+}
+
+.domain::after {
+  content: " ↗";
+}
+
+.link:hover .logo,
+.link:focus-visible .logo {
+  opacity: 1;
+  transform: translateX(0.35rem);
+}
+
+.link:hover .line,
+.link:hover .domain {
+  color: var(--fg);
+}
+
+@media (max-width: 900px) {
+  .link {
+    grid-template-columns: 2.5rem minmax(0, 1fr);
+    row-gap: 1rem;
+  }
+
+  .line,
+  .domain {
+    grid-column: 2;
+    justify-self: start;
+  }
+}

@@ -1,33 +1,104 @@
 .main {
-  padding: 0 var(--pad) var(--pad);
+  position: relative;
+  z-index: 1;
+  padding: 0 var(--pad);
+  /* Full-bleed photos may round past the viewport edge. */
+  overflow-x: clip;
 }
 
 .header {
-  margin: clamp(2rem, 8vh, 6rem) 0 clamp(2.5rem, 7vh, 5rem);
+  display: grid;
+  align-items: end;
+  min-height: min(78svh, 50rem);
+  padding: calc(var(--header) + 4rem) 0 clamp(1rem, 4vh, 2rem);
 }
 
-.eyebrow {
-  margin: 0 0 1rem;
+.withPhoto {
+  grid-template-columns: minmax(0, 1.25fr) minmax(0, 1fr);
+  column-gap: var(--pad);
+  min-height: 100svh;
+}
+
+/* A long title crosses into the photo column and stays on top, like the home hero. */
+.text {
+  position: relative;
+  z-index: 1;
+}
+
+.kicker {
+  margin: 0 0 1.5rem;
   color: var(--dim);
-  font-size: 0.8rem;
-  font-weight: 600;
-  letter-spacing: 0.14em;
-  text-transform: uppercase;
+  animation: rise 1s var(--ease) 0.2s both;
 }
 
 .title {
   margin: 0;
-  font-size: clamp(3.6rem, 12vw, 11rem);
+  font-family: var(--display);
+  font-size: var(--text-display);
   font-weight: 800;
-  line-height: 0.85;
+  line-height: 0.82;
+  letter-spacing: -0.01em;
   text-transform: uppercase;
-  font-variation-settings: "wdth" 62;
+  animation: rise 1.2s var(--ease) both;
 }
 
 .lead {
-  max-width: 34rem;
+  max-width: 30rem;
   margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;
   color: var(--dim);
-  font-size: clamp(1.05rem, 1.3vw, 1.25rem);
-  line-height: 1.5;
+  animation: rise 1.2s var(--ease) 0.35s both;
+}
+
+.photo {
+  position: relative;
+  align-self: stretch;
+  overflow: hidden;
+  margin: calc((var(--header) + 4rem) * -1) calc(var(--pad) * -1) 0 0;
+  animation: develop 1.8s var(--ease) both;
+}
+
+.img {
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  filter: grayscale(1) contrast(1.08) brightness(0.9);
+}
+
+/* Fades into the page at the edges so the photo reads as light, not a box. */
+.photo::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  background:
+    linear-gradient(to right, var(--bg), transparent 30%),
+    linear-gradient(to top, var(--bg), transparent 35%),
+    linear-gradient(to bottom, rgba(5, 5, 5, 0.7), transparent 18%);
+}
+
+@keyframes rise {
+  from {
+    opacity: 0;
+    transform: translateY(0.4em);
+  }
+}
+
+@keyframes develop {
+  from {
+    opacity: 0;
+    transform: scale(1.04);
+  }
+}
+
+@media (max-width: 900px) {
+  .withPhoto {
+    grid-template-columns: minmax(0, 1fr);
+    min-height: auto;
+    padding-top: 0;
+  }
+
+  .photo {
+    grid-row: 1;
+    height: 62svh;
+    margin: 0 calc(var(--pad) * -1) -6rem;
+  }
 }

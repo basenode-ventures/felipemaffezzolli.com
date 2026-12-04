@@ -1,0 +1,53 @@
+.footer {
+  position: relative;
+  z-index: 1;
+  margin-top: clamp(5rem, 14vh, 9rem);
+  padding: clamp(4rem, 12vh, 8rem) var(--pad) 1.5rem;
+  border-top: 1px solid var(--rule);
+  scroll-margin-top: var(--header);
+}
+
+.kicker {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  margin: 0 0 1.25rem;
+  color: var(--dim);
+}
+
+/* Live dot: the line is open. */
+.dot {
+  width: 6px;
+  height: 6px;
+  border-radius: 50%;
+  background: var(--signal);
+  box-shadow: 0 0 10px var(--signal);
+  animation: pulse 2.4s ease-in-out infinite;
+}
+
+.lead {
+  margin: 0 0 clamp(1.5rem, 4vh, 2.5rem);
+  color: var(--dim);
+}
+
+.base {
+  display: flex;
+  justify-content: space-between;
+  gap: 1rem;
+  margin-top: clamp(4rem, 12vh, 8rem);
+  color: var(--dim);
+}
+
+.baseLink {
+  transition: color 0.3s var(--ease);
+}
+
+.baseLink:hover {
+  color: var(--fg);
+}
+
+@keyframes pulse {
+  50% {
+    opacity: 0.35;
+  }
+}

@@ -3,22 +3,56 @@ import {
   SITE,
   aboutIntro,
   contactLinks,
+  heroLine,
+  manifestoPrinciples,
   navItems,
   roles,
+  trajectory,
+  projects,
 } from "./site";
+import { press } from "./press";
+import { books } from "./books";
+import { setup } from "./setup";
+import { mentoriaLead, mentoriaNote, mentoriaTiers } from "./mentoria";
+
+const visitorCopy = JSON.stringify([
+  SITE,
+  navItems,
+  roles,
+  aboutIntro,
+  heroLine,
+  manifestoPrinciples,
+  trajectory,
+  projects,
+]);
 
 describe("site content", () => {
   it("exposes the canonical identity", () => {
     expect(SITE.name).toBe("Felipe Maffezzolli");
-    expect(SITE.subtitle).toBe("Fundador da Hub XP");
+    expect(SITE.subtitle).toBe("Empreendedor global");
     expect(SITE.email).toBe("felipe@hubxp.com.br");
     expect(SITE.url).toBe("https://www.felipemaffezzolli.com");
     expect(SITE.locale).toBe("pt-BR");
+    expect(SITE.description).not.toMatch(/fundador da Hub XP/i);
   });
 
   it("ships the Portuguese IA routes", () => {
-    expect(navItems.map((item) => item.href)).toEqual(["/sobre", "/contato"]);
-    expect(navItems.map((item) => item.label)).toEqual(["Sobre", "Contato"]);
+    expect(navItems.map((item) => item.href)).toEqual([
+      "/sobre",
+      "/blog",
+      "/livros",
+      "/mentoria",
+      "/na-midia",
+      "/setup",
+    ]);
+    expect(navItems.map((item) => item.label)).toEqual([
+      "Sobre",
+      "Blog",
+      "Livros",
+      "Mentoria",
+      "Mídia",
+      "Setup",
+    ]);
   });
 
   it("only includes verified contact links", () => {
@@ -44,19 +78,17 @@ describe("site content", () => {
     expect(contactLinks.find((l) => l.label === "GitHub")?.href).toBe(
       "https://github.com/FeMaffezzolli",
     );
-    expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe(
-      "mailto:felipe@hubxp.com.br",
-    );
+    expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe("mailto:felipe@hubxp.com.br");
   });
 
-  it("keeps verified roles without invented titles", () => {
+  it("keeps verified roles without invented titles or locations", () => {
     expect(roles).toHaveLength(2);
     expect(roles[0]).toMatchObject({
       title: "Fundador",
       org: "Hub XP",
       period: "set 2021 a hoje",
-      location: "São Paulo",
     });
+    expect(roles[0].location).toBeUndefined();
     expect(roles[1]).toMatchObject({
       title: "Criador de conteúdo",
       org: "Rocketseat Experts Club",
@@ -64,17 +96,133 @@ describe("site content", () => {
     });
   });
 
-  it("keeps internal notes and em dashes out of visitor-facing copy", () => {
-    const copy = JSON.stringify([SITE, navItems, roles, aboutIntro]);
-    expect(copy).not.toContain("—");
-    expect(copy).not.toMatch(/sem métricas inventadas|verificad/i);
-    expect(copy).not.toMatch(/software factory|Content Creator/i);
+  it("keeps internal notes and banned claims out of visitor-facing copy", () => {
+    expect(visitorCopy).not.toContain("—");
+    expect(visitorCopy).not.toMatch(/TODO|sem métricas inventadas|verificad/i);
+    expect(visitorCopy).not.toMatch(/software factory|Content Creator/i);
+    expect(visitorCopy).not.toMatch(/\bformado\b|\bengenheiro\b/i);
+    expect(visitorCopy).not.toMatch(/São Paulo/);
+    expect(visitorCopy).not.toMatch(/Elon|SpaceX|Tesla|Musk/i);
   });
 
-  it("has a short Portuguese about intro", () => {
-    expect(aboutIntro.length).toBeGreaterThan(0);
-    for (const paragraph of aboutIntro) {
-      expect(paragraph.length).toBeGreaterThan(20);
+  it("shows instead of claims: no self-praise", () => {
+    expect(visitorCopy).not.toMatch(
+      /escala civilizacional|penso em escala|várias empresas|visionári|máquina de vendas|gente rica|prêmio/i,
+    );
+    // "Empreendedor global" may live in metadata only, never in rendered prose.
+    expect(JSON.stringify([heroLine, aboutIntro, manifestoPrinciples])).not.toMatch(
+      /empreendedor global/i,
+    );
+  });
+
+  it("tells the path with only the allowed facts", () => {
+    const intro = aboutIntro.join(" ");
+    expect(intro).toMatch(/3 anos/);
+    expect(intro).toMatch(/sem me formar/);
+    expect(intro).toMatch(/matemática aplicada/);
+    expect(intro).toMatch(/Hub XP, desde 2021/);
+    expect(intro).toMatch(/basenode\.ventures/);
+    expect(intro).not.toMatch(/Brasileiro/i);
+    expect(heroLine.length).toBeLessThan(40);
+  });
+
+  it("ships a manifesto of 4 to 6 short ideas about the world", () => {
+    expect(manifestoPrinciples.length).toBeGreaterThanOrEqual(4);
+    expect(manifestoPrinciples.length).toBeLessThanOrEqual(6);
+    for (const principle of manifestoPrinciples) {
+      const sentences = principle.body.split(/[.!?](\s|$)/).filter((s) => s.trim());
+      expect(sentences.length).toBeLessThanOrEqual(2);
+      expect(principle.body).not.toMatch(/\b(eu|meu|minha|construo|busco)\b/i);
     }
+    const all = JSON.stringify(manifestoPrinciples);
+    for (const idea of [/fronteira/i, /abundante/i, /compartilhada/i, /progresso/i]) {
+      expect(all).toMatch(idea);
+    }
+    expect(manifestoPrinciples.find((p) => p.formula)?.formula).toBe("S = 4πr²");
+  });
+
+  it("exposes the path with aerospace detail and no graduation claim", () => {
+    expect(trajectory.map((step) => step.label)).toEqual([
+      "Engenharia Aeroespacial",
+      "Mercado Financeiro",
+      "Tecnologia",
+      "Empreendedorismo",
+    ]);
+    expect(trajectory[0].detail).toMatch(/3 anos/i);
+    expect(trajectory[0].detail).toMatch(/sem se formar/i);
+  });
+
+  it("lists only the known companies, each with a logo", () => {
+    expect(projects.map((p) => [p.name, p.href])).toEqual([
+      ["Hub XP", "https://www.hubxp.com.br"],
+      ["basenode.ventures", "https://basenode.ventures"],
+      ["Élégant", "https://elegant.club"],
+      ["7Group", "https://7group.com.br"],
+    ]);
+    for (const p of projects) expect(p.logo.src).toMatch(/^\/images\/logos\/.+-white\.svg$/);
+  });
+});
+
+describe("na mídia", () => {
+  it("lists the 10 publications newest first", () => {
+    expect(press).toHaveLength(10);
+    const dates = press.map((p) => p.date);
+    expect(dates).toEqual([...dates].sort().reverse());
+    expect(press[0].date).toBe("2026-10-19");
+  });
+
+  it("labels only the PressWorks items as brand content", () => {
+    const sponsored = press.filter((p) => p.sponsored);
+    expect(sponsored.map((p) => p.outlet)).toEqual([
+      "Revista PEGN, PressWorks",
+      "Valor Econômico, PressWorks",
+    ]);
+    for (const p of sponsored) expect(p.href).toMatch(/pressworks/);
+  });
+});
+
+describe("setup", () => {
+  it("has the five categories in order", () => {
+    expect(setup.map((c) => c.title)).toEqual([
+      "Mesa e trabalho",
+      "Câmera e criação",
+      "Áudio",
+      "Software e IA",
+      "Viagem e dia a dia",
+    ]);
+  });
+
+  it("keeps notes short, prices out, and links on https", () => {
+    const items = setup.flatMap((c) => c.items);
+    for (const item of items) expect(item.note.length).toBeLessThan(90);
+    expect(JSON.stringify(setup)).not.toMatch(/Elon|Musk|SpaceX|Tesla/i);
+    expect(JSON.stringify(setup.map((c) => c.items.map((i) => [i.name, i.note])))).not.toMatch(
+      /R\$|\d+%|afiliad/i,
+    );
+    for (const item of items) if (item.href) expect(item.href).toMatch(/^https:\/\//);
+  });
+});
+
+describe("livros", () => {
+  it("lists the eight recommendations with a buy link each", () => {
+    expect(books).toHaveLength(8);
+    expect(books[0]).toMatchObject({ title: "Elon Musk", author: "Walter Isaacson" });
+    for (const book of books) expect(book.href).toMatch(/^https:\/\/www\.amazon\.com\.br\/s\?k=/);
+  });
+});
+
+describe("mentoria", () => {
+  it("offers three tiers without prices", () => {
+    expect(mentoriaTiers.map((t) => t.name)).toEqual([
+      "Sessão de Fronteira",
+      "Programa 90 dias",
+      "Advisory",
+    ]);
+    expect(JSON.stringify(mentoriaTiers)).not.toMatch(/R\$/);
+  });
+
+  it("stays quiet: no exclamations or urgency", () => {
+    const copy = JSON.stringify([mentoriaTiers, mentoriaLead, mentoriaNote]);
+    expect(copy).not.toMatch(/!|transforme|últimas|corra|agora mesmo/i);
   });
 });

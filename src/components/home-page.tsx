@@ -1,21 +1,89 @@
-import { ContactLinks } from "@/components/contact-links";
-import { Intro } from "@/components/intro";
-import { RoleList } from "@/components/role-list";
+import Image from "next/image";
+import Link from "next/link";
+import { PressList } from "@/components/press-list";
+import { Projects } from "@/components/projects";
 import { Section } from "@/components/section";
+import { mentoriaLead, mentoriaTiers } from "@/lib/mentoria";
+import { photos } from "@/lib/photos";
+import { press } from "@/lib/press";
+import { heroLine, manifestoPrinciples } from "@/lib/site";
 import styles from "./home-page.module.css";
 
+const sphere = manifestoPrinciples.find((p) => p.formula);
+
 export function HomePage() {
+  const { stage, frontInFloripa } = photos;
+
   return (
     <main className={styles.main}>
-      <h1 className={styles.name}>
-        <span>Felipe</span> <span>Maffezzolli</span>
-      </h1>
-      <Intro />
-      <Section title="Trajetória">
-        <RoleList />
+      <header className={styles.hero}>
+        <div className={styles.heroPhoto}>
+          <Image
+            src={stage.src}
+            alt={stage.alt}
+            placeholder="blur"
+            preload
+            sizes="(max-width: 900px) 100vw, 48vw"
+            style={{ objectPosition: stage.focus }}
+            className={styles.heroImg}
+          />
+        </div>
+        <h1 className={styles.name}>
+          <span>Felipe</span> <span>Maffezzolli</span>
+        </h1>
+        <div className={styles.byline}>
+          <p className={styles.line}>{heroLine}</p>
+          <a href="#empresas" className="arrow-link">
+            Empresas
+          </a>
+        </div>
+      </header>
+
+      <Section index="01" title="Empresas" id="empresas">
+        <Projects />
       </Section>
-      <Section title="Contato">
-        <ContactLinks />
+
+      <figure className={`reveal ${styles.stage}`}>
+        <Image
+          src={frontInFloripa.src}
+          alt={frontInFloripa.alt}
+          placeholder="blur"
+          sizes="100vw"
+          style={{ objectPosition: frontInFloripa.focus }}
+          className={styles.stageImg}
+        />
+        <figcaption className={`mono ${styles.caption}`}>{frontInFloripa.caption}</figcaption>
+      </figure>
+
+      <Section index="02" title="Na mídia">
+        <PressList items={press.slice(0, 3)} />
+        <Link href="/na-midia" className={`arrow-link ${styles.more}`}>
+          Todas as publicações
+        </Link>
+      </Section>
+
+      {sphere ? (
+        <Section index="03" title="Manifesto">
+          <div className={`reveal ${styles.sphere}`}>
+            <p className={styles.formula}>{sphere.formula}</p>
+            <p className={styles.statement}>{sphere.body}</p>
+            <Link href="/sobre#manifesto" className="arrow-link">
+              Ler o manifesto
+            </Link>
+          </div>
+        </Section>
+      ) : null}
+
+      <Section index="04" title="Mentoria">
+        <p className={`reveal ${styles.statement}`}>{mentoriaLead}</p>
+        <ul className={`mono ${styles.formats}`}>
+          {mentoriaTiers.map((tier) => (
+            <li key={tier.name}>{tier.name}</li>
+          ))}
+        </ul>
+        <Link href="/mentoria" className="arrow-link">
+          Conhecer a mentoria
+        </Link>
       </Section>
     </main>
   );

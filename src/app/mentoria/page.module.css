@@ -1,0 +1,8 @@
+.tiers {
+  margin-top: clamp(4rem, 12vh, 8rem);
+}
+
+.note {
+  margin: clamp(4rem, 10vh, 6rem) 0 0;
+  color: var(--dim);
+}

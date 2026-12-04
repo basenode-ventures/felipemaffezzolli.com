@@ -1,0 +1,63 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item + .item {
+  margin-top: clamp(4rem, 14vh, 8rem);
+}
+
+.heading {
+  margin: 0 0 1.25rem;
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: var(--text-mono);
+  font-weight: 400;
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+.body {
+  margin: 0;
+  max-width: 19em;
+  font-size: var(--text-statement);
+  font-weight: 400;
+  line-height: 1.12;
+  letter-spacing: -0.025em;
+  text-wrap: balance;
+}
+
+.formula {
+  margin: clamp(2.5rem, 8vh, 5rem) 0 0;
+  font-family: var(--display);
+  font-size: clamp(4rem, 15vw, 13rem);
+  font-weight: 300;
+  line-height: 1;
+  letter-spacing: -0.05em;
+  white-space: nowrap;
+}
+
+/*
+ * Each statement brightens from Dust to Starlight as it reaches the middle of
+ * the viewport. Both ends pass AA, so it reads at every point of the scroll.
+ */
+@supports (animation-timeline: view()) {
+  @media (prefers-reduced-motion: no-preference) {
+    .body,
+    .formula {
+      animation: brighten linear both;
+      animation-timeline: view();
+      animation-range: entry 0% cover 45%;
+    }
+  }
+}
+
+@keyframes brighten {
+  from {
+    color: var(--dim);
+  }
+  to {
+    color: var(--fg);
+  }
+}

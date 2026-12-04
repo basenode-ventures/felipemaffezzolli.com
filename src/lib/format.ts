@@ -5,3 +5,8 @@ export function displayHref(href: string): string {
     .replace(/^https?:\/\/(www\.)?/, "")
     .replace(/\/$/, "");
 }
+
+/** Amazon Brasil search for a product. A search survives listing changes; add `&tag=` for affiliates. */
+export function amazonSearch(query: string): string {
+  return `https://www.amazon.com.br/s?k=${encodeURIComponent(query)}`;
+}

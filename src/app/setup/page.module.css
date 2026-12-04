@@ -1,0 +1,86 @@
+.list {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.item {
+  display: grid;
+  grid-template-columns: 4.5rem minmax(0, 1fr) auto;
+  align-items: center;
+  gap: var(--pad);
+  min-height: 6rem;
+  padding: 1rem 0;
+  border-top: 1px solid var(--rule);
+}
+
+.text {
+  display: grid;
+  gap: 0.15rem;
+  max-width: 40rem;
+  margin: 0;
+}
+
+.name {
+  font-weight: 500;
+}
+
+.note {
+  color: var(--dim);
+  font-size: var(--text-small);
+}
+
+/* Product shots are dark objects on transparency: a pale plate keeps them legible on black. */
+.image {
+  width: 4.5rem;
+  height: 4.5rem;
+  padding: 0.5rem;
+  object-fit: contain;
+  background: #ecebe7;
+  border-radius: 6px;
+  transition: transform 0.5s var(--ease);
+}
+
+/* App icons bring their own tile: no plate, one shared corner radius. */
+.icon {
+  padding: 0;
+  background: none;
+  border-radius: 22%;
+  object-fit: cover;
+}
+
+.item:hover img.image {
+  transform: scale(1.06) rotate(-2deg);
+}
+
+/* Items without a shot keep the column, as an empty plate outline. */
+span.image {
+  background: none;
+  border: 1px solid var(--rule);
+}
+
+.buy {
+  color: var(--dim);
+  white-space: nowrap;
+  transition: color 0.3s var(--ease);
+}
+
+.buy:hover {
+  color: var(--signal);
+}
+
+@media (max-width: 760px) {
+  .item {
+    grid-template-columns: 3.5rem minmax(0, 1fr);
+    row-gap: 0.75rem;
+  }
+
+  .image {
+    width: 3.5rem;
+    height: 3.5rem;
+  }
+
+  .buy {
+    grid-column: 2;
+  }
+}

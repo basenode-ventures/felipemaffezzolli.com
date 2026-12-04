@@ -7,21 +7,16 @@ import styles from "./site-header.module.css";
 
 export function SiteHeader() {
   const pathname = usePathname();
-  const isHome = pathname === "/";
 
   return (
     <header className={styles.header}>
-      {isHome ? (
-        <span className={styles.brand}>{SITE.subtitle}</span>
-      ) : (
-        <Link href="/" className={styles.brand}>
-          {SITE.name}
-        </Link>
-      )}
+      <Link href="/" className={styles.brand}>
+        {SITE.name}
+      </Link>
       <nav aria-label="Principal">
         <ul className={styles.list}>
           {navItems.map((item) => {
-            const active = pathname === item.href;
+            const active = pathname === item.href || pathname.startsWith(`${item.href}/`);
             return (
               <li key={item.href}>
                 <Link

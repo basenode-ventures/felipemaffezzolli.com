@@ -21,6 +21,7 @@ export function ContactLinks() {
                 : {})}
             >
               <span className={styles.label}>{link.label}</span>
+              {" "}
               <span className={styles.value}>{displayHref(link.href)}</span>
             </a>
           </li>

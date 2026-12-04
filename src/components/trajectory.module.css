@@ -1,0 +1,82 @@
+/* A path of four nodes on one line: the constellation motif, as a sequence. */
+.path {
+  position: relative;
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: var(--pad);
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+
+.path::before {
+  content: "";
+  position: absolute;
+  top: 3px;
+  left: 0;
+  right: 0;
+  height: 1px;
+  background: var(--rule);
+}
+
+.node {
+  position: relative;
+  display: grid;
+  align-content: start;
+  gap: 0.35rem;
+  padding-top: 2rem;
+}
+
+.node::before {
+  content: "";
+  position: absolute;
+  top: 0;
+  left: 0;
+  width: 7px;
+  height: 7px;
+  border-radius: 50%;
+  background: var(--fg);
+}
+
+/* The current stage glows. */
+.node:last-child::before {
+  background: var(--signal);
+  box-shadow: 0 0 12px var(--signal);
+}
+
+.label {
+  font-family: var(--display);
+  font-size: clamp(1.3rem, 2vw, 2rem);
+  overflow-wrap: anywhere;
+  font-weight: 800;
+  line-height: 0.95;
+  text-transform: uppercase;
+}
+
+.detail {
+  color: var(--dim);
+  font-family: var(--mono);
+  font-size: var(--text-mono);
+  letter-spacing: 0.06em;
+  text-transform: uppercase;
+}
+
+@media (max-width: 760px) {
+  .path {
+    grid-template-columns: 1fr;
+    gap: 2.25rem;
+  }
+
+  .path::before {
+    top: 0;
+    bottom: 0;
+    left: 3px;
+    right: auto;
+    width: 1px;
+    height: auto;
+  }
+
+  .node {
+    padding: 0 0 0 2rem;
+  }
+}
