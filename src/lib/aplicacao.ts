@@ -25,14 +25,17 @@ export type Aplicacao = {
 export type Campo = "nome" | "email" | "empresa" | "site" | "cargo" | "faturamento" | "objetivo";
 
 export type ParseResult =
-  | { ok: true; aplicacao: Aplicacao }
-  | { ok: false; erros: Partial<Record<Campo, string>> };
+  { ok: true; aplicacao: Aplicacao } | { ok: false; erros: Partial<Record<Campo, string>> };
+
+export const FORMATO_DESCONHECIDO = "Não informado";
 
 /** Name of the hidden field only bots fill. */
 export const HONEYPOT = "website";
 
 const text = (form: FormData, key: string, max = 200) =>
-  String(form.get(key) ?? "").trim().slice(0, max);
+  String(form.get(key) ?? "")
+    .trim()
+    .slice(0, max);
 
 const EMAIL = /^[^\s@]+@[^\s@]+\.[^\s@]+$/;
 
@@ -68,16 +71,18 @@ export function parseAplicacao(form: FormData, formatos: readonly string[]): Par
 
   const erros: Partial<Record<Campo, string>> = {};
   if (aplicacao.nome.length < 2) erros.nome = "Diga seu nome.";
-  if (aplicacao.email.length > 254 || !EMAIL.test(aplicacao.email)) erros.email = "Use um e-mail válido.";
+  if (aplicacao.email.length > 254 || !EMAIL.test(aplicacao.email))
+    erros.email = "Use um e-mail válido.";
   if (!aplicacao.empresa) erros.empresa = "Diga o nome da empresa.";
   if (!domainOf(aplicacao.site)) erros.site = "Use o endereço do site, ex.: empresa.com.br.";
   if (!aplicacao.cargo) erros.cargo = "Diga seu cargo.";
-  if (!faixasFaturamento.some((f) => f === aplicacao.faturamento)) erros.faturamento = "Escolha uma faixa.";
+  if (!faixasFaturamento.some((f) => f === aplicacao.faturamento))
+    erros.faturamento = "Escolha uma faixa.";
   if (aplicacao.objetivo.length < 10) erros.objetivo = "Conte um pouco mais.";
 
   if (Object.keys(erros).length > 0) return { ok: false, erros };
-  // An unknown Formato is not the applicant's fault; keep the Aplicação and flag it.
-  if (!formatos.includes(aplicacao.formato)) aplicacao.formato = `Não informado (${aplicacao.formato || "vazio"})`;
+  // An unknown Formato is not the applicant's fault; keep the Aplicação, but never echo the raw value.
+  if (!formatos.includes(aplicacao.formato)) aplicacao.formato = FORMATO_DESCONHECIDO;
   return { ok: true, aplicacao };
 }
 
@@ -99,6 +104,17 @@ export function resumo(a: Aplicacao): string {
   ].join("\n");
 }
 
-export function primeiroNome(nome: string): string {
-  return nome.split(/\s+/)[0] ?? nome;
+/**
+ * Applicant text goes in a plain_text block, which Slack never parses for mentions or links.
+ * Code fences alone don't hold: a submitted ``` closes them.
+ */
+export function slackPayload(a: Aplicacao) {
+  const title = "Nova aplicação para a Mentoria";
+  return {
+    text: title,
+    blocks: [
+      { type: "header", text: { type: "plain_text", text: title } },
+      { type: "section", text: { type: "plain_text", text: resumo(a).slice(0, 3000) } },
+    ],
+  };
 }

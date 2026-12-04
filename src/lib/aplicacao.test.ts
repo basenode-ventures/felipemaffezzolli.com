@@ -1,5 +1,5 @@
 import { describe, expect, it } from "vitest";
-import { domainOf, isSpam, parseAplicacao, resumo } from "./aplicacao";
+import { domainOf, isSpam, parseAplicacao, resumo, slackPayload } from "./aplicacao";
 
 const formatos = ["Sessão de Fronteira", "Programa 90 dias"];
 
@@ -33,7 +33,10 @@ describe("parseAplicacao", () => {
   });
 
   it("reports every invalid field at once", () => {
-    const result = parseAplicacao(form({ ...valid, email: "ana", site: "acme", faturamento: "x" }), formatos);
+    const result = parseAplicacao(
+      form({ ...valid, email: "ana", site: "acme", faturamento: "x" }),
+      formatos,
+    );
     expect(result.ok).toBe(false);
     if (result.ok) return;
     expect(Object.keys(result.erros).sort()).toEqual(["email", "faturamento", "site"]);
@@ -49,7 +52,7 @@ describe("parseAplicacao", () => {
 
   it("keeps an Aplicação with an unknown Formato, flagged", () => {
     const result = parseAplicacao(form({ ...valid, formato: "Outro" }), formatos);
-    expect(result.ok && result.aplicacao.formato).toBe("Não informado (Outro)");
+    expect(result.ok && result.aplicacao.formato).toBe("Não informado");
   });
 });
 
@@ -74,5 +77,20 @@ describe("resumo", () => {
     if (!result.ok) throw new Error("expected valid");
     expect(resumo(result.aplicacao)).toContain("dobrar a receita");
     expect(resumo(result.aplicacao)).toContain("utm_source=linkedin");
+  });
+});
+
+describe("slackPayload", () => {
+  it("keeps applicant text out of Slack markup", () => {
+    const result = parseAplicacao(
+      form({ ...valid, objetivo: "```\n<!channel> <https://evil.com|clique>" }),
+      formatos,
+    );
+    if (!result.ok) throw new Error("expected valid");
+    const payload = slackPayload(result.aplicacao);
+    expect(payload.text).not.toContain("<!channel>");
+    const body = payload.blocks[1];
+    expect(body.text.type).toBe("plain_text");
+    expect(body.text.text).toContain("<!channel>");
   });
 });
