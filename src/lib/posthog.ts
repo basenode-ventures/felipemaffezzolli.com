@@ -64,6 +64,7 @@ export function isAnalyticsDebug(search: string = ""): boolean {
 export function posthogInitOptions(host?: string | null): PostHogInitOptions {
   return {
     api_host: present(host) ?? DEFAULT_POSTHOG_HOST,
+    // Pathname only (`history_change` → { path: true }). Query/UTM changes are not extra pageviews.
     capture_pageview: "history_change",
     capture_pageleave: true,
     autocapture: false,

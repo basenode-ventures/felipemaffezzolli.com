@@ -13,7 +13,7 @@ Events go to the production PostHog project only when **both** are true:
 
 Preview deployments, localhost, and builds without a key never call `posthog.init` and never send events.
 
-Init options (production only): `capture_pageview: "history_change"` (first view and App Router navigations), `capture_pageleave: true`, autocapture off, no session replay, `persistence: "memory"`, `person_profiles: "identified_only"`.
+Init options (production only): `capture_pageview: "history_change"` (first view and pathname changes; query-string-only changes are not recaptured — first-touch UTM/referrer lives in `origem`), `capture_pageleave: true`, autocapture off, no session replay, `persistence: "memory"`, `person_profiles: "identified_only"`.
 
 ## Verifying a preview (no events to production)
 
@@ -28,15 +28,19 @@ Client-side only. No PII: never name, email, phone, company, site, revenue, or f
 
 | Event | When | Properties |
 | --- | --- | --- |
-| `$pageview` | Visit `/mentoria` (SDK) | PostHog defaults |
+| `$pageview` | Visit `/mentoria` (SDK, pathname) | PostHog defaults |
 | `mentoria_apply_opened` | Aplicação dialog opened | `formato` |
-| `mentoria_apply_submitted` | Submit clicked | `formato` |
-| `mentoria_apply_succeeded` | Server accepted and a channel delivered | `formato` |
-| `mentoria_apply_failed` | Validation error or every channel failed | `formato`, `reason` |
+| `mentoria_apply_submitted` | `submit` event (native HTML validation passed) | `formato` |
+| `mentoria_apply_succeeded` | Confirmation UI (`status: "sent"`) | `formato` |
+| `mentoria_apply_failed` | Server validation error or every channel failed | `formato`, `reason` |
 
 `formato` is a known Formato name (`Sessão de Fronteira`, `Programa 90 dias`, `Advisory`) or `Não informado`.
 
-`reason` is only on failed events: `invalid` (client saw validation errors) or `channel` (email, Slack, and Attio all failed).
+`reason` is only on failed events: `invalid` (server returned field errors) or `channel` (email, Slack, and Attio all failed).
+
+`mentoria_apply_succeeded` is the confirmation the visitor sees. It is **not** a guarantee that a channel delivered. Honeypot and BotID also return `sent` so bots learn nothing; those discards look like success in the funnel. A delivery signal on the client would leak that filter.
+
+Native `required` / `type="email"` / `minLength` can block `submit` before the handler runs. Those attempts do not fire `submitted` or `failed`; they count as drop-off before submit. `reason=invalid` is only for Aplicações that reached `aplicar`.
 
 ### Funnel
 
