@@ -70,25 +70,54 @@ test("na mídia lists every publication and marks brand content", async ({ page 
   await expect(page.locator("main time").last()).toHaveText("16/07/2026");
 });
 
-test("mentoria shows three tiers, each opening its Aplicação", async ({ page }) => {
+test("mentoria shows its sections in order and three tiers, each opening its Aplicação", async ({ page }) => {
   await page.goto("/mentoria");
 
-  for (const name of ["Sessão de Fronteira", "Programa 90 dias", "Advisory"]) {
+  await expect(page).toHaveTitle(/^Mentoria para quem dirige uma empresa/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Aumentar a eficiência e, com isso, melhorar as margens de lucro, em 90 dias.",
+  );
+  await expect(page.getByRole("img", { name: /^Felipe Maffezzolli/ })).toBeVisible();
+  await expect(page.locator("main section > header h2")).toHaveText([
+    "Para quem",
+    "O que você leva",
+    "Como funciona",
+    "De onde eu falo",
+    "Formatos",
+    "Junto com o Programa",
+    "Garantia",
+    "Vagas e prazo",
+  ]);
+  await expect(page.getByRole("link", { name: "Ver todas as publicações" })).toHaveAttribute("href", "/na-midia");
+
+  for (const [name, cta, label] of [
+    ["Sessão de Fronteira", "Aplicar para a Sessão", "Aplicar para a Sessão de Fronteira"],
+    ["Programa 90 dias", "Aplicar para o Programa", "Aplicar para o Programa 90 dias"],
+    ["Advisory", "Aplicar para o Advisory", "Aplicar para o Advisory"],
+  ]) {
     await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
-    await expect(page.getByRole("button", { name: `Aplicar para ${name}` })).toBeVisible();
+    const button = page.getByRole("button", { name: label, exact: true });
+    await expect(button).toBeVisible();
+    await expect(button).toHaveText(cta);
   }
+  await expect(
+    page.getByText(
+      "Se você implementar tudo conforme o plano e o percentual combinado não for atingido, faço até 4 sessões extras de 90 minutos, sem custo, nos 60 dias seguintes ao fim do Programa.",
+    ),
+  ).toBeVisible();
   // Prices are never published; they come up in the first conversation.
   await expect(page.getByText(/a partir de|R\$ \d+\.\d{3}/)).toHaveCount(0);
-  await expect(page.getByText(/Vagas limitadas\. Conversa inicial/)).toBeVisible();
-  await expect(page.getByText(/!/)).toHaveCount(0);
+  await expect(page.getByText(/^Não publico preço\./)).toBeVisible();
+  await expect(page.getByRole("main").getByText(/!|Hub XP|São Paulo|contato@/)).toHaveCount(0);
 });
 
 test("the Aplicação validates on the server and never fails silently", async ({ page }) => {
   await page.goto("/mentoria?utm_source=e2e");
-  await page.getByRole("button", { name: "Aplicar para Programa 90 dias" }).click();
+  await page.getByRole("button", { name: "Aplicar para o Programa 90 dias" }).click();
 
   const dialog = page.getByRole("dialog", { name: "Programa 90 dias" });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("Eu leio tudo pessoalmente.")).toBeVisible();
   await expect(dialog.getByLabel("Formato")).toHaveValue("Programa 90 dias");
 
   await dialog.getByLabel("Nome", { exact: true }).fill("Ana Souza");
@@ -105,7 +134,11 @@ test("the Aplicação validates on the server and never fails silently", async (
   // No channel is configured in tests, so every send fails and the visitor gets the direct email.
   await dialog.getByLabel("Site da empresa").fill("acme.com.br");
   await dialog.getByRole("button", { name: "Enviar aplicação" }).click();
-  await expect(dialog.getByRole("alert")).toContainText("felipe@hubxp.com.br");
+  // The error copy is frozen: same text and address as before the copy rewrite.
+  await expect(dialog.getByRole("alert")).toHaveText(
+    "Não consegui enviar agora. Escreva direto para felipe@hubxp.com.br.",
+  );
+  await expect(dialog.getByRole("alert").getByRole("link")).toHaveAttribute("href", "mailto:felipe@hubxp.com.br");
 
   await dialog.getByRole("button", { name: "Fechar" }).click();
   await expect(dialog).toBeHidden();
