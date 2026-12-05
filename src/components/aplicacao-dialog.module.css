@@ -143,6 +143,10 @@
   color: var(--dim);
 }
 
+.flush {
+  margin: 0;
+}
+
 .check {
   display: flex;
   gap: 0.75rem;

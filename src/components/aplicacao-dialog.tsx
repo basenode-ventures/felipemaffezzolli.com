@@ -15,7 +15,16 @@ import styles from "./aplicacao-dialog.module.css";
 
 const idle: AplicacaoState = { status: "idle" };
 
-export function AplicacaoDialog({ formato, formatos }: { formato: string; formatos: string[] }) {
+type AplicacaoDialogProps = {
+  formato: string;
+  formatos: string[];
+  /** Visible button text, e.g. "Aplicar para a Sessão". */
+  cta: string;
+  /** Accessible name: starts with `cta` and names the full Formato. */
+  ctaLabel: string;
+}
+
+export function AplicacaoDialog({ formato, formatos, cta, ctaLabel }: AplicacaoDialogProps) {
   const dialog = useRef<HTMLDialogElement>(null);
   const submittedFormato = useRef(formato);
   const [origem, setOrigem] = useState("");
@@ -68,8 +77,8 @@ export function AplicacaoDialog({ formato, formatos }: { formato: string; format
 
   return (
     <>
-      <button type="button" className={styles.trigger} onClick={open} aria-label={`Aplicar para ${formato}`}>
-        Aplicar
+      <button type="button" className={styles.trigger} onClick={open} aria-label={ctaLabel}>
+        {cta}
       </button>
       <dialog ref={dialog} className={styles.dialog} aria-labelledby={`${id}-title`} closedby="any">
         <div className={styles.head}>
@@ -85,7 +94,10 @@ export function AplicacaoDialog({ formato, formatos }: { formato: string; format
         {state.status === "sent" ? (
           <div className={styles.done} role="status">
             <p>Recebi sua aplicação.</p>
-            <p className={styles.muted}>Leio cada uma pessoalmente e respondo em até 2 dias úteis.</p>
+            <p className={styles.muted}>
+              Leio cada uma pessoalmente e respondo em até 2 dias úteis. Se quiser acrescentar algo, é só responder o
+              e-mail que acabei de te mandar.
+            </p>
           </div>
         ) : (
           <form
@@ -100,6 +112,7 @@ export function AplicacaoDialog({ formato, formatos }: { formato: string; format
             }}
           >
             <input type="hidden" name="origem" value={origem} />
+            <p className={`${styles.wide} ${styles.flush}`}>Eu leio tudo pessoalmente.</p>
             <div className={styles.field}>
               <label className="mono" htmlFor={`${id}-formato`}>
                 Formato
@@ -149,6 +162,10 @@ export function AplicacaoDialog({ formato, formatos }: { formato: string; format
               </label>
             </div>
 
+            {/* Sits above the checkbox: the copy says "a caixa abaixo". */}
+            <p className={`mono ${styles.wide} ${styles.muted} ${styles.flush}`}>
+              Uso estes dados só para responder sua aplicação. Nada entra em lista sem você marcar a caixa abaixo.
+            </p>
             <label className={`${styles.wide} ${styles.check}`}>
               <input type="checkbox" name="newsletter" />
               Quero receber textos novos por e-mail.
@@ -158,7 +175,6 @@ export function AplicacaoDialog({ formato, formatos }: { formato: string; format
               <button type="submit" className={styles.submit} disabled={pending}>
                 {pending ? "Enviando…" : "Enviar aplicação"}
               </button>
-              <p className={`mono ${styles.muted}`}>Uso estes dados só para responder sua aplicação.</p>
               {state.status === "failed" && (
                 <p className={styles.error} role="alert">
                   Não consegui enviar agora. Escreva direto para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
