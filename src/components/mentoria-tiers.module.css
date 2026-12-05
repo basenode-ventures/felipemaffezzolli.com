@@ -28,17 +28,33 @@
   text-transform: uppercase;
 }
 
-.items {
+.body {
   flex: 1;
   margin: 2rem 0 2.5rem;
+  font-size: var(--text-small);
+}
+
+.lead {
+  margin: 0 0 1.25rem;
+  font-size: var(--text-body);
+  line-height: 1.4;
+}
+
+.items {
+  margin: 0 0 1.25rem;
   padding: 0;
   list-style: none;
-  font-size: var(--text-small);
 }
 
 .items li {
   padding: 0.55rem 0;
   border-top: 1px solid var(--rule);
+}
+
+.groupTitle,
+.note {
+  margin: 1.5rem 0 0.5rem;
+  color: var(--dim);
 }
 
 @media (max-width: 900px) {
@@ -47,7 +63,7 @@
     row-gap: 3.5rem;
   }
 
-  .items {
+  .body {
     margin: 1.5rem 0 2rem;
   }
 }
