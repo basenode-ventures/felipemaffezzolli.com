@@ -11,7 +11,7 @@ Portuguese UI with a cinematic home (manifesto, orbit, ventures), about and cont
    - Build Command: `next build`
    - Output Directory: `.next`
    - Install Command: `npm install`
-3. Optional public environment variables (see `.env.example`): `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `NEXT_PUBLIC_POSTHOG_KEY`, and `NEXT_PUBLIC_POSTHOG_HOST` (US ingest `https://us.i.posthog.com`, matching us.posthog.com). Leave them unset to disable Sentry and PostHog. Do not put private tokens in this project.
+3. Optional public environment variables (see `.env.example`): `NEXT_PUBLIC_SENTRY_DSN`, `SENTRY_ORG`, `SENTRY_PROJECT`, `NEXT_PUBLIC_POSTHOG_KEY`, and `NEXT_PUBLIC_POSTHOG_HOST` (US ingest `https://us.i.posthog.com`, matching us.posthog.com). Leave them unset to disable Sentry and PostHog. Do not put private tokens in this project. PostHog captures only in production; preview and localhost never send. See [docs/analytics.md](docs/analytics.md).
 4. Deploy.
 5. In the project **Settings → Domains**, attach:
    - `felipemaffezzolli.com`

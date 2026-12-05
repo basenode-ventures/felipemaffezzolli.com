@@ -1,8 +1,14 @@
 "use client";
 
-import { startTransition, useActionState, useId, useRef, useState } from "react";
+import { startTransition, useActionState, useEffect, useId, useRef, useState } from "react";
 import { type AplicacaoState, aplicar } from "@/app/mentoria/actions";
 import { type Campo, faixasFaturamento, HONEYPOT } from "@/lib/aplicacao";
+import {
+  trackMentoriaApplyFailed,
+  trackMentoriaApplyOpened,
+  trackMentoriaApplySubmitted,
+  trackMentoriaApplySucceeded,
+} from "@/lib/mentoria-analytics";
 import { readOrigem } from "@/lib/origem";
 import { SITE } from "@/lib/site";
 import styles from "./aplicacao-dialog.module.css";
@@ -11,6 +17,7 @@ const idle: AplicacaoState = { status: "idle" };
 
 export function AplicacaoDialog({ formato, formatos }: { formato: string; formatos: string[] }) {
   const dialog = useRef<HTMLDialogElement>(null);
+  const submittedFormato = useRef(formato);
   const [origem, setOrigem] = useState("");
   const [state, action, pending] = useActionState(aplicar, idle);
   const id = useId();
@@ -18,8 +25,24 @@ export function AplicacaoDialog({ formato, formatos }: { formato: string; format
 
   const open = () => {
     setOrigem(readOrigem());
+    trackMentoriaApplyOpened(formato);
     dialog.current?.showModal();
   };
+
+  useEffect(() => {
+    if (state.status === "idle") return;
+    if (state.status === "sent") {
+      trackMentoriaApplySucceeded(submittedFormato.current);
+      return;
+    }
+    if (state.status === "invalid") {
+      trackMentoriaApplyFailed(submittedFormato.current, "invalid");
+      return;
+    }
+    if (state.status === "failed") {
+      trackMentoriaApplyFailed(submittedFormato.current, "channel");
+    }
+  }, [state]);
 
   const field = (name: Campo, label: string, input: React.ReactNode) => (
     <div className={styles.field}>
@@ -71,6 +94,8 @@ export function AplicacaoDialog({ formato, formatos }: { formato: string; format
               // Not `action={…}`: React resets the form after an action, wiping answers on a validation error.
               event.preventDefault();
               const data = new FormData(event.currentTarget);
+              submittedFormato.current = String(data.get("formato") ?? formato);
+              trackMentoriaApplySubmitted(submittedFormato.current);
               startTransition(() => action(data));
             }}
           >

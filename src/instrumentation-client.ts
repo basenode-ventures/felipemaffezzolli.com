@@ -2,6 +2,7 @@ import * as Sentry from "@sentry/nextjs";
 import { initBotId } from "botid/client/core";
 import posthog from "posthog-js";
 import { rememberOrigem } from "@/lib/origem";
+import { initPostHog } from "@/lib/posthog";
 import { sampleRate } from "@/lib/sample-rate";
 
 const dsn = process.env.NEXT_PUBLIC_SENTRY_DSN;
@@ -39,18 +40,11 @@ Sentry.init({
 
 export const onRouterTransitionStart = Sentry.captureRouterTransitionStart;
 
-const posthogKey = process.env.NEXT_PUBLIC_POSTHOG_KEY;
-if (posthogKey) {
-  posthog.init(posthogKey, {
-    api_host: process.env.NEXT_PUBLIC_POSTHOG_HOST ?? "https://us.i.posthog.com",
-    capture_pageview: false,
-    capture_pageleave: true,
-    autocapture: false,
-    disable_session_recording: true,
-    person_profiles: "identified_only",
-    persistence: "memory",
-  });
-}
+initPostHog(
+  posthog,
+  process.env.NEXT_PUBLIC_POSTHOG_KEY,
+  process.env.NEXT_PUBLIC_POSTHOG_HOST,
+);
 
 // The Mentoria Aplicação is a server action posted from /mentoria.
 // BotID's script is served only on Vercel; elsewhere it breaks the request.
