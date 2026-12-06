@@ -1,8 +1,8 @@
-/* A path of four nodes on one line: the constellation motif, as a sequence. */
+/* A path of nodes on one line: the constellation motif, as a sequence. */
 .path {
   position: relative;
   display: grid;
-  grid-template-columns: repeat(4, minmax(0, 1fr));
+  grid-template-columns: repeat(5, minmax(0, 1fr));
   gap: var(--pad);
   margin: 0;
   padding: 0;
