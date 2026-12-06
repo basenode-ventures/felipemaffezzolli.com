@@ -67,7 +67,7 @@ export const mentoriaMeta = {
 
 export const mentoriaKicker = "Empresa, vendas, tecnologia e IA";
 
-export const mentoriaTitle = "Mais eficiência e, com isso, melhores margens, em 90 dias.";
+export const mentoriaTitle = "Mais eficiência.\nMais escala.\nMais margem.";
 
 export const mentoriaLead =
   "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis. Só seguimos se fizer sentido para os dois.";

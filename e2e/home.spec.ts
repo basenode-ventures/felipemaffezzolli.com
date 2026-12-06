@@ -76,7 +76,7 @@ test("mentoria shows its sections in order and three tiers, each opening its Apl
 
   await expect(page).toHaveTitle(/^Mentoria para quem dirige uma empresa/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Mais eficiência e, com isso, melhores margens, em 90 dias.",
+    "Mais eficiência.\nMais escala.\nMais margem.",
   );
   await expect(page.getByRole("img", { name: /^Felipe Maffezzolli/ })).toBeVisible();
   await expect(page.locator("main section > header h2")).toHaveText([
@@ -223,17 +223,14 @@ test("nav works and marks the current page", async ({ page }) => {
   await expect(page).toHaveURL(/\/$/);
 });
 
-test("about page lists verified roles in Portuguese", async ({ page }) => {
+test("about page shows the bio in Portuguese, without the Trabalho section", async ({ page }) => {
   await page.goto("/sobre");
 
   await expect(page.getByRole("heading", { level: 1, name: "Sobre" })).toBeVisible();
   await expect(page.getByRole("img", { name: /^Felipe Maffezzolli de braços cruzados/ })).toBeVisible();
   await expect(page.getByText(/Formação parcial em engenharia aeroespacial/).first()).toBeVisible();
   await expect(page.getByText(/graduação em Administração de Empresas pela FGV/).first()).toBeVisible();
-  await expect(page.getByText("Rocketseat Experts Club")).toBeVisible();
-  await expect(page.getByText("set 2021 a hoje")).toBeVisible();
-  await expect(page.getByText(/Criador de conteúdo/)).toBeVisible();
-  await expect(page.getByText(/Fábrica de software e talentos/)).toBeVisible();
+  await expect(page.getByRole("heading", { name: "Trabalho" })).toHaveCount(0);
   await expect(page.getByText(/software factory|Content Creator/i)).toHaveCount(0);
   await expect(page.getByText(/São Paulo/)).toHaveCount(0);
   await expect(page.getByText(/\bformado\b|\bengenheiro\b/i)).toHaveCount(0);
