@@ -1,3 +1,4 @@
+import type { CSSProperties } from "react";
 import { displayHref } from "@/lib/format";
 import { SITE, contactLinks } from "@/lib/site";
 import styles from "./contact-links.module.css";
@@ -6,7 +7,7 @@ const others = contactLinks.filter((link) => !link.href.startsWith("mailto:"));
 
 export function ContactLinks() {
   return (
-    <div>
+    <div className={styles.box} style={{ "--mail-chars": SITE.email.length } as CSSProperties}>
       <a className={styles.mail} href={`mailto:${SITE.email}`}>
         {SITE.email}
       </a>

@@ -245,6 +245,23 @@ test("projects route is gone", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
+test("contact email stays on one line from 320 to 1920", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const mail = page.locator("footer#contato").getByRole("link", { name: "contato@felipemaffezzolli.com" });
+
+  for (const width of [320, 375, 768, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const metrics = await mail.evaluate((el) => {
+      const lineHeight = Number.parseFloat(getComputedStyle(el).lineHeight);
+      const { height } = el.getBoundingClientRect();
+      return { height, lineHeight, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+    });
+    expect(Math.abs(metrics.height - metrics.lineHeight), `${width}px height`).toBeLessThan(1);
+    expect(metrics.scrollWidth, `${width}px overflow`).toBeLessThanOrEqual(metrics.clientWidth);
+  }
+});
+
 test("footer exposes verified channels", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer#contato");
