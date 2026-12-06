@@ -9,7 +9,7 @@ import {
   trajectory,
   projects,
 } from "./site";
-import { press } from "./press";
+import { homePress, press } from "./press";
 import { books } from "./books";
 import { setup } from "./setup";
 import * as mentoria from "./mentoria";
@@ -166,6 +166,20 @@ describe("na mídia", () => {
       "Valor Econômico, PressWorks",
     ]);
     for (const p of sponsored) expect(p.href).toMatch(/pressworks/);
+  });
+
+  it("curates three prestige outlets for the home, in that order", () => {
+    expect(homePress.map((item) => item.outlet)).toEqual([
+      "Você RH (Abril)",
+      "Valor Econômico, PressWorks",
+      "Revista PEGN, PressWorks",
+    ]);
+    expect(homePress.map((item) => item.date)).toEqual(["2026-08-21", "2026-09-30", "2026-10-01"]);
+    expect(homePress.map((item) => item.href)).toEqual([
+      "https://vocerh.abril.com.br/futurodotrabalho/ia-pode-criar-uma-geracao-de-profissionais-que-sabe-pedir-mas-nao-sabe-pensar/",
+      "https://valor.globo.com/patrocinado/pressworks/noticia/2026/09/30/ia-ganha-autonomia-e-obriga-rh-a-criar-novas-regras-de-supervisao-nas-empresas-1.ghtml",
+      "https://revistapegn.globo.com/conteudo-de-marca/pressworks/noticia/2026/10/o-novo-luxo-e-o-acesso-experiencias-exclusivas-ganham-espaco-na-estrategia-das-marcas-de-alta-renda-1.ghtml",
+    ]);
   });
 });
 

@@ -41,7 +41,23 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
     await expect(link).toHaveAttribute("rel", "noopener noreferrer");
   }
 
-  await expect(page.getByRole("region", { name: "Na mídia" }).getByRole("listitem")).toHaveCount(3);
+  const midia = page.getByRole("region", { name: "Na mídia" });
+  const homePressItems = midia.getByRole("listitem");
+  await expect(homePressItems).toHaveCount(3);
+  await expect(homePressItems.locator("time")).toHaveText(["21/08/2026", "30/09/2026", "01/10/2026"]);
+  await expect(homePressItems.nth(0).getByRole("link")).toHaveAttribute(
+    "href",
+    "https://vocerh.abril.com.br/futurodotrabalho/ia-pode-criar-uma-geracao-de-profissionais-que-sabe-pedir-mas-nao-sabe-pensar/",
+  );
+  await expect(homePressItems.nth(1).getByRole("link")).toHaveAttribute(
+    "href",
+    "https://valor.globo.com/patrocinado/pressworks/noticia/2026/09/30/ia-ganha-autonomia-e-obriga-rh-a-criar-novas-regras-de-supervisao-nas-empresas-1.ghtml",
+  );
+  await expect(homePressItems.nth(2).getByRole("link")).toHaveAttribute(
+    "href",
+    "https://revistapegn.globo.com/conteudo-de-marca/pressworks/noticia/2026/10/o-novo-luxo-e-o-acesso-experiencias-exclusivas-ganham-espaco-na-estrategia-das-marcas-de-alta-renda-1.ghtml",
+  );
+  await expect(midia.getByText("conteúdo de marca")).toHaveCount(0);
   await expect(page.getByRole("link", { name: "Todas as publicações" })).toHaveAttribute("href", "/na-midia");
   await expect(page.getByRole("link", { name: "Conhecer a mentoria" })).toHaveAttribute("href", "/mentoria");
   await expect(page.getByRole("link", { name: "Ler o manifesto" })).toHaveAttribute("href", "/sobre#manifesto");
@@ -69,6 +85,21 @@ test("na mídia lists every publication and marks brand content", async ({ page 
   await expect(page.getByText("conteúdo de marca")).toHaveCount(2);
   await expect(page.locator("main time").first()).toHaveText("19/10/2026");
   await expect(page.locator("main time").last()).toHaveText("16/07/2026");
+});
+
+test("home press section fits from 320 to 1920 without brand labels", async ({ page }) => {
+  await page.goto("/");
+  const midia = page.getByRole("region", { name: "Na mídia" });
+
+  for (const width of [320, 375, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const overflow = await page.evaluate(
+      () => document.documentElement.scrollWidth - document.documentElement.clientWidth,
+    );
+    expect(overflow, `${width}px`).toBeLessThanOrEqual(0);
+    await expect(midia.getByRole("listitem")).toHaveCount(3);
+    await expect(midia.getByText("conteúdo de marca")).toHaveCount(0);
+  }
 });
 
 test("mentoria shows its sections in order and three tiers, each opening its Aplicação", async ({ page }) => {
