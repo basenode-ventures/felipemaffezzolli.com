@@ -21,7 +21,7 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
   for (const name of ["Empresas", "Na mídia", "Manifesto", "Mentoria"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
   }
-  await expect(page.locator("footer#contato")).toContainText("felipe@hubxp.com.br");
+  await expect(page.locator("footer#contato")).toContainText("contato@felipemaffezzolli.com");
   await expect(page.getByText("Front in Floripa, 2025. Com Paulo G. De Mitri, Vercel.")).toBeAttached();
   // Prices live only on /mentoria.
   await expect(page.getByText(/R\$/)).toHaveCount(0);
@@ -136,11 +136,10 @@ test("the Aplicação validates on the server and never fails silently", async (
   // No channel is configured in tests, so every send fails and the visitor gets the direct email.
   await dialog.getByLabel("Site da empresa").fill("acme.com.br");
   await dialog.getByRole("button", { name: "Enviar aplicação" }).click();
-  // The error copy is frozen: same text and address as before the copy rewrite.
   await expect(dialog.getByRole("alert")).toHaveText(
-    "Não consegui enviar agora. Escreva direto para felipe@hubxp.com.br.",
+    "Não consegui enviar agora. Escreva direto para contato@felipemaffezzolli.com.",
   );
-  await expect(dialog.getByRole("alert").getByRole("link")).toHaveAttribute("href", "mailto:felipe@hubxp.com.br");
+  await expect(dialog.getByRole("alert").getByRole("link")).toHaveAttribute("href", "mailto:contato@felipemaffezzolli.com");
 
   await dialog.getByRole("button", { name: "Fechar" }).click();
   await expect(dialog).toBeHidden();
@@ -249,7 +248,7 @@ test("footer exposes verified channels", async ({ page }) => {
   const footer = page.locator("footer#contato");
   await expect(page.getByText(/verificados/)).toHaveCount(0);
   const links: Record<string, string> = {
-    "felipe@hubxp.com.br": "mailto:felipe@hubxp.com.br",
+    "contato@felipemaffezzolli.com": "mailto:contato@felipemaffezzolli.com",
     LinkedIn: "https://www.linkedin.com/in/felipe-santana-maffezzolli/",
     Instagram: "https://www.instagram.com/felipemaffezzolli/",
     TikTok: "https://www.tiktok.com/@felipe.maffezzoll",
@@ -258,7 +257,7 @@ test("footer exposes verified channels", async ({ page }) => {
   };
   for (const [name, href] of Object.entries(links)) {
     const link =
-      name === "felipe@hubxp.com.br"
+      name === "contato@felipemaffezzolli.com"
         ? footer.getByRole("link", { name })
         : footer.getByRole("link", { name: new RegExp(`^${name}\\b`) });
     await expect(link).toHaveAttribute("href", href);

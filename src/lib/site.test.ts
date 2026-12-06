@@ -31,7 +31,7 @@ describe("site content", () => {
   it("exposes the canonical identity", () => {
     expect(SITE.name).toBe("Felipe Maffezzolli");
     expect(SITE.subtitle).toBe("Empreendedor global");
-    expect(SITE.email).toBe("felipe@hubxp.com.br");
+    expect(SITE.email).toBe("contato@felipemaffezzolli.com");
     expect(SITE.url).toBe("https://www.felipemaffezzolli.com");
     expect(SITE.locale).toBe("pt-BR");
     expect(SITE.description).not.toMatch(/fundador da Hub XP/i);
@@ -79,7 +79,7 @@ describe("site content", () => {
     expect(contactLinks.find((l) => l.label === "GitHub")?.href).toBe(
       "https://github.com/FeMaffezzolli",
     );
-    expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe("mailto:felipe@hubxp.com.br");
+    expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe("mailto:contato@felipemaffezzolli.com");
   });
 
   it("keeps verified roles without invented titles or locations", () => {

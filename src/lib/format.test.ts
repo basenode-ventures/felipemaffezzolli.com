@@ -11,7 +11,7 @@ describe("displayHref", () => {
   });
 
   it("strips mailto", () => {
-    expect(displayHref("mailto:felipe@hubxp.com.br")).toBe("felipe@hubxp.com.br");
+    expect(displayHref("mailto:contato@felipemaffezzolli.com")).toBe("contato@felipemaffezzolli.com");
   });
 });
 

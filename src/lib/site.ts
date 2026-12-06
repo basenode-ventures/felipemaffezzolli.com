@@ -42,7 +42,7 @@ export const SITE = {
   subtitle: "Empreendedor global",
   domain: "felipemaffezzolli.com",
   url: "https://www.felipemaffezzolli.com",
-  email: "felipe@hubxp.com.br",
+  email: "contato@felipemaffezzolli.com",
   locale: "pt-BR",
   description:
     "Felipe Maffezzolli, empreendedor global. Hub XP e basenode.ventures.",
@@ -79,7 +79,7 @@ export const roles: Role[] = [
 export const contactLinks: SiteLink[] = [
   {
     label: "E-mail",
-    href: "mailto:felipe@hubxp.com.br",
+    href: `mailto:${SITE.email}`,
   },
   {
     label: "LinkedIn",
