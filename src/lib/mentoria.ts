@@ -21,7 +21,7 @@ export const mentoriaTiers: MentoriaTier[] = [
     name: "Programa 90 dias",
     cta: "Aplicar para o Programa",
     ctaLabel: "Aplicar para o Programa 90 dias",
-    lead: "Para quem quer sair do diagnóstico com um plano e execução acompanhada, em 90 dias.",
+    lead: "Para quem quer um plano e acompanhamento da execução, em 90 dias.",
     items: ["6 sessões quinzenais de 90 minutos, comigo.", "Canal direto durante o programa."],
     groups: [
       {
@@ -35,9 +35,9 @@ export const mentoriaTiers: MentoriaTier[] = [
         ],
       },
       {
-        title: "Como eu reduzo o seu esforço:",
+        title: "Como a gente trabalha:",
         items: [
-          "As entregas são feitas junto com você, na sessão, e não mandadas prontas no fim.",
+          "A gente faz as entregas junto com você, na sessão, em vez de mandar pronto no fim.",
           "Você pode enviar números, organograma e o problema antes da primeira sessão.",
           "Depois de cada sessão, você recebe um memo escrito com o que foi decidido e o próximo passo.",
         ],
@@ -48,7 +48,7 @@ export const mentoriaTiers: MentoriaTier[] = [
     name: "Advisory",
     cta: "Aplicar para o Advisory",
     ctaLabel: "Aplicar para o Advisory",
-    lead: "Para empresas que querem alguém de fora sentado à mesa nas decisões grandes.",
+    lead: "Para empresas que querem alguém de fora nas decisões grandes.",
     items: [
       "Board mensal.",
       "Revisão de decisões grandes.",
@@ -67,18 +67,18 @@ export const mentoriaMeta = {
 
 export const mentoriaKicker = "Empresa, vendas, tecnologia e IA";
 
-export const mentoriaTitle = "Aumentar a eficiência e, com isso, melhorar as margens de lucro, em 90 dias.";
+export const mentoriaTitle = "Mais eficiência e, com isso, melhores margens, em 90 dias.";
 
 export const mentoriaLead =
-  "Você aplica, eu leio pessoalmente e respondo em até 2 dias úteis. A gente conversa antes de qualquer proposta e só segue se fizer sentido para os dois lados.";
+  "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis. Só seguimos se fizer sentido para os dois.";
 
 /** The Mentoria block on the home page. */
-export const mentoriaHomeLine = "Você aplica, eu leio pessoalmente e respondo em até 2 dias úteis.";
+export const mentoriaHomeLine = "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis.";
 
 export const mentoriaParaQuem = {
   intro:
-    "Dono, sócio ou executivo de uma empresa que tem uma decisão grande pela frente e quer pensar nela com alguém que já passou por isso.",
-  situacoesIntro: "Costumam chegar com uma destas situações:",
+    "Dono, sócio ou executivo com uma decisão grande pela frente. Quem quer pensar nela com alguém que já passou por isso.",
+  situacoesIntro: "Costuma ser uma destas:",
   situacoes: [
     "Uma contratação de cargo-chave.",
     "Uma decisão grande que ninguém na empresa consegue revisar de fora.",
@@ -88,8 +88,8 @@ export const mentoriaParaQuem = {
 };
 
 export const mentoriaResultado = [
-  "O trabalho aponta para isto: aumentar a eficiência da empresa e, com isso, melhorar as margens de lucro.",
-  "No Programa de 90 dias, você termina com quatro coisas na mão: um diagnóstico da empresa, um plano de 90 dias com metas, a máquina de vendas desenhada e a arquitetura de tecnologia e IA revisada.",
+  "Aumentar a eficiência da empresa e, com isso, melhorar as margens de lucro.",
+  "No Programa de 90 dias, você sai com um diagnóstico da empresa, um plano de 90 dias com metas, a máquina de vendas desenhada e a arquitetura de tecnologia e IA revisada.",
 ];
 
 export const mentoriaPassos = [
@@ -100,7 +100,7 @@ export const mentoriaPassos = [
 ];
 
 export const mentoriaProva = [
-  "Tenho formação parcial em engenharia aeroespacial e me formei em Administração de Empresas pela FGV. Fiz especialização em matemática aplicada. Passei pelo mercado financeiro e pela tecnologia antes de empreender. Hoje construo empresas de tecnologia.",
+  "Formação parcial em engenharia aeroespacial e graduação em Administração de Empresas pela FGV. Passei pelo mercado financeiro e pela tecnologia antes de empreender. Hoje construo empresas de tecnologia.",
   "Dei aulas práticas de backend em vídeo no Rocketseat Experts Club, de 2021 a 2024. Subi ao palco no Front in Floripa, em 2025. Falei para a imprensa sobre IA e trabalho em Você RH (Abril), Empreende S/A, Jornal Empresas & Negócios e Sol FM.",
   "Já atendi empresas nesses temas. A mentoria de pessoa para pessoa começa agora.",
 ];
@@ -118,15 +118,14 @@ export const mentoriaBonus = {
 
 /** Applies to the Programa only: the diagnóstico is where the percentual comes from. */
 export const mentoriaGarantia = {
-  intro:
-    "No Programa de 90 dias, o estudo de diagnóstico define um percentual de melhoria de eficiência para o seu caso. O número sai do seu diagnóstico, caso a caso.",
+  intro: "No Programa de 90 dias, o diagnóstico define um percentual de melhoria de eficiência para o seu caso.",
   promessa:
     "Se você implementar tudo conforme o plano e o percentual combinado não for atingido, faço até 4 sessões extras de 90 minutos, sem custo, nos 60 dias seguintes ao fim do Programa.",
   conversa: "Antes de qualquer proposta, a gente conversa. Se não houver encaixe, eu digo não.",
 };
 
 export const mentoriaVagas = [
-  "O Programa abre em ciclos de 90 dias, com 4 vagas por ciclo. A Sessão de Fronteira fica aberta no intervalo, com até 4 sessões por mês. O Advisory tem 2 assentos ao mesmo tempo.",
+  "O Programa abre em ciclos de 90 dias, com 4 vagas por ciclo. A Sessão de Fronteira fica aberta no intervalo, com até 4 sessões por mês. O Advisory tem 2 cadeiras ao mesmo tempo.",
   "Leio cada aplicação pessoalmente e respondo em até 2 dias úteis.",
 ];
 

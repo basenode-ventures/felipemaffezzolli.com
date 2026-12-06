@@ -103,6 +103,7 @@ describe("site content", () => {
     expect(visitorCopy).not.toMatch(/software factory|Content Creator/i);
     expect(visitorCopy).not.toMatch(/\bformado\b|\bengenheiro\b/i);
     expect(visitorCopy).not.toMatch(/São Paulo/);
+    expect(visitorCopy).not.toMatch(/matemática aplicada/i);
     expect(visitorCopy).not.toMatch(/Elon|SpaceX|Tesla|Musk/i);
   });
 
@@ -118,9 +119,9 @@ describe("site content", () => {
 
   it("tells the path with only the allowed facts", () => {
     const intro = aboutIntro.join(" ");
-    expect(intro).toMatch(/formação parcial em engenharia aeroespacial/);
-    expect(intro).toMatch(/me formei em Administração de Empresas pela FGV/);
-    expect(intro).toMatch(/matemática aplicada/);
+    expect(intro).toMatch(/Formação parcial em engenharia aeroespacial/);
+    expect(intro).toMatch(/graduação em Administração de Empresas pela FGV/);
+    expect(intro).not.toMatch(/matemática aplicada/i);
     expect(intro).toMatch(/Hub XP, desde 2021/);
     expect(intro).toMatch(/basenode\.ventures/);
     expect(intro).not.toMatch(/3 anos|sem me formar|sem se formar/);
@@ -153,6 +154,7 @@ describe("site content", () => {
     ]);
     expect(trajectory[0].detail).toBe("Formação parcial");
     expect(trajectory[1].detail).toBe("FGV");
+    expect(trajectory.find((s) => s.label === "Tecnologia")?.detail).toBeUndefined();
   });
 
   it("lists only the known companies, each with a logo", () => {
@@ -251,8 +253,17 @@ describe("mentoria", () => {
   });
 
   it("presents the same formation facts as the rest of the site", () => {
-    expect(mentoria.mentoriaProva[0]).toMatch(/formação parcial em engenharia aeroespacial/);
-    expect(mentoria.mentoriaProva[0]).toMatch(/me formei em Administração de Empresas pela FGV/);
-    expect(mentoria.mentoriaProva[0]).not.toMatch(/3 anos|sem me formar|sem se formar/);
+    expect(mentoria.mentoriaProva[0]).toBe(
+      "Formação parcial em engenharia aeroespacial e graduação em Administração de Empresas pela FGV. Passei pelo mercado financeiro e pela tecnologia antes de empreender. Hoje construo empresas de tecnologia.",
+    );
+    expect(mentoria.mentoriaProva[0]).not.toMatch(/3 anos|sem me formar|sem se formar|matemática aplicada/i);
+  });
+
+  it("uses the recommended title, lead and home line", () => {
+    expect(mentoria.mentoriaTitle).toBe("Mais eficiência e, com isso, melhores margens, em 90 dias.");
+    expect(mentoria.mentoriaLead).toBe(
+      "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis. Só seguimos se fizer sentido para os dois.",
+    );
+    expect(mentoria.mentoriaHomeLine).toBe("Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis.");
   });
 });

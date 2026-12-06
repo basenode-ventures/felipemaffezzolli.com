@@ -21,6 +21,7 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
   for (const name of ["Empresas", "Na mídia", "Manifesto", "Mentoria"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
   }
+  await expect(page.getByText("Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis.")).toBeVisible();
   await expect(page.locator("footer#contato")).toContainText("contato@felipemaffezzolli.com");
   await expect(page.getByText("Front in Floripa, 2025. Com Paulo G. De Mitri, Vercel.")).toBeAttached();
   // Prices live only on /mentoria.
@@ -75,7 +76,7 @@ test("mentoria shows its sections in order and three tiers, each opening its Apl
 
   await expect(page).toHaveTitle(/^Mentoria para quem dirige uma empresa/);
   await expect(page.getByRole("heading", { level: 1 })).toHaveText(
-    "Aumentar a eficiência e, com isso, melhorar as margens de lucro, em 90 dias.",
+    "Mais eficiência e, com isso, melhores margens, em 90 dias.",
   );
   await expect(page.getByRole("img", { name: /^Felipe Maffezzolli/ })).toBeVisible();
   await expect(page.locator("main section > header h2")).toHaveText([
@@ -89,8 +90,9 @@ test("mentoria shows its sections in order and three tiers, each opening its Apl
     "Vagas e prazo",
   ]);
   await expect(page.getByRole("link", { name: "Ver todas as publicações" })).toHaveAttribute("href", "/na-midia");
-  await expect(page.getByText(/formação parcial em engenharia aeroespacial/)).toBeVisible();
-  await expect(page.getByText(/Administração de Empresas pela FGV/)).toBeVisible();
+  await expect(page.getByText(/Formação parcial em engenharia aeroespacial/)).toBeVisible();
+  await expect(page.getByText(/graduação em Administração de Empresas pela FGV/)).toBeVisible();
+  await expect(page.getByText(/matemática aplicada/i)).toHaveCount(0);
 
   for (const [name, cta, label] of [
     ["Sessão de Fronteira", "Aplicar para a Sessão", "Aplicar para a Sessão de Fronteira"],
@@ -205,9 +207,9 @@ test("about page path uses only verifiable facts", async ({ page }) => {
   ]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
-  await expect(page.getByText("Formação parcial")).toBeVisible();
+  await expect(page.getByText("Formação parcial", { exact: true })).toBeVisible();
   await expect(page.getByText("FGV", { exact: true })).toBeVisible();
-  await expect(page.getByText("Matemática aplicada", { exact: true })).toBeVisible();
+  await expect(page.getByText(/matemática aplicada/i)).toHaveCount(0);
   await expect(page.getByText(/\bformado\b|\bengenheiro\b/i)).toHaveCount(0);
 });
 
@@ -226,8 +228,8 @@ test("about page lists verified roles in Portuguese", async ({ page }) => {
 
   await expect(page.getByRole("heading", { level: 1, name: "Sobre" })).toBeVisible();
   await expect(page.getByRole("img", { name: /^Felipe Maffezzolli de braços cruzados/ })).toBeVisible();
-  await expect(page.getByText(/formação parcial em engenharia aeroespacial/).first()).toBeVisible();
-  await expect(page.getByText(/Administração de Empresas pela FGV/).first()).toBeVisible();
+  await expect(page.getByText(/Formação parcial em engenharia aeroespacial/).first()).toBeVisible();
+  await expect(page.getByText(/graduação em Administração de Empresas pela FGV/).first()).toBeVisible();
   await expect(page.getByText("Rocketseat Experts Club")).toBeVisible();
   await expect(page.getByText("set 2021 a hoje")).toBeVisible();
   await expect(page.getByText(/Criador de conteúdo/)).toBeVisible();
