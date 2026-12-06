@@ -1,11 +1,19 @@
+.box {
+  container-type: inline-size;
+  min-width: 0;
+}
+
 .mail {
-  display: inline-block;
+  display: block;
   font-family: var(--display);
-  font-size: clamp(2.4rem, 8.5vw, 9rem);
+  /* 0.45em/glyph: Big Shoulders at 700, plus slack for opsz at small sizes. */
+  font-size: clamp(0.75rem, calc(100cqi / (var(--mail-chars) * 0.45)), 9rem);
   font-weight: 700;
   line-height: 0.95;
   letter-spacing: -0.01em;
-  overflow-wrap: anywhere;
+  white-space: nowrap;
+  overflow-wrap: normal;
+  word-break: normal;
   text-decoration: underline;
   text-decoration-color: transparent;
   text-decoration-thickness: 1px;

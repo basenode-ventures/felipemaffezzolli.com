@@ -42,6 +42,12 @@
   animation: rise 1.2s var(--ease) both;
 }
 
+.longTitle {
+  font-size: clamp(2.5rem, 5.6vw, 5.5rem);
+  line-height: 0.95;
+  text-wrap: balance;
+}
+
 .lead {
   max-width: 30rem;
   margin: clamp(1.5rem, 4vh, 2.5rem) 0 0;

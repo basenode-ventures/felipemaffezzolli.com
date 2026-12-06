@@ -3,7 +3,7 @@ import Link from "next/link";
 import { PressList } from "@/components/press-list";
 import { Projects } from "@/components/projects";
 import { Section } from "@/components/section";
-import { mentoriaLead, mentoriaTiers } from "@/lib/mentoria";
+import { mentoriaHomeLine, mentoriaTiers } from "@/lib/mentoria";
 import { photos } from "@/lib/photos";
 import { press } from "@/lib/press";
 import { heroLine, manifestoPrinciples } from "@/lib/site";
@@ -75,7 +75,7 @@ export function HomePage() {
       ) : null}
 
       <Section index="04" title="Mentoria">
-        <p className={`reveal ${styles.statement}`}>{mentoriaLead}</p>
+        <p className={`reveal ${styles.statement}`}>{mentoriaHomeLine}</p>
         <ul className={`mono ${styles.formats}`}>
           {mentoriaTiers.map((tier) => (
             <li key={tier.name}>{tier.name}</li>

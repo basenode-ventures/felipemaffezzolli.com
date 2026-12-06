@@ -14,12 +14,28 @@ export function MentoriaTiers() {
             Formato {String(i + 1).padStart(2, "0")}
           </p>
           <h3 className={styles.name}>{tier.name}</h3>
-          <ul className={styles.items}>
-            {tier.items.map((item) => (
-              <li key={item}>{item}</li>
+          <div className={styles.body}>
+            <p className={styles.lead}>{tier.lead}</p>
+            {tier.items ? (
+              <ul className={styles.items}>
+                {tier.items.map((item) => (
+                  <li key={item}>{item}</li>
+                ))}
+              </ul>
+            ) : null}
+            {tier.groups?.map((group) => (
+              <div key={group.title}>
+                <p className={styles.groupTitle}>{group.title}</p>
+                <ul className={styles.items}>
+                  {group.items.map((item) => (
+                    <li key={item}>{item}</li>
+                  ))}
+                </ul>
+              </div>
             ))}
-          </ul>
-          <AplicacaoDialog formato={tier.name} formatos={formatos} />
+            {tier.note ? <p className={styles.note}>{tier.note}</p> : null}
+          </div>
+          <AplicacaoDialog formato={tier.name} formatos={formatos} cta={tier.cta} ctaLabel={tier.ctaLabel} />
         </li>
       ))}
     </ol>

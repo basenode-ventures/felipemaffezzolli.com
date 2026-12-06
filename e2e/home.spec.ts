@@ -21,7 +21,8 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
   for (const name of ["Empresas", "Na mídia", "Manifesto", "Mentoria"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
   }
-  await expect(page.locator("footer#contato")).toContainText("felipe@hubxp.com.br");
+  await expect(page.getByText("Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis.")).toBeVisible();
+  await expect(page.locator("footer#contato")).toContainText("contato@felipemaffezzolli.com");
   await expect(page.getByText("Front in Floripa, 2025. Com Paulo G. De Mitri, Vercel.")).toBeAttached();
   // Prices live only on /mentoria.
   await expect(page.getByText(/R\$/)).toHaveCount(0);
@@ -70,25 +71,57 @@ test("na mídia lists every publication and marks brand content", async ({ page 
   await expect(page.locator("main time").last()).toHaveText("16/07/2026");
 });
 
-test("mentoria shows three tiers, each opening its Aplicação", async ({ page }) => {
+test("mentoria shows its sections in order and three tiers, each opening its Aplicação", async ({ page }) => {
   await page.goto("/mentoria");
 
-  for (const name of ["Sessão de Fronteira", "Programa 90 dias", "Advisory"]) {
+  await expect(page).toHaveTitle(/^Mentoria para quem dirige uma empresa/);
+  await expect(page.getByRole("heading", { level: 1 })).toHaveText(
+    "Mais eficiência e, com isso, melhores margens, em 90 dias.",
+  );
+  await expect(page.getByRole("img", { name: /^Felipe Maffezzolli/ })).toBeVisible();
+  await expect(page.locator("main section > header h2")).toHaveText([
+    "Para quem",
+    "O que você leva",
+    "Como funciona",
+    "De onde eu falo",
+    "Formatos",
+    "Junto com o Programa",
+    "Garantia",
+    "Vagas e prazo",
+  ]);
+  await expect(page.getByRole("link", { name: "Ver todas as publicações" })).toHaveAttribute("href", "/na-midia");
+  await expect(page.getByText(/Formação parcial em engenharia aeroespacial/)).toBeVisible();
+  await expect(page.getByText(/graduação em Administração de Empresas pela FGV/)).toBeVisible();
+  await expect(page.getByText(/matemática aplicada/i)).toHaveCount(0);
+
+  for (const [name, cta, label] of [
+    ["Sessão de Fronteira", "Aplicar para a Sessão", "Aplicar para a Sessão de Fronteira"],
+    ["Programa 90 dias", "Aplicar para o Programa", "Aplicar para o Programa 90 dias"],
+    ["Advisory", "Aplicar para o Advisory", "Aplicar para o Advisory"],
+  ]) {
     await expect(page.getByRole("heading", { level: 3, name })).toBeVisible();
-    await expect(page.getByRole("button", { name: `Aplicar para ${name}` })).toBeVisible();
+    const button = page.getByRole("button", { name: label, exact: true });
+    await expect(button).toBeVisible();
+    await expect(button).toHaveText(cta);
   }
+  await expect(
+    page.getByText(
+      "Se você implementar tudo conforme o plano e o percentual combinado não for atingido, faço até 4 sessões extras de 90 minutos, sem custo, nos 60 dias seguintes ao fim do Programa.",
+    ),
+  ).toBeVisible();
   // Prices are never published; they come up in the first conversation.
   await expect(page.getByText(/a partir de|R\$ \d+\.\d{3}/)).toHaveCount(0);
-  await expect(page.getByText(/Vagas limitadas\. Conversa inicial/)).toBeVisible();
-  await expect(page.getByText(/!/)).toHaveCount(0);
+  await expect(page.getByText(/^Não publico preço\./)).toBeVisible();
+  await expect(page.getByRole("main").getByText(/!|Hub XP|São Paulo|contato@/)).toHaveCount(0);
 });
 
 test("the Aplicação validates on the server and never fails silently", async ({ page }) => {
   await page.goto("/mentoria?utm_source=e2e");
-  await page.getByRole("button", { name: "Aplicar para Programa 90 dias" }).click();
+  await page.getByRole("button", { name: "Aplicar para o Programa 90 dias" }).click();
 
   const dialog = page.getByRole("dialog", { name: "Programa 90 dias" });
   await expect(dialog).toBeVisible();
+  await expect(dialog.getByText("Eu leio tudo pessoalmente.")).toBeVisible();
   await expect(dialog.getByLabel("Formato")).toHaveValue("Programa 90 dias");
 
   await dialog.getByLabel("Nome", { exact: true }).fill("Ana Souza");
@@ -105,7 +138,10 @@ test("the Aplicação validates on the server and never fails silently", async (
   // No channel is configured in tests, so every send fails and the visitor gets the direct email.
   await dialog.getByLabel("Site da empresa").fill("acme.com.br");
   await dialog.getByRole("button", { name: "Enviar aplicação" }).click();
-  await expect(dialog.getByRole("alert")).toContainText("felipe@hubxp.com.br");
+  await expect(dialog.getByRole("alert")).toHaveText(
+    "Não consegui enviar agora. Escreva direto para contato@felipemaffezzolli.com.",
+  );
+  await expect(dialog.getByRole("alert").getByRole("link")).toHaveAttribute("href", "mailto:contato@felipemaffezzolli.com");
 
   await dialog.getByRole("button", { name: "Fechar" }).click();
   await expect(dialog).toBeHidden();
@@ -164,14 +200,16 @@ test("about page path uses only verifiable facts", async ({ page }) => {
 
   for (const label of [
     "Engenharia Aeroespacial",
+    "Administração de Empresas",
     "Mercado Financeiro",
     "Tecnologia",
     "Empreendedorismo",
   ]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
-  await expect(page.getByText("3 anos, sem se formar")).toBeVisible();
-  await expect(page.getByText("Matemática aplicada", { exact: true })).toBeVisible();
+  await expect(page.getByText("Formação parcial", { exact: true })).toBeVisible();
+  await expect(page.getByText("FGV", { exact: true })).toBeVisible();
+  await expect(page.getByText(/matemática aplicada/i)).toHaveCount(0);
   await expect(page.getByText(/\bformado\b|\bengenheiro\b/i)).toHaveCount(0);
 });
 
@@ -190,7 +228,8 @@ test("about page lists verified roles in Portuguese", async ({ page }) => {
 
   await expect(page.getByRole("heading", { level: 1, name: "Sobre" })).toBeVisible();
   await expect(page.getByRole("img", { name: /^Felipe Maffezzolli de braços cruzados/ })).toBeVisible();
-  await expect(page.getByText(/sem me formar/).first()).toBeVisible();
+  await expect(page.getByText(/Formação parcial em engenharia aeroespacial/).first()).toBeVisible();
+  await expect(page.getByText(/graduação em Administração de Empresas pela FGV/).first()).toBeVisible();
   await expect(page.getByText("Rocketseat Experts Club")).toBeVisible();
   await expect(page.getByText("set 2021 a hoje")).toBeVisible();
   await expect(page.getByText(/Criador de conteúdo/)).toBeVisible();
@@ -206,12 +245,29 @@ test("projects route is gone", async ({ page }) => {
   expect(response?.status()).toBe(404);
 });
 
+test("contact email stays on one line from 320 to 1920", async ({ page }) => {
+  await page.goto("/");
+  await page.evaluate(() => document.fonts.ready);
+  const mail = page.locator("footer#contato").getByRole("link", { name: "contato@felipemaffezzolli.com" });
+
+  for (const width of [320, 375, 768, 1280, 1920]) {
+    await page.setViewportSize({ width, height: 900 });
+    const metrics = await mail.evaluate((el) => {
+      const lineHeight = Number.parseFloat(getComputedStyle(el).lineHeight);
+      const { height } = el.getBoundingClientRect();
+      return { height, lineHeight, scrollWidth: el.scrollWidth, clientWidth: el.clientWidth };
+    });
+    expect(Math.abs(metrics.height - metrics.lineHeight), `${width}px height`).toBeLessThan(1);
+    expect(metrics.scrollWidth, `${width}px overflow`).toBeLessThanOrEqual(metrics.clientWidth);
+  }
+});
+
 test("footer exposes verified channels", async ({ page }) => {
   await page.goto("/");
   const footer = page.locator("footer#contato");
   await expect(page.getByText(/verificados/)).toHaveCount(0);
   const links: Record<string, string> = {
-    "felipe@hubxp.com.br": "mailto:felipe@hubxp.com.br",
+    "contato@felipemaffezzolli.com": "mailto:contato@felipemaffezzolli.com",
     LinkedIn: "https://www.linkedin.com/in/felipe-santana-maffezzolli/",
     Instagram: "https://www.instagram.com/felipemaffezzolli/",
     TikTok: "https://www.tiktok.com/@felipe.maffezzoll",
@@ -220,7 +276,7 @@ test("footer exposes verified channels", async ({ page }) => {
   };
   for (const [name, href] of Object.entries(links)) {
     const link =
-      name === "felipe@hubxp.com.br"
+      name === "contato@felipemaffezzolli.com"
         ? footer.getByRole("link", { name })
         : footer.getByRole("link", { name: new RegExp(`^${name}\\b`) });
     await expect(link).toHaveAttribute("href", href);

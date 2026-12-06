@@ -8,16 +8,18 @@ type PageFrameProps = {
   /** Short mono line above the title. */
   kicker?: string;
   photo?: Photo;
+  /** A sentence instead of a one-word title: set smaller so it fits the text column. */
+  longTitle?: boolean;
   children: React.ReactNode;
 };
 
-export function PageFrame({ title, lead, kicker, photo, children }: PageFrameProps) {
+export function PageFrame({ title, lead, kicker, photo, longTitle, children }: PageFrameProps) {
   return (
     <main className={styles.main}>
       <header className={`${styles.header} ${photo ? styles.withPhoto : ""}`}>
         <div className={styles.text}>
           {kicker ? <p className={`mono ${styles.kicker}`}>{kicker}</p> : null}
-          <h1 className={styles.title}>{title}</h1>
+          <h1 className={`${styles.title} ${longTitle ? styles.longTitle : ""}`}>{title}</h1>
           {lead ? <p className={styles.lead}>{lead}</p> : null}
         </div>
         {photo ? (

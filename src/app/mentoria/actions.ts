@@ -80,7 +80,8 @@ async function notifyByEmail(a: Aplicacao) {
     resend().emails.send(
       {
         from: FROM,
-        to: SITE.email,
+        // Public contact is SITE.email; Aplicação notices still go to the Hub XP inbox.
+        to: "felipe@hubxp.com.br",
         replyTo: a.email,
         subject: `Aplicação: ${a.formato} · ${a.nome}, ${a.empresa}`,
         text: resumo(a),

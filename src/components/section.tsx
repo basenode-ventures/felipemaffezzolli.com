@@ -7,10 +7,12 @@ type SectionProps = {
   index?: string;
   /** In-page anchor, e.g. "manifesto". */
   id?: string;
+  /** Body spans the full grid instead of starting at column 4. */
+  wide?: boolean;
   children: React.ReactNode;
 };
 
-export function Section({ title, index, id, children }: SectionProps) {
+export function Section({ title, index, id, wide, children }: SectionProps) {
   const headingId = useId();
   return (
     <section id={id} aria-labelledby={headingId} className={styles.section}>
@@ -24,7 +26,7 @@ export function Section({ title, index, id, children }: SectionProps) {
           {title}
         </h2>
       </header>
-      <div className={styles.body}>{children}</div>
+      <div className={`${styles.body} ${wide ? styles.wide : ""}`}>{children}</div>
     </section>
   );
 }

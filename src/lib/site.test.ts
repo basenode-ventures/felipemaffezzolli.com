@@ -13,7 +13,8 @@ import {
 import { press } from "./press";
 import { books } from "./books";
 import { setup } from "./setup";
-import { mentoriaLead, mentoriaNote, mentoriaTiers } from "./mentoria";
+import * as mentoria from "./mentoria";
+import { mentoriaTiers } from "./mentoria";
 
 const visitorCopy = JSON.stringify([
   SITE,
@@ -30,7 +31,7 @@ describe("site content", () => {
   it("exposes the canonical identity", () => {
     expect(SITE.name).toBe("Felipe Maffezzolli");
     expect(SITE.subtitle).toBe("Empreendedor global");
-    expect(SITE.email).toBe("felipe@hubxp.com.br");
+    expect(SITE.email).toBe("contato@felipemaffezzolli.com");
     expect(SITE.url).toBe("https://www.felipemaffezzolli.com");
     expect(SITE.locale).toBe("pt-BR");
     expect(SITE.description).not.toMatch(/fundador da Hub XP/i);
@@ -78,7 +79,7 @@ describe("site content", () => {
     expect(contactLinks.find((l) => l.label === "GitHub")?.href).toBe(
       "https://github.com/FeMaffezzolli",
     );
-    expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe("mailto:felipe@hubxp.com.br");
+    expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe("mailto:contato@felipemaffezzolli.com");
   });
 
   it("keeps verified roles without invented titles or locations", () => {
@@ -102,6 +103,7 @@ describe("site content", () => {
     expect(visitorCopy).not.toMatch(/software factory|Content Creator/i);
     expect(visitorCopy).not.toMatch(/\bformado\b|\bengenheiro\b/i);
     expect(visitorCopy).not.toMatch(/São Paulo/);
+    expect(visitorCopy).not.toMatch(/matemática aplicada/i);
     expect(visitorCopy).not.toMatch(/Elon|SpaceX|Tesla|Musk/i);
   });
 
@@ -117,11 +119,12 @@ describe("site content", () => {
 
   it("tells the path with only the allowed facts", () => {
     const intro = aboutIntro.join(" ");
-    expect(intro).toMatch(/3 anos/);
-    expect(intro).toMatch(/sem me formar/);
-    expect(intro).toMatch(/matemática aplicada/);
+    expect(intro).toMatch(/Formação parcial em engenharia aeroespacial/);
+    expect(intro).toMatch(/graduação em Administração de Empresas pela FGV/);
+    expect(intro).not.toMatch(/matemática aplicada/i);
     expect(intro).toMatch(/Hub XP, desde 2021/);
     expect(intro).toMatch(/basenode\.ventures/);
+    expect(intro).not.toMatch(/3 anos|sem me formar|sem se formar/);
     expect(intro).not.toMatch(/Brasileiro/i);
     expect(heroLine.length).toBeLessThan(40);
   });
@@ -141,15 +144,17 @@ describe("site content", () => {
     expect(manifestoPrinciples.find((p) => p.formula)?.formula).toBe("S = 4πr²");
   });
 
-  it("exposes the path with aerospace detail and no graduation claim", () => {
+  it("exposes the path with partial aerospace study and FGV", () => {
     expect(trajectory.map((step) => step.label)).toEqual([
       "Engenharia Aeroespacial",
+      "Administração de Empresas",
       "Mercado Financeiro",
       "Tecnologia",
       "Empreendedorismo",
     ]);
-    expect(trajectory[0].detail).toMatch(/3 anos/i);
-    expect(trajectory[0].detail).toMatch(/sem se formar/i);
+    expect(trajectory[0].detail).toBe("Formação parcial");
+    expect(trajectory[1].detail).toBe("FGV");
+    expect(trajectory.find((s) => s.label === "Tecnologia")?.detail).toBeUndefined();
   });
 
   it("lists only the known companies, each with a logo", () => {
@@ -221,8 +226,44 @@ describe("mentoria", () => {
     expect(JSON.stringify(mentoriaTiers)).not.toMatch(/R\$/);
   });
 
+  const copy = JSON.stringify(mentoria);
+
   it("stays quiet: no exclamations or urgency", () => {
-    const copy = JSON.stringify([mentoriaTiers, mentoriaLead, mentoriaNote]);
     expect(copy).not.toMatch(/!|transforme|últimas|corra|agora mesmo/i);
+  });
+
+  it("keeps the house rules: no dashes, prices, Hub XP, São Paulo or contato@", () => {
+    expect(copy).not.toMatch(/[–—]|R\$|Hub XP|São Paulo|contato@/);
+  });
+
+  it("states the guarantee for the Programa exactly as approved", () => {
+    expect(mentoria.mentoriaGarantia.promessa).toBe(
+      "Se você implementar tudo conforme o plano e o percentual combinado não for atingido, faço até 4 sessões extras de 90 minutos, sem custo, nos 60 dias seguintes ao fim do Programa.",
+    );
+    expect(mentoria.mentoriaGarantia.conversa).toBe(
+      "Antes de qualquer proposta, a gente conversa. Se não houver encaixe, eu digo não.",
+    );
+  });
+
+  it("labels each button with its Formato", () => {
+    for (const t of mentoria.mentoriaTiers) {
+      expect(t.ctaLabel.startsWith(t.cta)).toBe(true);
+      expect(t.ctaLabel).toContain(t.name);
+    }
+  });
+
+  it("presents the same formation facts as the rest of the site", () => {
+    expect(mentoria.mentoriaProva[0]).toBe(
+      "Formação parcial em engenharia aeroespacial e graduação em Administração de Empresas pela FGV. Passei pelo mercado financeiro e pela tecnologia antes de empreender. Hoje construo empresas de tecnologia.",
+    );
+    expect(mentoria.mentoriaProva[0]).not.toMatch(/3 anos|sem me formar|sem se formar|matemática aplicada/i);
+  });
+
+  it("uses the recommended title, lead and home line", () => {
+    expect(mentoria.mentoriaTitle).toBe("Mais eficiência e, com isso, melhores margens, em 90 dias.");
+    expect(mentoria.mentoriaLead).toBe(
+      "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis. Só seguimos se fizer sentido para os dois.",
+    );
+    expect(mentoria.mentoriaHomeLine).toBe("Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis.");
   });
 });
