@@ -11,7 +11,7 @@ import styles from "./page.module.css";
 export const metadata: Metadata = {
   title: "Sobre",
   description:
-    "Felipe Maffezzolli: engenharia aeroespacial, mercado financeiro, tecnologia e empreendedorismo.",
+    "Felipe Maffezzolli: formação parcial em engenharia aeroespacial, Administração de Empresas pela FGV, mercado financeiro, tecnologia e empreendedorismo.",
   alternates: { canonical: "/sobre" },
 };
 

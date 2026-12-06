@@ -89,6 +89,8 @@ test("mentoria shows its sections in order and three tiers, each opening its Apl
     "Vagas e prazo",
   ]);
   await expect(page.getByRole("link", { name: "Ver todas as publicações" })).toHaveAttribute("href", "/na-midia");
+  await expect(page.getByText(/formação parcial em engenharia aeroespacial/)).toBeVisible();
+  await expect(page.getByText(/Administração de Empresas pela FGV/)).toBeVisible();
 
   for (const [name, cta, label] of [
     ["Sessão de Fronteira", "Aplicar para a Sessão", "Aplicar para a Sessão de Fronteira"],
@@ -197,13 +199,15 @@ test("about page path uses only verifiable facts", async ({ page }) => {
 
   for (const label of [
     "Engenharia Aeroespacial",
+    "Administração de Empresas",
     "Mercado Financeiro",
     "Tecnologia",
     "Empreendedorismo",
   ]) {
     await expect(page.getByText(label, { exact: true })).toBeVisible();
   }
-  await expect(page.getByText("3 anos, sem se formar")).toBeVisible();
+  await expect(page.getByText("Formação parcial")).toBeVisible();
+  await expect(page.getByText("FGV", { exact: true })).toBeVisible();
   await expect(page.getByText("Matemática aplicada", { exact: true })).toBeVisible();
   await expect(page.getByText(/\bformado\b|\bengenheiro\b/i)).toHaveCount(0);
 });
@@ -223,7 +227,8 @@ test("about page lists verified roles in Portuguese", async ({ page }) => {
 
   await expect(page.getByRole("heading", { level: 1, name: "Sobre" })).toBeVisible();
   await expect(page.getByRole("img", { name: /^Felipe Maffezzolli de braços cruzados/ })).toBeVisible();
-  await expect(page.getByText(/sem me formar/).first()).toBeVisible();
+  await expect(page.getByText(/formação parcial em engenharia aeroespacial/).first()).toBeVisible();
+  await expect(page.getByText(/Administração de Empresas pela FGV/).first()).toBeVisible();
   await expect(page.getByText("Rocketseat Experts Club")).toBeVisible();
   await expect(page.getByText("set 2021 a hoje")).toBeVisible();
   await expect(page.getByText(/Criador de conteúdo/)).toBeVisible();

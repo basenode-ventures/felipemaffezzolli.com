@@ -118,11 +118,12 @@ describe("site content", () => {
 
   it("tells the path with only the allowed facts", () => {
     const intro = aboutIntro.join(" ");
-    expect(intro).toMatch(/3 anos/);
-    expect(intro).toMatch(/sem me formar/);
+    expect(intro).toMatch(/formação parcial em engenharia aeroespacial/);
+    expect(intro).toMatch(/me formei em Administração de Empresas pela FGV/);
     expect(intro).toMatch(/matemática aplicada/);
     expect(intro).toMatch(/Hub XP, desde 2021/);
     expect(intro).toMatch(/basenode\.ventures/);
+    expect(intro).not.toMatch(/3 anos|sem me formar|sem se formar/);
     expect(intro).not.toMatch(/Brasileiro/i);
     expect(heroLine.length).toBeLessThan(40);
   });
@@ -142,15 +143,16 @@ describe("site content", () => {
     expect(manifestoPrinciples.find((p) => p.formula)?.formula).toBe("S = 4πr²");
   });
 
-  it("exposes the path with aerospace detail and no graduation claim", () => {
+  it("exposes the path with partial aerospace study and FGV", () => {
     expect(trajectory.map((step) => step.label)).toEqual([
       "Engenharia Aeroespacial",
+      "Administração de Empresas",
       "Mercado Financeiro",
       "Tecnologia",
       "Empreendedorismo",
     ]);
-    expect(trajectory[0].detail).toMatch(/3 anos/i);
-    expect(trajectory[0].detail).toMatch(/sem se formar/i);
+    expect(trajectory[0].detail).toBe("Formação parcial");
+    expect(trajectory[1].detail).toBe("FGV");
   });
 
   it("lists only the known companies, each with a logo", () => {
@@ -246,5 +248,11 @@ describe("mentoria", () => {
       expect(t.ctaLabel.startsWith(t.cta)).toBe(true);
       expect(t.ctaLabel).toContain(t.name);
     }
+  });
+
+  it("presents the same formation facts as the rest of the site", () => {
+    expect(mentoria.mentoriaProva[0]).toMatch(/formação parcial em engenharia aeroespacial/);
+    expect(mentoria.mentoriaProva[0]).toMatch(/me formei em Administração de Empresas pela FGV/);
+    expect(mentoria.mentoriaProva[0]).not.toMatch(/3 anos|sem me formar|sem se formar/);
   });
 });

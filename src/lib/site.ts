@@ -115,7 +115,7 @@ export const contactLinks: SiteLink[] = [
 
 export const aboutIntro = [
   "Construo empresas de tecnologia. A Hub XP, desde 2021, e a basenode.ventures.",
-  "Estudei engenharia aeroespacial por 3 anos, sem me formar, e fiz especialização em matemática aplicada. Passei pelo mercado financeiro e pela tecnologia antes de empreender.",
+  "Tenho formação parcial em engenharia aeroespacial e me formei em Administração de Empresas pela FGV. Fiz especialização em matemática aplicada. Passei pelo mercado financeiro e pela tecnologia antes de empreender.",
 ] as const;
 
 export const heroLine = "Construo empresas de tecnologia.";
@@ -123,7 +123,11 @@ export const heroLine = "Construo empresas de tecnologia.";
 export const trajectory: TrajectoryStep[] = [
   {
     label: "Engenharia Aeroespacial",
-    detail: "3 anos, sem se formar",
+    detail: "Formação parcial",
+  },
+  {
+    label: "Administração de Empresas",
+    detail: "FGV",
   },
   {
     label: "Mercado Financeiro",

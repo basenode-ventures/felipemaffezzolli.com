@@ -100,7 +100,7 @@ export const mentoriaPassos = [
 ];
 
 export const mentoriaProva = [
-  "Estudei engenharia aeroespacial por 3 anos, sem me formar, e fiz especialização em matemática aplicada. Passei pelo mercado financeiro e pela tecnologia antes de empreender. Hoje construo empresas de tecnologia.",
+  "Tenho formação parcial em engenharia aeroespacial e me formei em Administração de Empresas pela FGV. Fiz especialização em matemática aplicada. Passei pelo mercado financeiro e pela tecnologia antes de empreender. Hoje construo empresas de tecnologia.",
   "Dei aulas práticas de backend em vídeo no Rocketseat Experts Club, de 2021 a 2024. Subi ao palco no Front in Floripa, em 2025. Falei para a imprensa sobre IA e trabalho em Você RH (Abril), Empreende S/A, Jornal Empresas & Negócios e Sol FM.",
   "Já atendi empresas nesses temas. A mentoria de pessoa para pessoa começa agora.",
 ];
