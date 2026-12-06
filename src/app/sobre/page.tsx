@@ -1,7 +1,6 @@
 import type { Metadata } from "next";
 import { Manifesto } from "@/components/manifesto";
 import { PageFrame } from "@/components/page-frame";
-import { RoleList } from "@/components/role-list";
 import { Section } from "@/components/section";
 import { Trajectory } from "@/components/trajectory";
 import { photos } from "@/lib/photos";
@@ -22,10 +21,7 @@ export default function SobrePage() {
       <Section index="01" title="Percurso">
         <Trajectory />
       </Section>
-      <Section index="02" title="Trabalho">
-        <RoleList />
-      </Section>
-      <Section index="03" title="Manifesto" id="manifesto">
+      <Section index="02" title="Manifesto" id="manifesto">
         <Manifesto />
       </Section>
     </PageFrame>

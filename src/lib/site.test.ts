@@ -6,7 +6,6 @@ import {
   heroLine,
   manifestoPrinciples,
   navItems,
-  roles,
   trajectory,
   projects,
 } from "./site";
@@ -19,7 +18,6 @@ import { mentoriaTiers } from "./mentoria";
 const visitorCopy = JSON.stringify([
   SITE,
   navItems,
-  roles,
   aboutIntro,
   heroLine,
   manifestoPrinciples,
@@ -80,21 +78,6 @@ describe("site content", () => {
       "https://github.com/FeMaffezzolli",
     );
     expect(contactLinks.find((l) => l.label === "E-mail")?.href).toBe("mailto:contato@felipemaffezzolli.com");
-  });
-
-  it("keeps verified roles without invented titles or locations", () => {
-    expect(roles).toHaveLength(2);
-    expect(roles[0]).toMatchObject({
-      title: "Fundador",
-      org: "Hub XP",
-      period: "set 2021 a hoje",
-    });
-    expect(roles[0].location).toBeUndefined();
-    expect(roles[1]).toMatchObject({
-      title: "Criador de conteúdo",
-      org: "Rocketseat Experts Club",
-      period: "jun 2021 a mai 2024",
-    });
   });
 
   it("keeps internal notes and banned claims out of visitor-facing copy", () => {
@@ -260,7 +243,7 @@ describe("mentoria", () => {
   });
 
   it("uses the recommended title, lead and home line", () => {
-    expect(mentoria.mentoriaTitle).toBe("Mais eficiência e, com isso, melhores margens, em 90 dias.");
+    expect(mentoria.mentoriaTitle).toBe("Mais eficiência.\nMais escala.\nMais margem.");
     expect(mentoria.mentoriaLead).toBe(
       "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis. Só seguimos se fizer sentido para os dois.",
     );

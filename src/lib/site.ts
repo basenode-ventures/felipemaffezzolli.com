@@ -9,15 +9,6 @@ export type NavItem = {
   href: string;
 };
 
-export type Role = {
-  title: string;
-  org: string;
-  orgHref?: string;
-  location?: string;
-  period: string;
-  summary: string;
-};
-
 export type ManifestoPrinciple = {
   title: string;
   body: string;
@@ -55,24 +46,6 @@ export const navItems: NavItem[] = [
   { label: "Mentoria", href: "/mentoria" },
   { label: "Mídia", href: "/na-midia" },
   { label: "Setup", href: "/setup" },
-];
-
-export const roles: Role[] = [
-  {
-    title: "Fundador",
-    org: "Hub XP",
-    orgHref: "https://www.hubxp.com.br",
-    period: "set 2021 a hoje",
-    summary:
-      "Fábrica de software e talentos: mobile, web, cloud e agentes de IA. Acelera empresas com software sob medida.",
-  },
-  {
-    title: "Criador de conteúdo",
-    org: "Rocketseat Experts Club",
-    location: "Remoto",
-    period: "jun 2021 a mai 2024",
-    summary: "Aulas práticas de backend em vídeo.",
-  },
 ];
 
 /** Verified public contact links only. */
