@@ -81,6 +81,19 @@ const items: PressItem[] = [
 /** Newest first. */
 export const press: PressItem[] = [...items].sort((a, b) => b.date.localeCompare(a.date));
 
+/** Prestige outlets for the home, in the order Felipe chose. Not newest-first. */
+const HOME_PRESS_HREFS = [
+  "https://vocerh.abril.com.br/futurodotrabalho/ia-pode-criar-uma-geracao-de-profissionais-que-sabe-pedir-mas-nao-sabe-pensar/",
+  "https://valor.globo.com/patrocinado/pressworks/noticia/2026/09/30/ia-ganha-autonomia-e-obriga-rh-a-criar-novas-regras-de-supervisao-nas-empresas-1.ghtml",
+  "https://revistapegn.globo.com/conteudo-de-marca/pressworks/noticia/2026/10/o-novo-luxo-e-o-acesso-experiencias-exclusivas-ganham-espaco-na-estrategia-das-marcas-de-alta-renda-1.ghtml",
+] as const;
+
+export const homePress: PressItem[] = HOME_PRESS_HREFS.map((href) => {
+  const item = items.find((entry) => entry.href === href);
+  if (!item) throw new Error(`Unknown home press href: ${href}`);
+  return item;
+});
+
 /** "2026-08-21" -> "21/08/2026" */
 export function formatPressDate(iso: string): string {
   return iso.split("-").reverse().join("/");

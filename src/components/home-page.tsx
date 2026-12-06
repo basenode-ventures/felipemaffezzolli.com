@@ -5,7 +5,7 @@ import { Projects } from "@/components/projects";
 import { Section } from "@/components/section";
 import { mentoriaHomeLine, mentoriaTiers } from "@/lib/mentoria";
 import { photos } from "@/lib/photos";
-import { press } from "@/lib/press";
+import { homePress } from "@/lib/press";
 import { heroLine, manifestoPrinciples } from "@/lib/site";
 import styles from "./home-page.module.css";
 
@@ -56,7 +56,7 @@ export function HomePage() {
       </figure>
 
       <Section index="02" title="Na mídia">
-        <PressList items={press.slice(0, 3)} />
+        <PressList items={homePress} showSponsored={false} />
         <Link href="/na-midia" className={`arrow-link ${styles.more}`}>
           Todas as publicações
         </Link>
