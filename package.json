@@ -17,20 +17,20 @@
   },
   "dependencies": {
     "@sentry/nextjs": "^10.78.0",
-    "botid": "^1.5.14",
-    "next": "^16.3.1",
-    "posthog-js": "^1.456.2",
-    "react": "^19.2.8",
-    "react-dom": "^19.2.8",
-    "resend": "^6.42.0"
+    "botid": "^1.5.15",
+    "next": "^16.5.1",
+    "posthog-js": "^1.458.9",
+    "react": "^19.3.1",
+    "react-dom": "^19.3.1",
+    "resend": "^6.43.2"
   },
   "devDependencies": {
-    "@playwright/test": "^1.62.1",
-    "@types/node": "^26.2.0",
-    "@types/react": "^19.2.18",
-    "@types/react-dom": "^19.2.4",
+    "@playwright/test": "^1.66.0",
+    "@types/node": "^26.6.12",
+    "@types/react": "^19.3.3",
+    "@types/react-dom": "^19.3.0",
     "eslint": "^9.39.5",
-    "eslint-config-next": "^16.3.1",
+    "eslint-config-next": "^16.5.1",
     "typescript": "^6.0.3",
     "vitest": "^4.1.10"
   }
