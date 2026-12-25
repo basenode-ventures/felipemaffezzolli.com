@@ -38,14 +38,6 @@
   color: var(--dim);
 }
 
-.baseLink {
-  transition: color 0.3s var(--ease);
-}
-
-.baseLink:hover {
-  color: var(--fg);
-}
-
 @keyframes pulse {
   50% {
     opacity: 0.35;

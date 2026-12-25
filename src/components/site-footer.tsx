@@ -1,4 +1,3 @@
-import Link from "next/link";
 import { ContactLinks } from "@/components/contact-links";
 import { SITE } from "@/lib/site";
 import styles from "./site-footer.module.css";
@@ -14,9 +13,6 @@ export function SiteFooter() {
       <ContactLinks />
       <div className={`mono ${styles.base}`}>
         <span>© {new Date().getFullYear()} {SITE.name}</span>
-        <Link href="/setup" className={styles.baseLink}>
-          Setup
-        </Link>
       </div>
     </footer>
   );
