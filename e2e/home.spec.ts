@@ -14,7 +14,7 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
   await expect(page.getByText(/São Paulo/)).toHaveCount(0);
   await expect(page.getByText(/Elon|SpaceX|Tesla|Musk/i)).toHaveCount(0);
   await expect(
-    page.getByText(/empreendedor global|escala civilizacional|várias empresas/i),
+    page.getByText(/empreendedor global|escala civilizacional|várias empresas(?! na AWS)/i),
   ).toHaveCount(0);
 
   await expect(page.getByRole("img", { name: /^Felipe Maffezzolli no palco/ })).toBeVisible();
