@@ -1,15 +1,11 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageFrame } from "@/components/page-frame";
 import { Section } from "@/components/section";
 import { photos } from "@/lib/photos";
 import { setup } from "@/lib/setup";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Setup",
-  description: "O que Felipe Maffezzolli usa para trabalhar, criar e viajar.",
-  alternates: { canonical: "/setup" },
-};
+export const metadata = pageMetadata("/setup", "Setup", "O que Felipe Maffezzolli usa para trabalhar, criar e viajar.");
 
 const linkLabel = (href: string) => (href.includes("amazon.com.br") ? "Ver na Amazon" : "Site oficial");
 

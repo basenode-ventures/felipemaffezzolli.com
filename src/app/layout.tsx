@@ -1,3 +1,4 @@
+import { author, StructuredData } from "@/components/structured-data";
 import type { Metadata, Viewport } from "next";
 import { Big_Shoulders, Instrument_Sans, Martian_Mono } from "next/font/google";
 import { PostHogProvider } from "@/components/posthog-provider";
@@ -63,6 +64,7 @@ export const metadata: Metadata = {
   robots: {
     index: true,
     follow: true,
+    googleBot: { index: true, follow: true, "max-image-preview": "large" },
   },
 };
 
@@ -84,6 +86,10 @@ export default function RootLayout({
       className={`${display.variable} ${sans.variable} ${mono.variable}`}
     >
       <body suppressHydrationWarning>
+        <StructuredData nodes={[author, {
+          "@type": "WebSite", "@id": SITE.url + "/#site", url: SITE.url,
+          name: SITE.name, inLanguage: SITE.locale, publisher: { "@id": author["@id"] },
+        }]} />
         <PostHogProvider>
           <SiteHeader />
           {children}

@@ -36,7 +36,7 @@ export const SITE = {
   email: "contato@felipemaffezzolli.com",
   locale: "pt-BR",
   description:
-    "Felipe Maffezzolli, empreendedor global. Hub XP e basenode.ventures.",
+    "Felipe Maffezzolli constrói empresas de tecnologia. Conheça a Hub XP e a basenode.ventures e leia artigos sobre software, infraestrutura e IA.",
 } as const;
 
 export const navItems: NavItem[] = [

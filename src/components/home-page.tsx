@@ -1,3 +1,4 @@
+import { post } from "@/lib/blog";
 import Image from "next/image";
 import Link from "next/link";
 import { PressList } from "@/components/press-list";
@@ -84,6 +85,10 @@ export function HomePage() {
         <Link href="/mentoria" className="arrow-link">
           Conhecer a mentoria
         </Link>
+      </Section>
+      <Section index="05" title="Blog">
+        <p className={styles.statement}><Link href={post.path}>{post.title}</Link></p>
+        <Link href={post.path} className="arrow-link">Ler o artigo e baixar o guia</Link>
       </Section>
     </main>
   );

@@ -215,10 +215,19 @@ test("livros lists eight books with buy links", async ({ page }) => {
   );
 });
 
-test("blog says it is coming soon", async ({ page }) => {
+test("blog links to the AWS guide and both static downloads", async ({ page }) => {
   await page.goto("/blog");
   await expect(page.getByRole("heading", { level: 1, name: "Blog" })).toBeVisible();
-  await expect(page.getByText("Em preparação")).toBeVisible();
+  await page.getByRole("link", { name: /Como organizar várias empresas na AWS/i }).click();
+  await expect(page).toHaveURL(/blog\/ventures-na-aws$/);
+  await expect(page.locator("article h1")).toHaveText("Como organizar várias empresas na AWS");
+  for (const ext of ["pdf", "zip"]) {
+    const href = await page.locator('article a[download][href$=".' + ext + '"]').getAttribute("href");
+    expect(href).toMatch(/^\/downloads\//);
+    const response = await page.request.get(href!);
+    expect(response.ok()).toBeTruthy();
+    expect((await response.body()).subarray(0, 2).toString()).toBe(ext === "pdf" ? "%P" : "PK");
+  }
 });
 
 test("contato redirects to the footer", async ({ page }) => {
@@ -313,7 +322,7 @@ test("footer exposes verified channels", async ({ page }) => {
 
 test("mobile: nav fits without horizontal scroll", async ({ page }) => {
   await page.setViewportSize({ width: 390, height: 844 });
-  for (const path of ["/", "/sobre", "/blog", "/livros", "/na-midia", "/mentoria", "/setup"]) {
+  for (const path of ["/", "/sobre", "/blog", "/blog/ventures-na-aws", "/livros", "/na-midia", "/mentoria", "/setup"]) {
     await page.goto(path);
     const overflow = await page.evaluate(
       () => document.documentElement.scrollWidth - document.documentElement.clientWidth,

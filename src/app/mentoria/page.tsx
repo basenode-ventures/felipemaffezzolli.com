@@ -1,4 +1,4 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import Link from "next/link";
 import { MentoriaTiers } from "@/components/mentoria-tiers";
 import { PageFrame } from "@/components/page-frame";
@@ -20,10 +20,7 @@ import {
 import { photos } from "@/lib/photos";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  ...mentoriaMeta,
-  alternates: { canonical: "/mentoria" },
-};
+export const metadata = pageMetadata("/mentoria", mentoriaMeta.title, mentoriaMeta.description);
 
 export default function MentoriaPage() {
   return (
