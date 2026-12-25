@@ -14,17 +14,39 @@ import {
   mentoriaPreco,
   mentoriaProva,
   mentoriaResultado,
+  mentoriaTiers,
   mentoriaTitle,
   mentoriaVagas,
 } from "@/lib/mentoria";
+import { author, StructuredData } from "@/components/structured-data";
+import { SITE } from "@/lib/site";
 import { photos } from "@/lib/photos";
 import styles from "./page.module.css";
 
 export const metadata = pageMetadata("/mentoria", mentoriaMeta.title, mentoriaMeta.description);
 
+const service = {
+  "@type": "Service",
+  name: "Mentoria com Felipe Maffezzolli",
+  serviceType: "Mentoria empresarial",
+  description: mentoriaMeta.description,
+  url: SITE.url + "/mentoria",
+  inLanguage: SITE.locale,
+  provider: { "@id": author["@id"] },
+  hasOfferCatalog: {
+    "@type": "OfferCatalog",
+    name: "Formatos",
+    itemListElement: mentoriaTiers.map((tier) => ({
+      "@type": "Offer",
+      itemOffered: { "@type": "Service", name: tier.name, description: tier.lead },
+    })),
+  },
+};
+
 export default function MentoriaPage() {
   return (
     <PageFrame title={mentoriaTitle} longTitle kicker={mentoriaKicker} lead={mentoriaLead} photo={photos.hubxpTalk}>
+      <StructuredData nodes={[service]} />
       <Section title="Para quem">
         <p className={styles.lede}>{mentoriaParaQuem.intro}</p>
         <p className={styles.text}>{mentoriaParaQuem.situacoesIntro}</p>

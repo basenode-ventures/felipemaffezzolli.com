@@ -1,3 +1,4 @@
+import { existsSync } from "node:fs";
 import { describe, expect, it } from "vitest";
 import {
   SITE,
@@ -187,14 +188,35 @@ describe("na mídia", () => {
 });
 
 describe("setup", () => {
-  it("has the five categories in order", () => {
+  it("has the six categories in order", () => {
     expect(setup.map((c) => c.title)).toEqual([
       "Mesa e trabalho",
       "Câmera e criação",
       "Áudio",
       "Software e IA",
       "Viagem e dia a dia",
+      "Saúde",
     ]);
+  });
+
+  it("lists the eight Saúde items, each with an image on disk", () => {
+    const saude = setup.find((c) => c.title === "Saúde")!.items;
+    expect(saude.map((i) => i.name)).toEqual([
+      "APX AirFlux",
+      "APX CloudTape",
+      "LIQUIDZ",
+      "WHOOP Life",
+      "SmartGym",
+      "MyFitnessPal",
+      "HidrateSpark PRO 2",
+      "Dreamlight 4S Pro",
+    ]);
+    for (const item of saude) expect(item.image).toBeDefined();
+    const tumi = setup.flatMap((c) => c.items).find((i) => i.name === "Mochila Tumi Hamden Roll Top");
+    expect(tumi?.image?.src).toBe("/images/setup/tumi-hamden-roll-top.webp");
+    for (const item of setup.flatMap((c) => c.items)) {
+      if (item.image) expect(existsSync(`public${item.image.src}`), item.image.src).toBe(true);
+    }
   });
 
   it("keeps notes short, prices out, and links on https", () => {
@@ -213,6 +235,13 @@ describe("livros", () => {
     expect(books).toHaveLength(8);
     expect(books[0]).toMatchObject({ title: "Elon Musk", author: "Walter Isaacson" });
     for (const book of books) expect(book.href).toMatch(/^https:\/\/www\.amazon\.com\.br\/s\?k=/);
+  });
+
+  it("gives every book a real cover on disk", () => {
+    for (const book of books) {
+      expect(book.cover.src).toMatch(/^\/images\/books\/[a-z-]+\.webp$/);
+      expect(existsSync(`public${book.cover.src}`), book.cover.src).toBe(true);
+    }
   });
 });
 

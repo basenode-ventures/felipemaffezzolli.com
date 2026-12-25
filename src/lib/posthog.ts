@@ -9,13 +9,16 @@ export type PostHogInitOptions = {
   autocapture: false;
   disable_session_recording: true;
   person_profiles: "identified_only";
-  persistence: "memory";
+  persistence: "localStorage";
 };
+
+/** `sendBeacon` survives the page unload that follows a download or outbound click. */
+export type CaptureOptions = { transport?: "sendBeacon" | "fetch" };
 
 export type PostHogClient = {
   __loaded?: boolean;
   init: (key: string, options: PostHogInitOptions) => unknown;
-  capture: (event: string, properties?: Record<string, string>) => unknown;
+  capture: (event: string, properties?: Record<string, string>, options?: CaptureOptions) => unknown;
 };
 
 function present(value: string | undefined | null): string | undefined {
@@ -70,7 +73,7 @@ export function posthogInitOptions(host?: string | null): PostHogInitOptions {
     autocapture: false,
     disable_session_recording: true,
     person_profiles: "identified_only",
-    persistence: "memory",
+    persistence: "localStorage",
   };
 }
 
@@ -99,10 +102,11 @@ export function captureEvent(
   event: string,
   properties?: Record<string, string>,
   env?: CaptureEnv,
+  options?: CaptureOptions,
 ): void {
   const runtime = resolveEnv(env);
   if (shouldCapturePostHog(runtime.vercelEnv, runtime.hostname)) {
-    if (client.__loaded) client.capture(event, properties);
+    if (client.__loaded) client.capture(event, properties, options);
     return;
   }
 

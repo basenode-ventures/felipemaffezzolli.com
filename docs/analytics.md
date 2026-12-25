@@ -13,7 +13,7 @@ Events go to the production PostHog project only when **both** are true:
 
 Preview deployments, localhost, and builds without a key never call `posthog.init` and never send events.
 
-Init options (production only): `capture_pageview: "history_change"` (first view and pathname changes; query-string-only changes are not recaptured — first-touch UTM/referrer lives in `origem`), `capture_pageleave: true`, autocapture off, no session replay, `persistence: "memory"`, `person_profiles: "identified_only"`.
+Init options (production only): `capture_pageview: "history_change"` (first view and pathname changes; query-string-only changes are not recaptured — first-touch UTM/referrer lives in `origem`), `capture_pageleave: true`, autocapture off, no session replay, `persistence: "localStorage"` (no cookies; the anonymous id survives reloads so returning visitors are counted once), `person_profiles: "identified_only"`.
 
 ## Verifying a preview (no events to production)
 
@@ -21,6 +21,17 @@ Add `?analytics_debug=1` to the URL (for example `/mentoria?analytics_debug=1`) 
 
 - On load you should see `[analytics] init skipped: not production`
 - Form actions log `[analytics] <event> {…}` and are **not** sent to PostHog
+
+## Click events (dashboard 2559486)
+
+Sent by `TrackedLink` (`src/components/tracked-link.tsx`) on click, before the browser leaves, with `transport: "sendBeacon"`.
+
+| Event | Where | Properties |
+| --- | --- | --- |
+| `material_download` | PDF and ZIP links in `/blog/ventures-na-aws` | `material` (`ventures-na-aws-pdf` \| `kit-deploy-aws-zip`), `file`, `format`, `location` |
+| `setup_item_click` | Every link in `/setup` | `item`, `category`, `destination` (`amazon` \| `oficial`), `url` |
+| `book_buy_click` | Every "Comprar" in `/livros` | `title`, `author`, `url` |
+| `contact_click` | Footer `#contato` and the Aplicação error `mailto:` | `channel` (`email` \| `linkedin` \| `instagram` \| `tiktok` \| `x` \| `github` \| `hubxp`), `location` (`footer` \| `mentoria_erro`) |
 
 ## Mentoria Aplicação events
 

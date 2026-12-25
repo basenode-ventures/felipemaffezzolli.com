@@ -1,3 +1,4 @@
+import { photos } from "@/lib/photos";
 import { SITE, contactLinks } from "@/lib/site";
 
 export const author = {
@@ -5,6 +6,9 @@ export const author = {
   "@id": SITE.url + "/#autor",
   name: SITE.name,
   url: SITE.url + "/sobre",
+  image: SITE.url + photos.miami.src.src,
+  jobTitle: "Empreendedor",
+  email: SITE.email,
   sameAs: contactLinks.filter(({ label }) =>
     ["LinkedIn", "Instagram", "TikTok", "X", "GitHub"].includes(label)
   ).map(({ href }) => href),

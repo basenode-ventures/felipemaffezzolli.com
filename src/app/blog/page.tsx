@@ -1,7 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { StructuredData, author } from "@/components/structured-data";
-import { post } from "@/lib/blog";
+import { post, posts } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
 import styles from "./page.module.css";
@@ -15,8 +15,8 @@ export default function BlogPage() {
       <StructuredData nodes={[{
         "@type": "Blog", name: "Blog de Felipe Maffezzolli", url: SITE.url + "/blog",
         inLanguage: SITE.locale, author,
-        blogPost: [{ "@type": "BlogPosting", "@id": SITE.url + post.path + "#post",
-          url: SITE.url + post.path, headline: post.title, datePublished: post.date, author }],
+        blogPost: posts.map(p => ({ "@type": "BlogPosting", "@id": SITE.url + p.path + "#post",
+          url: SITE.url + p.path, headline: p.title, datePublished: p.date, author })),
       }]} />
       <header className={styles.mast}>
         <h1>Blog</h1>
