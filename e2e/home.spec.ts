@@ -188,10 +188,30 @@ test("setup lists categories as headings", async ({ page }) => {
   await page.goto("/setup");
 
   await expect(page.getByRole("heading", { level: 1, name: "Setup" })).toBeVisible();
-  for (const name of ["Mesa e trabalho", "Câmera e criação", "Áudio", "Software e IA", "Viagem e dia a dia"]) {
-    await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
-  }
+  await expect(page.getByText("O que uso para trabalhar, criar, viajar e cuidar da saúde.")).toBeVisible();
+  await expect(page.locator("main section > header h2")).toHaveText([
+    "Mesa e trabalho",
+    "Câmera e criação",
+    "Áudio",
+    "Software e IA",
+    "Viagem e dia a dia",
+    "Saúde",
+  ]);
   await expect(page.getByText(/Herman Miller Aeron/)).toBeVisible();
+  await expect(page.getByRole("link", { name: "Site oficial: WHOOP" })).toHaveAttribute(
+    "href",
+    "https://www.whoop.com/us/en/",
+  );
+  await expect(page.getByRole("link", { name: /Ver na Amazon: Mochila Tumi Hamden Roll Top/ })).toHaveAttribute(
+    "href",
+    "https://www.amazon.com.br/s?k=Tumi%20Hamden%20Roll%20Top",
+  );
+  // Every product shot decodes (lazy images scrolled into view first).
+  const images = page.locator("main li img");
+  for (const img of await images.all()) {
+    await img.scrollIntoViewIfNeeded();
+    await expect.poll(() => img.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+  }
   await expect(page.getByRole("link", { name: /Ver na Amazon: Cadeira Herman Miller Aeron/ })).toHaveAttribute(
     "href",
     "https://www.amazon.com.br/s?k=Herman%20Miller%20Aeron",
@@ -219,6 +239,23 @@ test("livros lists eight books with buy links", async ({ page }) => {
     "href",
     /^https:\/\/www\.amazon\.com\.br\/s\?k=/,
   );
+  const covers = page.getByRole("img", { name: /^Capa de .+, de .+/ });
+  await expect(covers).toHaveCount(8);
+  await expect(page.getByRole("img", { name: "Capa de Sapiens, de Yuval Noah Harari" })).toBeAttached();
+  for (const cover of await covers.all()) {
+    await cover.scrollIntoViewIfNeeded();
+    await expect.poll(() => cover.evaluate((el: HTMLImageElement) => el.complete && el.naturalWidth > 0)).toBe(true);
+    // Colorful covers: no grayscale filter anywhere on the image.
+    expect(await cover.evaluate((el) => getComputedStyle(el).filter)).toBe("none");
+  }
+});
+
+test("llms-full.txt carries the full text of the article on the page", async ({ page, request }) => {
+  const full = await (await request.get("/llms-full.txt")).text();
+  await page.goto("/blog/ventures-na-aws");
+  const blocks = await page.locator("article > div").locator("h2, p").allTextContents();
+  expect(blocks.length).toBeGreaterThan(10);
+  for (const block of blocks) expect(full, block).toContain(block.replace(/\s+/g, " ").trim());
 });
 
 test("blog links to the AWS guide and both static downloads", async ({ page }) => {

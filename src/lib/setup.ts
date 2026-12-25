@@ -228,9 +228,10 @@ export const setup: SetupCategory[] = [
         image: img("apple-watch-ultra-3", 640, 640),
       },
       {
-        name: "Mochila Tumi Foldsack",
+        name: "Mochila Tumi Hamden Roll Top",
         note: "Discreta, e o notebook cabe.",
-        href: amazonSearch("Tumi mochila"),
+        href: amazonSearch("Tumi Hamden Roll Top"),
+        image: img("tumi-hamden-roll-top", 458, 640),
       },
       {
         name: "Bolsa de couro preta Tumi",
@@ -266,6 +267,53 @@ export const setup: SetupCategory[] = [
         note: "Para ler, anotar e rabiscar ideias.",
         href: amazonSearch("iPad"),
         image: img("ipad", 565, 640),
+      },
+    ],
+  },
+  {
+    title: "Saúde",
+    items: [
+      {
+        name: "APX AirFlux",
+        note: "Dilatador nasal externo para melhorar a respiração.",
+        href: "https://apx.com.br/products/airflux",
+        image: img("apx-airflux", 479, 640),
+      },
+      {
+        name: "APX CloudTape",
+        note: "Fita bucal para dormir estimulando a respiração nasal.",
+        href: "https://apx.com.br/products/cloudtape",
+        image: img("apx-cloudtape", 475, 640),
+      },
+      {
+        name: "LIQUIDZ",
+        note: "Eletrólitos em pó sem açúcar para misturar na água.",
+        href: "https://www.liquidz.com.br/",
+        image: img("liquidz", 640, 603),
+      },
+      {
+        name: "WHOOP",
+        note: "Pulseira sem tela para acompanhar sono, esforço e recuperação.",
+        href: "https://www.whoop.com/us/en/",
+        image: img("whoop", 560, 640),
+      },
+      {
+        name: "SmartGym",
+        note: "App de treino para iPhone e Apple Watch.",
+        href: "https://smartgymapp.com/",
+        image: icon("smartgym"),
+      },
+      {
+        name: "HidrateSpark PRO 2",
+        note: "Garrafa inteligente que registra o consumo de água.",
+        href: "https://hidratespark.com/",
+        image: img("hidratespark", 177, 640),
+      },
+      {
+        name: "Dreamlight Heat",
+        note: "Máscara de sono aquecida com bloqueio de luz.",
+        href: "https://www.dreamlight.tech/",
+        image: img("dreamlight-heat", 640, 474),
       },
     ],
   },

@@ -1,6 +1,7 @@
 import Image from "next/image";
 import Link from "next/link";
 import { author, StructuredData } from "@/components/structured-data";
+import { TrackedLink } from "@/components/tracked-link";
 import { post } from "@/lib/blog";
 import { pageMetadata } from "@/lib/seo";
 import { SITE } from "@/lib/site";
@@ -59,8 +60,14 @@ export default function VenturesPage() {
           <section className={styles.resources} id="downloads">
             <h2>Ventures na AWS</h2>
             <p>Escrevi um guia ilustrado de 32 páginas que começa na criação da conta da holding e termina com o primeiro deploy, o diagnóstico de falhas e a reversão. O kit inclui os dois workflows, as políticas IAM, a função em Node.js e um README.</p>
-            <a href={post.pdf} download>Baixar o guia ilustrado <span className="mono">PDF ↓</span></a>
-            <a href={post.kit} download>Baixar o kit de implementação <span className="mono">ZIP ↓</span></a>
+            <TrackedLink href={post.pdf} download event="material_download"
+              properties={{ material: "ventures-na-aws-pdf", file: post.pdf, format: "pdf", location: "downloads" }}>
+              Baixar o guia ilustrado <span className="mono">PDF ↓</span>
+            </TrackedLink>
+            <TrackedLink href={post.kit} download event="material_download"
+              properties={{ material: "kit-deploy-aws-zip", file: post.kit, format: "zip", location: "downloads" }}>
+              Baixar o kit de implementação <span className="mono">ZIP ↓</span>
+            </TrackedLink>
             <p>Comece em uma conta de laboratório. Abra o README, preserve a pasta oculta <code>.github</code> e confira o ID da conta e o campo <code>sub</code> antes de aplicar as políticas. A execução pode gerar cobranças.</p>
           </section>
           <p className={styles.refs}>Para aprofundar, veja as recomendações da AWS sobre <a href="https://docs.aws.amazon.com/wellarchitected/latest/framework/sec_securely_operate_multi_accounts.html">isolamento por conta</a> e a documentação do GitHub sobre <a href="https://docs.github.com/en/actions/how-tos/secure-your-work/security-harden-deployments/oidc-in-aws">OIDC na AWS</a>.</p>

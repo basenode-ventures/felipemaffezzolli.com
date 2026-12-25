@@ -15,7 +15,7 @@ const expectedOptions = {
   autocapture: false,
   disable_session_recording: true,
   person_profiles: "identified_only",
-  persistence: "memory",
+  persistence: "localStorage",
 } as const;
 
 const production = { vercelEnv: "production" as const };
@@ -144,7 +144,15 @@ describe("captureEvent", () => {
       { formato: "Advisory" },
       production,
     );
-    expect(capture).toHaveBeenCalledWith("mentoria_apply_opened", { formato: "Advisory" });
+    expect(capture).toHaveBeenCalledWith("mentoria_apply_opened", { formato: "Advisory" }, undefined);
+  });
+
+  it("passes the transport through so outbound clicks survive unload", () => {
+    const capture = vi.fn();
+    captureEvent({ __loaded: true, capture }, "book_buy_click", { title: "Sapiens" }, production, {
+      transport: "sendBeacon",
+    });
+    expect(capture).toHaveBeenCalledWith("book_buy_click", { title: "Sapiens" }, { transport: "sendBeacon" });
   });
 
   it("does not send when capture is enabled but the client is not loaded", () => {

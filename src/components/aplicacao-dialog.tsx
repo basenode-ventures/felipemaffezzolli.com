@@ -9,6 +9,7 @@ import {
   trackMentoriaApplySubmitted,
   trackMentoriaApplySucceeded,
 } from "@/lib/mentoria-analytics";
+import { TrackedLink } from "@/components/tracked-link";
 import { readOrigem } from "@/lib/origem";
 import { SITE } from "@/lib/site";
 import styles from "./aplicacao-dialog.module.css";
@@ -177,7 +178,15 @@ export function AplicacaoDialog({ formato, formatos, cta, ctaLabel }: AplicacaoD
               </button>
               {state.status === "failed" && (
                 <p className={styles.error} role="alert">
-                  Não consegui enviar agora. Escreva direto para <a href={`mailto:${SITE.email}`}>{SITE.email}</a>.
+                  Não consegui enviar agora. Escreva direto para{" "}
+                  <TrackedLink
+                    href={`mailto:${SITE.email}`}
+                    event="contact_click"
+                    properties={{ channel: "email", location: "mentoria_erro" }}
+                  >
+                    {SITE.email}
+                  </TrackedLink>
+                  .
                 </p>
               )}
             </div>
