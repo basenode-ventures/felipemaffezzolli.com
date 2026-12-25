@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageFrame } from "@/components/page-frame";
 import { books } from "@/lib/books";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Livros",
-  description: "Livros que Felipe Maffezzolli recomenda, com uma linha sobre cada um.",
-  alternates: { canonical: "/livros" },
-};
+export const metadata = pageMetadata("/livros", "Livros", "Livros que Felipe Maffezzolli recomenda, com uma linha sobre cada um.");
 
 export default function LivrosPage() {
   return (

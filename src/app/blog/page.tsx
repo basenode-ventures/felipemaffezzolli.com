@@ -1,66 +1,38 @@
-import type { Metadata } from "next";
 import Image from "next/image";
-import { photos } from "@/lib/photos";
-import { contactLinks } from "@/lib/site";
+import Link from "next/link";
+import { StructuredData, author } from "@/components/structured-data";
+import { post } from "@/lib/blog";
+import { pageMetadata } from "@/lib/seo";
+import { SITE } from "@/lib/site";
 import styles from "./page.module.css";
 
-export const metadata: Metadata = {
-  title: "Blog",
-  description: "Textos diários de Felipe Maffezzolli sobre empresas, tecnologia e IA. Em breve.",
-  alternates: { canonical: "/blog" },
-};
+export const metadata = pageMetadata("/blog", "Blog de tecnologia e negócios",
+  "Artigos e guias de Felipe Maffezzolli sobre arquitetura de software, infraestrutura e decisões de quem cria empresas de tecnologia.");
 
-const follow = contactLinks.filter((link) => ["LinkedIn", "X", "Instagram"].includes(link.label));
-
-/** Placeholder until the first Post ships. */
 export default function BlogPage() {
-  const { airport } = photos;
-
   return (
     <main className={styles.main}>
-      <div className={styles.backdrop}>
-        <Image
-          src={airport.src}
-          alt=""
-          placeholder="blur"
-          preload
-          sizes="100vw"
-          style={{ objectPosition: airport.focus }}
-          className={styles.img}
-        />
-      </div>
-
-      <div className={styles.content}>
-        <p className={`mono ${styles.status}`}>
-          <span className={styles.dot} aria-hidden="true" />
-          Em preparação
-        </p>
-        <h1 className={styles.title}>Blog</h1>
-        <p className={styles.lead}>
-          Textos diários sobre empresas, tecnologia e IA. Ideias, opiniões e o que estou aprendendo
-          pelo caminho.
-        </p>
-        <p className={`mono ${styles.terminal}`} aria-label="Primeiro post em breve">
-          <span aria-hidden="true">
-            <span className={styles.prompt}>&gt;</span>
-            <span className={styles.typed}>publicar --primeiro-post</span>
-            <span className={styles.cursor} />
-          </span>
-        </p>
-
-        <div className={styles.follow}>
-          <p className={`mono ${styles.followLabel}`}>Enquanto isso</p>
-          <ul className={styles.links}>
-            {follow.map((link) => (
-              <li key={link.href}>
-                <a href={link.href} target="_blank" rel="noopener noreferrer" className="arrow-link">
-                  {link.label}
-                </a>
-              </li>
-            ))}
-          </ul>
-        </div>
-      </div>
+      <StructuredData nodes={[{
+        "@type": "Blog", name: "Blog de Felipe Maffezzolli", url: SITE.url + "/blog",
+        inLanguage: SITE.locale, author,
+        blogPost: [{ "@type": "BlogPosting", "@id": SITE.url + post.path + "#post",
+          url: SITE.url + post.path, headline: post.title, datePublished: post.date, author }],
+      }]} />
+      <header className={styles.mast}>
+        <h1>Blog</h1>
+        <a href="/feed.xml" className="arrow-link">RSS</a>
+      </header>
+      <article>
+        <Link className={styles.feature} href={post.path}>
+          <div>
+            <p className="mono"><time dateTime={post.date}>25 dez 2026</time> · Infraestrutura</p>
+            <h2>{post.title}</h2>
+            <p className={styles.deck}>{post.description}</p>
+            <span className="arrow-link">Ler artigo</span>
+          </div>
+          <Image className={styles.cover} src={post.cover} alt="" width={840} height={1185} unoptimized />
+        </Link>
+      </article>
     </main>
   );
 }

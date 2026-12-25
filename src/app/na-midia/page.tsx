@@ -1,13 +1,9 @@
-import type { Metadata } from "next";
+import { pageMetadata } from "@/lib/seo";
 import { PageFrame } from "@/components/page-frame";
 import { PressList } from "@/components/press-list";
 import { press } from "@/lib/press";
 
-export const metadata: Metadata = {
-  title: "Na mídia",
-  description: "Artigos e entrevistas com Felipe Maffezzolli sobre IA, trabalho e empresas.",
-  alternates: { canonical: "/na-midia" },
-};
+export const metadata = pageMetadata("/na-midia", "Na mídia", "Artigos e entrevistas com Felipe Maffezzolli sobre IA, trabalho e empresas.");
 
 export default function NaMidiaPage() {
   return (
