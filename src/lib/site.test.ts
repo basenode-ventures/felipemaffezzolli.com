@@ -199,16 +199,17 @@ describe("setup", () => {
     ]);
   });
 
-  it("lists the seven Saúde items, each with an image on disk", () => {
+  it("lists the eight Saúde items, each with an image on disk", () => {
     const saude = setup.find((c) => c.title === "Saúde")!.items;
     expect(saude.map((i) => i.name)).toEqual([
       "APX AirFlux",
       "APX CloudTape",
       "LIQUIDZ",
-      "WHOOP",
+      "WHOOP Life",
       "SmartGym",
+      "MyFitnessPal",
       "HidrateSpark PRO 2",
-      "Dreamlight Heat",
+      "Dreamlight 4S Pro",
     ]);
     for (const item of saude) expect(item.image).toBeDefined();
     const tumi = setup.flatMap((c) => c.items).find((i) => i.name === "Mochila Tumi Hamden Roll Top");

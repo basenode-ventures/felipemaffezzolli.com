@@ -198,10 +198,15 @@ test("setup lists categories as headings", async ({ page }) => {
     "Saúde",
   ]);
   await expect(page.getByText(/Herman Miller Aeron/)).toBeVisible();
-  await expect(page.getByRole("link", { name: "Site oficial: WHOOP" })).toHaveAttribute(
+  await expect(page.getByRole("link", { name: "Site oficial: WHOOP Life" })).toHaveAttribute(
     "href",
     "https://www.whoop.com/us/en/",
   );
+  const saude = page.locator("main section").filter({ has: page.getByRole("heading", { level: 2, name: "Saúde" }) });
+  await expect(saude.getByRole("listitem")).toHaveCount(8);
+  for (const name of ["WHOOP Life", "MyFitnessPal", "Dreamlight 4S Pro"]) {
+    await expect(saude.getByText(name, { exact: true })).toBeVisible();
+  }
   await expect(page.getByRole("link", { name: /Ver na Amazon: Mochila Tumi Hamden Roll Top/ })).toHaveAttribute(
     "href",
     "https://www.amazon.com.br/s?k=Tumi%20Hamden%20Roll%20Top",

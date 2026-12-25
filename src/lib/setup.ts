@@ -292,10 +292,10 @@ export const setup: SetupCategory[] = [
         image: img("liquidz", 640, 603),
       },
       {
-        name: "WHOOP",
+        name: "WHOOP Life",
         note: "Pulseira sem tela para acompanhar sono, esforço e recuperação.",
         href: "https://www.whoop.com/us/en/",
-        image: img("whoop", 560, 640),
+        image: img("whoop-life", 565, 640),
       },
       {
         name: "SmartGym",
@@ -304,16 +304,22 @@ export const setup: SetupCategory[] = [
         image: icon("smartgym"),
       },
       {
+        name: "MyFitnessPal",
+        note: "App para registrar alimentação, calorias e macros.",
+        href: "https://www.myfitnesspal.com/",
+        image: icon("myfitnesspal"),
+      },
+      {
         name: "HidrateSpark PRO 2",
         note: "Garrafa inteligente que registra o consumo de água.",
         href: "https://hidratespark.com/",
         image: img("hidratespark", 177, 640),
       },
       {
-        name: "Dreamlight Heat",
-        note: "Máscara de sono aquecida com bloqueio de luz.",
+        name: "Dreamlight 4S Pro",
+        note: "Máscara de sono com bloqueio total de luz.",
         href: "https://www.dreamlight.tech/",
-        image: img("dreamlight-heat", 640, 474),
+        image: img("dreamlight-4s-pro", 640, 259),
       },
     ],
   },
