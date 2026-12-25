@@ -73,7 +73,8 @@ export const mentoriaLead =
   "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis. Só seguimos se fizer sentido para os dois.";
 
 /** The Mentoria block on the home page. */
-export const mentoriaHomeLine = "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis.";
+export const mentoriaHomeLine =
+  "Se você está construindo uma empresa ou colocando IA para rodar de verdade, me conta o que está travando. Eu mesmo leio e respondo em até 2 dias úteis.";
 
 export const mentoriaParaQuem = {
   intro:

@@ -72,7 +72,7 @@ describe("site content", () => {
       "https://www.instagram.com/felipemaffezzolli/",
     );
     expect(contactLinks.find((l) => l.label === "TikTok")?.href).toBe(
-      "https://www.tiktok.com/@felipe.maffezzoll",
+      "https://www.tiktok.com/@felipe.maffezzolli",
     );
     expect(contactLinks.find((l) => l.label === "GitHub")?.href).toBe(
       "https://github.com/FeMaffezzolli",
@@ -109,7 +109,7 @@ describe("site content", () => {
     expect(intro).toMatch(/basenode\.ventures/);
     expect(intro).not.toMatch(/3 anos|sem me formar|sem se formar/);
     expect(intro).not.toMatch(/Brasileiro/i);
-    expect(heroLine.length).toBeLessThan(40);
+    expect(heroLine).toBe("Construo empresas de tecnologia. E\u00a0posso ajudar a sua.");
   });
 
   it("ships a manifesto of 4 to 6 short ideas about the world", () => {
@@ -117,14 +117,16 @@ describe("site content", () => {
     expect(manifestoPrinciples.length).toBeLessThanOrEqual(6);
     for (const principle of manifestoPrinciples) {
       const sentences = principle.body.split(/[.!?](\s|$)/).filter((s) => s.trim());
-      expect(sentences.length).toBeLessThanOrEqual(2);
+      expect(sentences.length).toBeLessThanOrEqual(principle.formula ? 3 : 2);
       expect(principle.body).not.toMatch(/\b(eu|meu|minha|construo|busco)\b/i);
     }
     const all = JSON.stringify(manifestoPrinciples);
     for (const idea of [/fronteira/i, /abundante/i, /compartilhada/i, /progresso/i]) {
       expect(all).toMatch(idea);
     }
-    expect(manifestoPrinciples.find((p) => p.formula)?.formula).toBe("S = 4πr²");
+    const sphere = manifestoPrinciples.find((p) => p.formula);
+    expect(sphere?.formula).toBe("S = 4πr²");
+    expect(sphere?.body).toMatch(/ Precisamos de mais gente na fronteira do conhecimento\.$/);
   });
 
   it("exposes the path with partial aerospace study and FGV", () => {
@@ -146,6 +148,7 @@ describe("site content", () => {
       ["basenode.ventures", "https://basenode.ventures"],
       ["Élégant", "https://elegant.club"],
       ["7Group", "https://7group.com.br"],
+      ["Prontu", "https://useprontu.com.br"],
     ]);
     for (const p of projects) expect(p.logo.src).toMatch(/^\/images\/logos\/.+-white\.svg$/);
   });
@@ -261,6 +264,8 @@ describe("mentoria", () => {
     expect(mentoria.mentoriaLead).toBe(
       "Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis. Só seguimos se fizer sentido para os dois.",
     );
-    expect(mentoria.mentoriaHomeLine).toBe("Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis.");
+    expect(mentoria.mentoriaHomeLine).toBe(
+      "Se você está construindo uma empresa ou colocando IA para rodar de verdade, me conta o que está travando. Eu mesmo leio e respondo em até 2 dias úteis.",
+    );
   });
 });

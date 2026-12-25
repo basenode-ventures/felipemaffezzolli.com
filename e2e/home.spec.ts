@@ -9,7 +9,7 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
   await expect(fontPreload.first()).toHaveAttribute("type", "font/woff2");
   const h1 = page.getByRole("heading", { level: 1 });
   await expect(h1).toHaveText("Felipe Maffezzolli");
-  await expect(page.getByText("Construo empresas de tecnologia.")).toBeVisible();
+  await expect(page.getByText("Construo empresas de tecnologia. E posso ajudar a sua.")).toBeVisible();
   await expect(page.getByText("Fundador da Hub XP")).toHaveCount(0);
   await expect(page.getByText(/São Paulo/)).toHaveCount(0);
   await expect(page.getByText(/Elon|SpaceX|Tesla|Musk/i)).toHaveCount(0);
@@ -21,7 +21,12 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
   for (const name of ["Empresas", "Na mídia", "Manifesto", "Mentoria"]) {
     await expect(page.getByRole("heading", { level: 2, name })).toBeAttached();
   }
-  await expect(page.getByText("Você aplica. Eu leio pessoalmente e respondo em até 2 dias úteis.")).toBeVisible();
+  await expect(
+    page.getByText(
+      "Se você está construindo uma empresa ou colocando IA para rodar de verdade, me conta o que está travando. Eu mesmo leio e respondo em até 2 dias úteis.",
+    ),
+  ).toBeVisible();
+  await expect(page.getByText(/Precisamos de mais gente na fronteira do conhecimento\.$/)).toBeVisible();
   await expect(page.locator("footer#contato")).toContainText("contato@felipemaffezzolli.com");
   await expect(page.getByText("Front in Floripa, 2025. Com Paulo G. De Mitri, Vercel.")).toBeAttached();
   // Prices live only on /mentoria.
@@ -33,6 +38,7 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
     "basenode.ventures": "https://basenode.ventures",
     "Élégant": "https://elegant.club",
     "7Group": "https://7group.com.br",
+    Prontu: "https://useprontu.com.br",
   };
   const empresas = page.getByRole("region", { name: "Empresas" });
   for (const [name, href] of Object.entries(companies)) {
@@ -61,7 +67,7 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
   await expect(page.getByRole("link", { name: "Todas as publicações" })).toHaveAttribute("href", "/na-midia");
   await expect(page.getByRole("link", { name: "Conhecer a mentoria" })).toHaveAttribute("href", "/mentoria");
   await expect(page.getByRole("link", { name: "Ler o manifesto" })).toHaveAttribute("href", "/sobre#manifesto");
-  await expect(page.locator("footer").getByRole("link", { name: "Setup" })).toHaveAttribute("href", "/setup");
+  await expect(page.locator("footer").getByRole("link", { name: "Setup" })).toHaveCount(0);
 
   const nav = page.getByRole("navigation", { name: "Principal" });
   for (const [name, href] of [
@@ -298,7 +304,7 @@ test("footer exposes verified channels", async ({ page }) => {
     "contato@felipemaffezzolli.com": "mailto:contato@felipemaffezzolli.com",
     LinkedIn: "https://www.linkedin.com/in/felipe-santana-maffezzolli/",
     Instagram: "https://www.instagram.com/felipemaffezzolli/",
-    TikTok: "https://www.tiktok.com/@felipe.maffezzoll",
+    TikTok: "https://www.tiktok.com/@felipe.maffezzolli",
     X: "https://x.com/FeMaffezzolli",
     GitHub: "https://github.com/FeMaffezzolli",
   };

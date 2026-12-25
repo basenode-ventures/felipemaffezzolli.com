@@ -66,7 +66,7 @@ export const contactLinks: SiteLink[] = [
   },
   {
     label: "TikTok",
-    href: "https://www.tiktok.com/@felipe.maffezzoll",
+    href: "https://www.tiktok.com/@felipe.maffezzolli",
     external: true,
   },
   {
@@ -91,7 +91,7 @@ export const aboutIntro = [
   "Formação parcial em engenharia aeroespacial e graduação em Administração de Empresas pela FGV. Passei pelo mercado financeiro e pela tecnologia antes de empreender.",
 ] as const;
 
-export const heroLine = "Construo empresas de tecnologia.";
+export const heroLine = "Construo empresas de tecnologia. E\u00a0posso ajudar a sua.";
 
 export const trajectory: TrajectoryStep[] = [
   {
@@ -138,6 +138,12 @@ export const projects: Project[] = [
     line: "Produtora de eventos corporativos e sociais.",
     logo: { src: "/images/logos/7group-white.svg", width: 960, height: 790, scale: 1.3 },
   },
+  {
+    name: "Prontu",
+    href: "https://useprontu.com.br",
+    line: "Histórico de exames entre laboratórios, com acesso por QR.",
+    logo: { src: "/images/logos/prontu-white.svg", width: 232, height: 87, scale: 1.15 },
+  },
 ];
 
 export const manifestoPrinciples: ManifestoPrinciple[] = [
@@ -151,7 +157,7 @@ export const manifestoPrinciples: ManifestoPrinciple[] = [
   },
   {
     title: "A esfera",
-    body: "Cada descoberta aumenta a esfera do que sabemos. E uma esfera maior toca mais do desconhecido.",
+    body: "Cada descoberta aumenta a esfera do que sabemos. E uma esfera maior toca mais do desconhecido. Precisamos de mais gente na fronteira do conhecimento.",
     formula: "S = 4πr²",
   },
   {
