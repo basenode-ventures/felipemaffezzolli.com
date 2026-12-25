@@ -50,6 +50,7 @@ export function HomePage() {
           alt={frontInFloripa.alt}
           placeholder="blur"
           sizes="100vw"
+          quality={90}
           style={{ objectPosition: frontInFloripa.focus }}
           className={styles.stageImg}
         />

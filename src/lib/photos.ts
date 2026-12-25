@@ -24,7 +24,7 @@ export const photos = {
   frontInFloripa: {
     src: frontInFloripa,
     alt: "Felipe Maffezzolli e Paulo G. De Mitri no palco, com a plateia ao fundo",
-    focus: "50% 45%",
+    focus: "50% 80%",
     caption: "Front in Floripa, 2025. Com Paulo G. De Mitri, Vercel.",
   },
   hubxpTalk: {
