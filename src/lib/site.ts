@@ -144,6 +144,24 @@ export const projects: Project[] = [
     line: "Histórico de exames entre laboratórios, com acesso por QR.",
     logo: { src: "/images/logos/prontu-white.svg", width: 232, height: 87, scale: 1.15 },
   },
+  {
+    name: "CDILSON",
+    href: "https://cdilson.com.br",
+    line: "O CDI comparado com Ibovespa, dólar, ouro e bitcoin.",
+    logo: { src: "/images/logos/cdilson-white.svg", width: 438, height: 84 },
+  },
+  {
+    name: "Skinshot",
+    href: "https://skinshot.care",
+    line: "Análise de pele por IA a partir de uma selfie, para marcas de beleza.",
+    logo: { src: "/images/logos/skinshot-white.svg", width: 568, height: 120 },
+  },
+  {
+    name: "Toki",
+    href: "https://www.apptoki.com.br",
+    line: "Gestão de obras e reformas em um só lugar.",
+    logo: { src: "/images/logos/toki-white.svg", width: 194, height: 89 },
+  },
 ];
 
 export const manifestoPrinciples: ManifestoPrinciple[] = [

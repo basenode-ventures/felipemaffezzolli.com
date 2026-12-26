@@ -39,6 +39,9 @@ test("home shows name, one quiet line, sections and navigation", async ({ page }
     "Élégant": "https://elegant.club",
     "7Group": "https://7group.com.br",
     Prontu: "https://useprontu.com.br",
+    CDILSON: "https://cdilson.com.br",
+    Skinshot: "https://skinshot.care",
+    Toki: "https://www.apptoki.com.br",
   };
   const empresas = page.getByRole("region", { name: "Empresas" });
   for (const [name, href] of Object.entries(companies)) {
