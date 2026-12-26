@@ -150,6 +150,9 @@ describe("site content", () => {
       ["Élégant", "https://elegant.club"],
       ["7Group", "https://7group.com.br"],
       ["Prontu", "https://useprontu.com.br"],
+      ["CDILSON", "https://cdilson.com.br"],
+      ["Skinshot", "https://skinshot.care"],
+      ["Toki", "https://www.apptoki.com.br"],
     ]);
     for (const p of projects) expect(p.logo.src).toMatch(/^\/images\/logos\/.+-white\.svg$/);
   });
